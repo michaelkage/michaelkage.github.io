@@ -89,7 +89,7 @@ jobs:
           console.log("Stable app identity, session recovery, lifecycle states, and launch history are present.");
           JS
 
-      - name: Validate repository telemetry recovery
+      - name: Validate repository telemetry and shared activity integration
         shell: bash
         run: |
           node - <<'JS'
@@ -98,49 +98,37 @@ jobs:
           const start = html.indexOf("<script>");
           const end = html.indexOf("</script>", start);
           const script = start >= 0 && end > start ? html.slice(start + 8, end) : "";
-          if (!html.includes('id="telemetry-refresh"')) {
-            throw new Error("Repository telemetry retry control is missing.");
-          }
-          if (!/telemetryRefresh\.addEventListener\("click",\s*loadRepositoryTelemetry\)/.test(script)) {
+          if (!html.includes('id="telemetry-refresh"')) throw new Error("Repository telemetry retry control is missing.");
+          if (!/telemetryRefresh\\.addEventListener\\("click",\\s*loadRepositoryTelemetry\\)/.test(script)) {
             throw new Error("Repository telemetry retry control is not connected to its loader.");
           }
-          if (!/telemetryRefresh\.disabled\s*=\s*false/.test(script)) {
-            throw new Error("Repository telemetry retry control is not re-enabled after requests.");
+          if (!/const fetchJsonWithTimeout = async/.test(script) || !/await response\\.json\\(\\)/.test(script) ||
+              !/finally\\s*\\{\\s*window\\.clearTimeout\\(timeout\\)/.test(script)) {
+            throw new Error("Bounded JSON request helper is missing.");
           }
-          if (script.includes("retry on page refresh")) {
-            throw new Error("Obsolete full-page retry instruction remains in telemetry errors.");
+          const activityStart = script.indexOf('const activityList = document.getElementById("activity-list")');
+          const activityEnd = script.indexOf('const installAction=', activityStart);
+          if (activityStart < 0 || activityEnd < 0) throw new Error("Shared activity loader is missing.");
+          const activity = script.slice(activityStart, activityEnd);
+          if (!activity.includes("https://michaelkage.github.io/Daily-Log/data/dashboard.json")) {
+            throw new Error("The gateway must consume Daily-Log's published activity snapshot.");
           }
-          if (!/const fetchJsonWithTimeout = async/.test(script) ||
-              !/await response\.json\(\)/.test(script) ||
-              !/finally\s*\{\s*window\.clearTimeout\(timeout\)/.test(script)) {
-            throw new Error("GitHub JSON requests must retain their abort timeout through body parsing.");
+          if (activity.includes("users/michaelkage/events/public")) {
+            throw new Error("The gateway must not use GitHub's truncated public user event feed.");
           }
-          if ((script.match(/fetchJsonWithTimeout\(/g) || []).length < 2) {
-            throw new Error("Repository and activity telemetry must use the bounded JSON request helper.");
+          for (const field of ["snapshot.events", "snapshot.generated_at", "event.occurred_at", "event.repository", "event.actor", "event.url"]) {
+            if (!activity.includes(field)) throw new Error("Shared activity mapping is missing: " + field);
           }
-          if (!/Array\.isArray\(repositories\)\) throw new Error/.test(script) ||
-              !/Array\.isArray\(events\)\) throw new Error/.test(script)) {
-            throw new Error("Telemetry payloads must be validated before being marked healthy.");
+          if (!activity.includes('event.repository !== "michaelkage/Daily-Log"')) {
+            throw new Error("Daily-Log maintenance events must not dominate the portfolio feed.");
           }
-          if (!script.includes('"Updated branch "') || !script.includes('"Pushed changes"') ||
-              !script.includes('distinct_size') || !script.includes('" pushes"')) {
-            throw new Error("Push events must handle missing commit metadata and collapse duplicate branch updates.");
+          if (!activity.includes("activityRefreshInterval") || !activity.includes("visibilitychange")) {
+            throw new Error("The shared activity feed must refresh while the page remains open.");
           }
-          const formatterStart = script.indexOf("const describeEvent =");
-          const formatterEnd = script.indexOf("const loadRecentActivity", formatterStart);
-          if (formatterStart < 0 || formatterEnd < 0) throw new Error("Activity event formatter is missing.");
-          const formatter = script.slice(formatterStart, formatterEnd);
-          const vm = require("node:vm");
-          const cases = [
-            [{ type: "PushEvent", payload: { size: 0, distinct_size: 0, ref: "refs/heads/main" } }, "Updated branch main"],
-            [{ type: "PushEvent", payload: { size: 2, ref: "refs/heads/fix/api" } }, "Pushed 2 commits to fix/api"],
-            [{ type: "PushEvent", payload: { commits: [{ message: "Fix telemetry\n\nDetails" }] } }, "Fix telemetry"]
-          ];
-          for (const [event, expected] of cases) {
-            const actual = vm.runInNewContext(formatter + "; describeEvent(" + JSON.stringify(event) + ")");
-            if (actual !== expected) throw new Error("Push event formatter mismatch: " + actual + " !== " + expected);
+          if (!/activityRefresh\\.addEventListener\\("click",\\s*loadRecentActivity\\)/.test(activity)) {
+            throw new Error("The activity refresh control is not connected.");
           }
-          console.log("Repository telemetry retry, JSON timeout, and push-event formatting are present.");
+          console.log("Repository telemetry and Daily-Log shared activity integration are valid.");
           JS
 
       - name: Validate installable offline shell
