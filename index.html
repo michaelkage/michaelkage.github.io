@@ -896,6 +896,10 @@
         </div>
         <span class="section-hint" id="repo-count" aria-live="polite">Loading recent projects…</span>
       </div>
+      <div class="repo-tools" hidden>
+        <input id="repo-search" type="search" aria-label="Filter projects">
+        <select id="repo-sort" aria-label="Sort projects"><option value="updated">Recently updated</option></select>
+      </div>
       <nav class="repo-grid" id="repo-grid" aria-label="Recent public projects">
         <p class="repo-empty" id="repo-empty">Loading the latest public projects from GitHub…</p>
       </nav>      <div class="projects-footer">
@@ -1109,7 +1113,7 @@
           if (mode === "updated") return Number(b.dataset.pushed || 0) - Number(a.dataset.pushed || 0) || originalOrder.get(a) - originalOrder.get(b);
           return 0;
         });
-        for (const card of sorted) repoGrid.insertBefore(card, repoEmpty);
+        for (const card of sorted) repoGrid.append(card);
       };
       const filterRepositories = () => {
         const query = repoSearch.value.trim().toLocaleLowerCase();
