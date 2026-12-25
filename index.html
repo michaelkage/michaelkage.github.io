@@ -2130,6 +2130,7 @@
 
       const telemetryRefresh = document.getElementById("telemetry-refresh");
       const projectLanguageSet = new Set();
+      let projectPreviewManifest = {};
       const renderProjectCard = (repository, index) => {
         const card = document.createElement("article");
         card.className = "repo-card project-card";
@@ -2145,9 +2146,20 @@
         preview.loading = "lazy";
         preview.decoding = "async";
         preview.referrerPolicy = "no-referrer";
-        preview.src = "https://opengraph.githubassets.com/1/" + repository.full_name;
+        const capturedPreview = projectPreviewManifest[repository.full_name];
+        const githubPreview = "https://opengraph.githubassets.com/1/" + repository.full_name;
+        preview.src = capturedPreview && typeof capturedPreview.path === "string"
+          ? capturedPreview.path + "?v=" + encodeURIComponent(capturedPreview.captured_at || projectPreviewManifest.generated_at || "1")
+          : githubPreview;
         preview.addEventListener("load", () => cover.classList.add("has-image"));
-        preview.addEventListener("error", () => cover.classList.add("is-fallback"));
+        preview.addEventListener("error", () => {
+          if (capturedPreview && preview.dataset.fallback !== "github") {
+            preview.dataset.fallback = "github";
+            preview.src = githubPreview;
+          } else {
+            cover.classList.add("is-fallback");
+          }
+        });
         const coverCopy = document.createElement("div");
         coverCopy.className = "project-cover-copy";
         const coverIndex = document.createElement("span");
@@ -2219,6 +2231,14 @@
           );
           if (!Array.isArray(repositories)) throw new Error("Unexpected GitHub repositories response");
           setMonitor("api", "online", repositories.length + " public repositories returned · HTTP " + response.status);
+          try {
+            const { data: previewManifest } = await fetchJsonWithTimeout("./assets/project-previews/manifest.json?v=" + Date.now(), 5000);
+            projectPreviewManifest = previewManifest && previewManifest.repositories && typeof previewManifest.repositories === "object"
+              ? previewManifest.repositories
+              : {};
+          } catch (_) {
+            projectPreviewManifest = {};
+          }
 
           const featured = repositories
             .filter((repo) => repo && repo.owner?.login?.toLowerCase() === "michaelkage" &&
