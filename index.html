@@ -708,6 +708,48 @@
       .monitor-actions { align-items:flex-end;gap:8px; }
       .monitor-actions .utility-button { min-height:30px;padding:0 8px;font-size:7px; }
     }
+
+    /* Portfolio presentation: projects are the content, the old launcher stays available as a utility. */
+    .legacy-launcher,.legacy-panel { display:none!important; }
+    .portfolio-hero { padding:clamp(74px,12vw,142px) 0 68px; border-bottom:1px solid var(--line); }
+    .portfolio-hero .hero-kicker { color:var(--cyan); font-size:10px; letter-spacing:.16em; }
+    .portfolio-hero h1 { max-width:900px; margin:24px 0 22px; font-family:var(--display); font-size:clamp(54px,10vw,112px); font-weight:500; line-height:.88; letter-spacing:-.075em; }
+    .portfolio-hero h1 span { color:var(--cyan); text-shadow:none; font-style:italic; }
+    .portfolio-hero .intro { max-width:650px; color:#4f4c46; font-family:var(--display); font-size:clamp(18px,2.2vw,23px); line-height:1.55; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:29px; }
+    .hero-action { display:inline-flex; min-height:43px; align-items:center; gap:14px; padding:0 15px; border:1px solid var(--line); color:var(--text); font-size:9px; letter-spacing:.03em; text-decoration:none; transition:background .18s ease,border-color .18s ease; }
+    .hero-action:hover { border-color:var(--cyan); background:rgba(216,58,37,.06); }
+    .hero-action-primary { border-color:var(--text); color:var(--bg); background:var(--text); }
+    .hero-action-primary:hover { color:var(--bg); background:#38352f; }
+    .portfolio-note { display:flex; align-items:center; gap:9px; margin-top:43px; color:var(--muted); font-size:8px; letter-spacing:.12em; text-transform:uppercase; }
+    .portfolio-note-mark { width:7px; height:7px; border-radius:50%; background:var(--green); }
+    .portfolio-projects { margin-top:56px; }
+    .portfolio-projects .section-head { align-items:end; margin-bottom:21px; }
+    .portfolio-projects .eyebrow { margin-bottom:9px; }
+    .portfolio-projects .section-label { color:var(--text); font-family:var(--display); font-size:clamp(34px,5vw,52px); font-weight:500; letter-spacing:-.055em; text-transform:none; }
+    .section-period { color:var(--cyan); font-family:var(--mono); font-size:10px; letter-spacing:.1em; }
+    .portfolio-projects .section-hint { color:var(--muted); font-size:8px; }
+    .portfolio-projects .repo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; border-top:1px solid var(--line); }
+    .portfolio-projects .repo-card { position:relative; min-height:180px; padding:22px 34px 22px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; }
+    .portfolio-projects .repo-card:hover { transform:none; border-color:var(--cyan); background:transparent; }
+    .portfolio-projects .repo-card .app-name { margin:0 0 9px; color:var(--text); font-family:var(--display); font-size:25px; font-weight:500; letter-spacing:-.035em; }
+    .portfolio-projects .repo-card .app-desc { display:block; min-height:44px; max-width:440px; color:#666158; font-family:var(--display); font-size:15px; line-height:1.45; }
+    .portfolio-projects .repo-card .app-meta { display:block; margin-top:14px; color:var(--muted); font-size:8px; letter-spacing:.06em; }
+    .project-card-footer { display:block; margin-top:11px; color:var(--cyan); font-size:8px; letter-spacing:.08em; text-transform:uppercase; }
+    .projects-footer { display:flex; justify-content:space-between; gap:14px; margin-top:17px; color:var(--muted); font-size:8px; line-height:1.6; }
+    .projects-footer a { color:var(--text); text-decoration:none; }
+    .projects-footer a:hover { color:var(--cyan); }
+    .portfolio-projects .repo-empty { grid-column:1/-1; padding:22px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; color:var(--muted); }
+    .portfolio-hero + .legacy-launcher { display:none!important; }
+    @media(max-width:620px) {
+      .portfolio-hero { padding:70px 0 48px; }
+      .portfolio-hero h1 { font-size:clamp(48px,15vw,76px); }
+      .portfolio-hero .intro { font-size:18px; }
+      .portfolio-projects .repo-grid { grid-template-columns:1fr; }
+      .portfolio-projects .repo-card { min-height:0; padding:20px 0; }
+      .projects-footer { flex-direction:column; }
+    }
+
   </style>
 </head>
 <body>
@@ -723,7 +765,7 @@
     </div>
   </div>
 
-  <a class="skip-link" href="#apps-title">Skip to application launcher</a>
+  <a class="skip-link" href="#projects">Skip to selected work</a>
   <main class="shell">
     <header class="topbar" aria-label="System header">
       <div class="brand">
@@ -736,14 +778,19 @@
       <div class="top-actions"><button class="utility-button" id="desktop-open" type="button">▦ DESKTOP <kbd>Ctrl ⇧ D</kbd></button><button class="utility-button" id="palette-open" type="button">⌕ COMMAND <kbd>Ctrl K</kbd></button><button class="utility-button" id="settings-open" type="button" aria-haspopup="dialog">⚙ SETTINGS <kbd>Ctrl ,</kbd></button><span class="status">Gateway online</span></div>
     </header>
 
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-kicker">A working index / No. 001 / 2026</div>
-      <h1 id="page-title">MICHAEL <span>KAGE</span></h1>
-      <p class="intro">The work lives elsewhere. This is where you get to it. Production apps, open repositories, and the trail of decisions behind them.</p>
+    <section class="hero portfolio-hero" aria-labelledby="page-title">
+      <div class="hero-kicker">Independent software developer · Lagos, Nigeria</div>
+      <h1 id="page-title">I BUILD <span>SOFTWARE</span><br>THAT DOES THINGS.</h1>
+      <p class="intro">I'm Michael Kage. I design and build products, tools, and systems — from practical web applications to ambitious experiments in automation, AI, and software infrastructure.</p>
+      <div class="hero-actions">
+        <a class="hero-action hero-action-primary" href="#projects">Explore selected work <span aria-hidden="true">↓</span></a>
+        <a class="hero-action" href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+        <a class="hero-action" href="https://michaelkage.github.io/Daily-Log/">Development journal ↗</a>
+      </div>
+      <div class="portfolio-note"><span class="portfolio-note-mark"></span> Building in public. Shipping continuously.</div>
     </section>
 
-
-    <section class="section" aria-labelledby="apps-title">
+    <section class="section legacy-launcher" aria-labelledby="apps-title" hidden>
       <div class="section-head">
         <h2 class="section-label" id="apps-title">01 / The work</h2>
         <span class="section-hint">Six live destinations · Press 1–6</span>
@@ -831,7 +878,7 @@
     </section>
 
 
-    <section class="section" id="pinned-section" aria-labelledby="pinned-title">
+    <section class="section legacy-panel" id="pinned-section" aria-labelledby="pinned-title">
       <div class="section-head">
         <h2 class="section-label" id="pinned-title">02 / Your shortcuts</h2>
         <span class="section-hint" id="pinned-count">Saved on this device</span>
@@ -841,114 +888,23 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="repos-title">
+    <section class="section portfolio-projects" id="projects" aria-labelledby="repos-title">
       <div class="section-head">
-        <h2 class="section-label" id="repos-title">03 / The archive</h2>
-        <span class="section-hint">Source code, experiments, and unfinished business</span>
-      </div>
-      <div class="repo-tools">
-        <label class="sr-only" for="repo-search">Filter public repositories</label>
-        <input class="repo-search" id="repo-search" type="search" placeholder="Filter by repository, project, or description…" autocomplete="off" spellcheck="false">
-<label class="sr-only" for="repo-sort">Sort public repositories</label>
-        <select class="repo-sort" id="repo-sort">
-          <option value="featured">Featured order</option>
-          <option value="updated">Recently updated</option>
-          <option value="stars">Most stars</option>
-          <option value="name">Name A–Z</option>
-        </select>
-        <p class="repo-count" id="repo-count" aria-live="polite">14 entries</p>
-      </div>
-      <nav class="repo-grid" id="repo-grid" aria-label="Additional public repositories">
-        <a class="repo-card" href="https://github.com/michaelkage/michaelkage" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/michaelkage">
-          <span class="app-name">Developer Profile</span>
-          <span class="app-desc">Profile README, engineering focus, featured systems, and build principles.</span>
-          <span class="stage-label">PROFILE README</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <a class="repo-card" href="https://github.com/michaelkage/JaFaFaWeb" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/JaFaFaWeb">
-          <span class="app-name">JaFaFaWeb</span>
-          <span class="app-desc">Vehicle telemetry and fleet-monitoring admin command center plus customer portal.</span>
-          <span class="stage-label">FRONTEND PROTOTYPE</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <a class="repo-card" href="https://github.com/michaelkage/RecordsDataBase" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/RecordsDataBase">
-          <span class="app-name">RecordsDataBase</span>
-          <span class="app-desc">Student and institutional records with separate admin and student portals.</span>
-          <span class="stage-label">FRONTEND PORTAL</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <div class="repo-card" aria-label="Student database repository currently inaccessible">
-          <span class="app-name">Student_Database_with_Siliblings</span>
-          <span class="app-desc">Listed in the connected GitHub inventory, but its public repository page currently returns HTTP 404.</span>
-          <span class="stage-label">PUBLIC URL UNAVAILABLE</span>
-          <span class="app-meta" data-state="error">Not linked until GitHub exposes a working public URL</span>
+        <div>
+          <p class="eyebrow">A selection from the workshop</p>
+          <h2 class="section-label" id="repos-title">Selected work<span class="section-period"> / 01</span></h2>
         </div>
-        <a class="repo-card" href="https://github.com/michaelkage/MinecraftServer" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/MinecraftServer">
-          <span class="app-name">MinecraftServer</span>
-          <span class="app-desc">Minecraft server project repository.</span>
-          <span class="stage-label">REPOSITORY</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <a class="repo-card" href="https://github.com/michaelkage/LaundrySolution" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/LaundrySolution">
-          <span class="app-name">LaundrySolution</span>
-          <span class="app-desc">Laundry solution project repository.</span>
-          <span class="stage-label">REPOSITORY</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <a class="repo-card" href="https://github.com/michaelkage/wastelens-dashboard-prototype" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/wastelens-dashboard-prototype">
-          <span class="app-name">wastelens-dashboard-prototype</span>
-          <span class="app-desc">WasteLens operations dashboard with simulated telemetry, hotspot analysis, reporting, and demo inference.</span>
-          <span class="stage-label">STATIC DEMO DEPLOYMENT</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <a class="repo-card" href="https://github.com/michaelkage/Terranova" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/Terranova">
-          <span class="app-name">Terranova</span>
-          <span class="app-desc">Environmental innovation project landing page and WasteLens overview.</span>
-          <span class="stage-label">PROJECT LANDING PAGE</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <a class="repo-card" href="https://github.com/michaelkage/OmniRoute" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/OmniRoute">
-          <span class="app-name">OmniRoute</span>
-          <span class="app-desc">Provider-agnostic AI gateway with model routing, free-tier catalog, and fallback strategies.</span>
-          <span class="stage-label">AI GATEWAY</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <a class="repo-card" href="https://github.com/michaelkage/Ai-Gateway" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/Ai-Gateway">
-          <span class="app-name">Ai-Gateway</span>
-          <span class="app-desc">OpenAI-compatible edge AI gateway with provider routing and streaming.</span>
-          <span class="stage-label">EDGE API GATEWAY</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <a class="repo-card" href="https://github.com/michaelkage/Axiom" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/Axiom">
-          <span class="app-name">Axiom</span>
-          <span class="app-desc">Standalone AI-first desktop workspace for planning, changing, and verifying software projects.</span>
-          <span class="stage-label">DESKTOP APP</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <a class="repo-card" href="https://github.com/michaelkage/OmniLauncher" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/OmniLauncher">
-          <span class="app-name">OmniLauncher</span>
-          <span class="app-desc">Modular Android launcher engine for switching home-screen layouts.</span>
-          <span class="stage-label">ANDROID LAUNCHER ENGINE</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <a class="repo-card" href="https://github.com/michaelkage/Vanguard" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/Vanguard">
-          <span class="app-name">Vanguard</span>
-          <span class="app-desc">Local-first campus mesh identity and communication protocol with Android storage foundation.</span>
-          <span class="stage-label">PROTOCOL CORE</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <a class="repo-card" href="https://github.com/michaelkage/The-Vault" target="_blank" rel="noopener noreferrer" data-repo="michaelkage/The-Vault">
-          <span class="app-name">The-Vault</span>
-          <span class="app-desc">Second-brain collection of developer, AI, hardware, and workflow resources.</span>
-          <span class="stage-label">RESOURCE COLLECTION</span>
-          <span class="app-meta" data-repo-meta aria-live="polite">GitHub activity · Loading…</span>
-        </a>
-        <p class="repo-empty" id="repo-empty" hidden>No repositories match that filter.</p>
-      </nav>
+        <span class="section-hint" id="repo-count" aria-live="polite">Loading recent projects…</span>
+      </div>
+      <nav class="repo-grid" id="repo-grid" aria-label="Recent public projects">
+        <p class="repo-empty" id="repo-empty">Loading the latest public projects from GitHub…</p>
+      </nav>      <div class="projects-footer">
+        <span>Projects are pulled from the live public repository list.</span>
+        <a href="https://github.com/michaelkage?tab=repositories" target="_blank" rel="noopener noreferrer">Browse every repository ↗</a>
+      </div>
     </section>
 
-
-    <section class="section" aria-labelledby="monitor-title">
+    <section class="section legacy-panel" aria-labelledby="monitor-title">
       <div class="section-head">
         <h2 class="section-label" id="monitor-title">04 / System status</h2>
         <div class="monitor-actions">
@@ -963,7 +919,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="nodes-title">
+    <section class="section legacy-panel" aria-labelledby="nodes-title">
       <div class="section-head">
         <h2 class="section-label" id="nodes-title">05 / Elsewhere</h2>
         <span class="section-hint">Public endpoints</span>
@@ -982,7 +938,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="activity-title">
+    <section class="section legacy-panel" aria-labelledby="activity-title">
       <div class="section-head">
         <h2 class="section-label" id="activity-title">06 / The public record</h2>
         <div class="activity-controls"><span class="section-hint" id="activity-updated">Live activity from Daily-Log</span><button class="activity-refresh" id="activity-refresh" type="button">Check again</button></div>
@@ -1135,16 +1091,17 @@
 
       // Fetch the public repository inventory once, then hydrate every card locally.
       // One request avoids burning the visitor's unauthenticated GitHub API rate limit.
-      const repoCards = [...document.querySelectorAll("[data-repo]")].filter((card) => card.querySelector("[data-repo-meta]"));
       const repoGrid = document.getElementById("repo-grid");
-      const directoryCards = [...repoGrid.querySelectorAll(".repo-card")];
+      const repoCards = [...document.querySelectorAll(".app-link[data-repo]")].filter((card) => card.querySelector("[data-repo-meta]"));
+      const directoryCards = [];
+      const MAX_FEATURED_PROJECTS = 8;
       const repoSearch = document.getElementById("repo-search");
       const repoCount = document.getElementById("repo-count");
       const repoSort = document.getElementById("repo-sort");
       const repoEmpty = document.getElementById("repo-empty");
-      const originalOrder = new Map(directoryCards.map((card, index) => [card, index]));
+      const originalOrder = new Map();
       const sortRepositories = () => {
-        const mode = repoSort.value;
+        const mode = "updated";
         const sorted = [...directoryCards].sort((a, b) => {
           if (mode === "featured") return originalOrder.get(a) - originalOrder.get(b);
           if (mode === "name") return a.querySelector(".app-name").textContent.localeCompare(b.querySelector(".app-name").textContent);
@@ -2152,45 +2109,84 @@
       };
 
       const telemetryRefresh = document.getElementById("telemetry-refresh");
+      const projectLanguageSet = new Set();
+      const renderProjectCard = (repository, index) => {
+        const card = document.createElement("a");
+        card.className = "repo-card project-card";
+        card.href = repository.html_url;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+        card.dataset.repo = repository.full_name;
+        card.dataset.pushed = String(Date.parse(repository.pushed_at) || 0);
+        const name = document.createElement("span");
+        name.className = "app-name";
+        name.textContent = repository.name;
+        const description = document.createElement("span");
+        description.className = "app-desc";
+        description.textContent = repository.description || "An open-source project by Michael Kage.";
+        const meta = document.createElement("span");
+        meta.className = "app-meta";
+        meta.dataset.repoMeta = "";
+        meta.textContent = [repository.language, "Updated " + formatAge(repository.pushed_at)].filter(Boolean).join(" · ");
+        meta.dataset.state = "ready";
+        const footer = document.createElement("span");
+        footer.className = "project-card-footer";
+        footer.textContent = repository.homepage ? "Live project ↗" : "View source ↗";
+        card.append(name, description, meta, footer);
+        return card;
+      };
       const loadRepositoryTelemetry = async () => {
         telemetryRefresh.disabled = true;
         telemetryRefresh.textContent = "Refreshing…";
+        repoGrid.setAttribute("aria-busy", "true");
         try {
-          const { response, data: repositories } = await fetchJsonWithTimeout("https://api.github.com/users/michaelkage/repos?per_page=100&type=public");
+          const { response, data: repositories } = await fetchJsonWithTimeout(
+            "https://api.github.com/users/michaelkage/repos?per_page=100&type=public&sort=updated&direction=desc"
+          );
           if (!Array.isArray(repositories)) throw new Error("Unexpected GitHub repositories response");
           setMonitor("api", "online", repositories.length + " public repositories returned · HTTP " + response.status);
-          const byName = new Map(repositories.filter(repo => repo && typeof repo.full_name === "string").map((repo) => [repo.full_name.toLowerCase(), repo]));
-          for (const card of repoCards) {
-            const target = card.querySelector("[data-repo-meta]");
-            const repository = byName.get(card.dataset.repo.toLowerCase());
-            if (!repository) {
-              target.textContent = "Repository metadata unavailable";
-              target.dataset.state = "error";
-              continue;
-            }
-            const stars = new Intl.NumberFormat().format(repository.stargazers_count);
-            const forks = new Intl.NumberFormat().format(repository.forks_count);
-            card.dataset.stars = String(repository.stargazers_count);
-            card.dataset.pushed = String(Date.parse(repository.pushed_at) || 0);
-            const language = repository.language || "Mixed / unspecified";
-            target.textContent = language + "  · ★ " + stars + "  · ⑂ " + forks + "  · Updated " + formatAge(repository.pushed_at);
-            target.dataset.state = "ready";
+
+          const featured = repositories
+            .filter((repo) => repo && repo.owner?.login?.toLowerCase() === "michaelkage" &&
+              !repo.fork && !repo.archived && !repo.disabled &&
+              repo.full_name !== "michaelkage/michaelkage.github.io" &&
+              repo.full_name !== "michaelkage/Daily-Log" &&
+              typeof repo.html_url === "string" && Number.isFinite(Date.parse(repo.pushed_at)))
+            .sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at))
+            .slice(0, MAX_FEATURED_PROJECTS);
+
+          directoryCards.splice(0, directoryCards.length);
+          repoCards.splice(0, repoCards.length);
+          projectLanguageSet.clear();
+          repoGrid.replaceChildren();
+          featured.forEach((repository, index) => {
+            const card = renderProjectCard(repository, index);
+            directoryCards.push(card);
+            originalOrder.set(card, index);
+            repoCards.push(card);
+            repoGrid.append(card);
+            if (repository.language) projectLanguageSet.add(repository.language);
+          });
+
+          if (!featured.length) {
+            const empty = document.createElement("p");
+            empty.className = "repo-empty";
+            empty.textContent = "No public projects are available right now. Browse the GitHub profile for the full repository list.";
+            repoGrid.append(empty);
           }
+          repoCount.textContent = featured.length + " recently updated projects";
           sortRepositories();
           filterRepositories();
         } catch (error) {
           setMonitor("api", "error", error && error.name === "AbortError" ? "Request timed out after 8 seconds" : "GitHub API request failed");
-          const reason = error && error.name === "AbortError"
-            ? "GitHub telemetry timed out after 8s"
-            : error && /403|429/.test(error.message)
-              ? "GitHub API rate limit reached"
-              : "GitHub telemetry unavailable";
-          for (const card of repoCards) {
-            const target = card.querySelector("[data-repo-meta]");
-            target.textContent = reason + " · use Refresh telemetry to try again";
-            target.dataset.state = "error";
-          }
+          repoGrid.replaceChildren();
+          const empty = document.createElement("p");
+          empty.className = "repo-empty";
+          empty.textContent = "The live project list is temporarily unavailable. Visit the GitHub profile to browse repositories.";
+          repoGrid.append(empty);
+          repoCount.textContent = "Project list unavailable";
         } finally {
+          repoGrid.removeAttribute("aria-busy");
           telemetryRefresh.disabled = false;
           telemetryRefresh.textContent = "Refresh telemetry";
         }
@@ -2199,128 +2195,7 @@
       telemetryRefresh.addEventListener("click", loadRepositoryTelemetry);
       loadRepositoryTelemetry();
 
-      const activityList = document.getElementById("activity-list");
-      const activityUpdated = document.getElementById("activity-updated");
-      const activityRefresh = document.getElementById("activity-refresh");
-      const activityDatasetUrl = "https://michaelkage.github.io/Daily-Log/data/dashboard.json";
-      const activityRefreshInterval = 15 * 60 * 1000;
-      let activityLoading = false;
-      let lastActivityFetchAt = 0;
-
-      const loadRecentActivity = async () => {
-        if (activityLoading) return;
-        activityLoading = true;
-        activityRefresh.disabled = true;
-        activityRefresh.textContent = "Refreshing…";
-        activityList.setAttribute("aria-busy", "true");
-        try {
-          // Daily-Log is the single source of truth for normalized, deduplicated
-          // portfolio activity. Never fall back to GitHub's truncated user feed.
-          const separator = activityDatasetUrl.includes("?") ? "&" : "?";
-          const { response, data: snapshot } = await fetchJsonWithTimeout(
-            activityDatasetUrl + separator + "v=" + Date.now()
-          );
-          if (!snapshot || !Array.isArray(snapshot.events) || !snapshot.generated_at) {
-            throw new Error("Daily-Log returned an invalid activity snapshot");
-          }
-          const generatedAt = Date.parse(snapshot.generated_at);
-          if (!Number.isFinite(generatedAt)) throw new Error("Daily-Log snapshot has no valid generation date");
-          const ageMs = Date.now() - generatedAt;
-          if (ageMs > 48 * 60 * 60 * 1000 || ageMs < -5 * 60 * 1000) {
-            throw new Error("Daily-Log activity snapshot is stale or has a future timestamp");
-          }
-
-          const relevant = snapshot.events
-            .filter((event) => event && event.repository !== "michaelkage/Daily-Log" &&
-              typeof event.title === "string" && event.title.trim() &&
-              typeof event.repository === "string" &&
-              Number.isFinite(Date.parse(event.occurred_at)) &&
-              ["commit", "pull_request", "issue", "release"].includes(event.type))
-            .sort((a, b) => Date.parse(b.occurred_at) - Date.parse(a.occurred_at))
-            .slice(0, 5);
-
-          setMonitor("activity", "online",
-            relevant.length + " recent project updates · Daily-Log snapshot generated " + formatAge(snapshot.generated_at));
-          activityList.replaceChildren();
-          if (!relevant.length) {
-            const empty = document.createElement("li");
-            empty.className = "activity-empty";
-            empty.textContent = "Daily-Log is up to date. No recent activity was recorded across the other public projects.";
-            activityList.append(empty);
-          } else {
-            const labels = { commit: "Commit", pull_request: "Pull request", issue: "Issue", release: "Release" };
-            for (const event of relevant) {
-              const item = document.createElement("li");
-              item.className = "activity-item";
-
-              const copy = document.createElement("span");
-              const title = document.createElement("a");
-              title.className = "activity-title";
-              title.textContent = (labels[event.type] || "Update") + " · " + event.title.trim();
-              let eventUrl = "";
-              try {
-                const parsed = new URL(event.url);
-                if (parsed.protocol === "https:" && parsed.hostname === "github.com") eventUrl = parsed.href;
-              } catch (_) {}
-              if (eventUrl) {
-                title.href = eventUrl;
-                title.target = "_blank";
-                title.rel = "noopener noreferrer";
-              }
-
-              const repo = document.createElement("a");
-              repo.className = "activity-repo";
-              repo.textContent = event.repository + (event.actor ? " · by " + event.actor : "");
-              repo.href = "https://github.com/" + event.repository.split("/").map(encodeURIComponent).join("/");
-              repo.target = "_blank";
-              repo.rel = "noopener noreferrer";
-              copy.append(title, repo);
-
-              const time = document.createElement("time");
-              time.className = "activity-time";
-              time.dateTime = event.occurred_at;
-              time.textContent = formatAge(event.occurred_at);
-              item.append(copy, time);
-              activityList.append(item);
-            }
-          }
-          const total = snapshot.events.filter((event) =>
-            event && event.repository !== "michaelkage/Daily-Log" &&
-            ["commit", "pull_request", "issue", "release"].includes(event.type)
-          ).length;
-          activityUpdated.textContent = "Showing " + relevant.length + " of " + total +
-            " project updates · Daily-Log refreshed " + formatAge(snapshot.generated_at);
-          lastActivityFetchAt = Date.now();
-        } catch (error) {
-          setMonitor("activity", "error",
-            error && error.name === "AbortError" ? "Daily-Log snapshot request timed out after 8 seconds" :
-            error && error.message ? error.message : "Daily-Log activity snapshot unavailable");
-          activityList.replaceChildren();
-          const empty = document.createElement("li");
-          empty.className = "activity-empty";
-          empty.textContent = "The shared activity feed is temporarily unavailable. Daily-Log remains the source of truth; try Check again shortly.";
-          activityList.append(empty);
-          activityUpdated.textContent = "Shared activity feed unavailable";
-        } finally {
-          activityList.removeAttribute("aria-busy");
-          activityLoading = false;
-          activityRefresh.disabled = false;
-          activityRefresh.textContent = "Check again";
-        }
-      };
-
-      activityRefresh.addEventListener("click", loadRecentActivity);
-      loadRecentActivity();
-      window.setInterval(() => {
-        if (document.visibilityState === "visible" && Date.now() - lastActivityFetchAt >= activityRefreshInterval) {
-          loadRecentActivity();
-        }
-      }, 60 * 1000);
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible" && Date.now() - lastActivityFetchAt >= activityRefreshInterval) {
-          loadRecentActivity();
-        }
-      });
+      // Detailed engineering activity lives on Daily-Log, not this portfolio page.
 
       // Installable shell: cache only the gateway, never its production sub-apps or API data.
       const installAction=document.getElementById("pwa-install");
