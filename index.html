@@ -985,7 +985,7 @@
     <section class="section" aria-labelledby="activity-title">
       <div class="section-head">
         <h2 class="section-label" id="activity-title">06 / The public record</h2>
-        <div class="activity-controls"><span class="section-hint" id="activity-updated">Recent changes from GitHub</span><button class="activity-refresh" id="activity-refresh" type="button">Check again</button></div>
+        <div class="activity-controls"><span class="section-hint" id="activity-updated">Live activity from Daily-Log</span><button class="activity-refresh" id="activity-refresh" type="button">Check again</button></div>
       </div>
       <div class="activity-panel">
         <ul class="activity-list" id="activity-list" aria-live="polite">
@@ -2202,52 +2202,10 @@
       const activityList = document.getElementById("activity-list");
       const activityUpdated = document.getElementById("activity-updated");
       const activityRefresh = document.getElementById("activity-refresh");
+      const activityDatasetUrl = "https://michaelkage.github.io/Daily-Log/data/dashboard.json";
+      const activityRefreshInterval = 15 * 60 * 1000;
       let activityLoading = false;
-      const describeEvent = (event) => {
-        const payload = event.payload || {};
-        const issue = payload.issue || payload.pull_request || {};
-        const number = issue.number || payload.number;
-        const title = (issue.title || "").replace(/\s+/g, " ").trim();
-        const suffix = number ? " #" + number : "";
-        const titleSuffix = title ? ": " + title : "";
-
-        switch (event.type) {
-          case "PushEvent": {
-            const commits = Array.isArray(payload.commits) ? payload.commits : [];
-            const latest = commits.length ? commits[commits.length - 1] : null;
-            const message = latest && typeof latest.message === "string" ? latest.message.split("\n")[0].trim() : "";
-            if (message) return message;
-
-            const count = [payload.distinct_size, payload.size]
-              .find((value) => Number.isInteger(value) && value > 0);
-            const branch = typeof payload.ref === "string"
-              ? payload.ref.replace(/^refs\/heads\//, "").trim()
-              : "";
-            if (count) return "Pushed " + count + " commit" + (count === 1 ? "" : "s") + (branch ? " to " + branch : "");
-            return branch ? "Updated branch " + branch : "Pushed changes";
-          }
-          case "PullRequestEvent":
-            return (payload.action || "Updated") + " pull request" + suffix + titleSuffix;
-          case "PullRequestReviewEvent":
-            return "Reviewed pull request" + suffix + titleSuffix;
-          case "IssuesEvent":
-            return (payload.action || "Updated") + " issue" + suffix + titleSuffix;
-          case "IssueCommentEvent":
-            return "Commented on issue" + suffix + titleSuffix;
-          case "ReleaseEvent":
-            return "Published release " + ((payload.release && (payload.release.name || payload.release.tag_name)) || "");
-          case "CreateEvent":
-            return "Created " + (payload.ref_type || "repository resource") + (payload.ref ? " " + payload.ref : "");
-          case "ForkEvent":
-            return "Forked repository";
-          case "DeleteEvent":
-            return "Deleted " + (payload.ref_type || "repository resource") + (payload.ref ? " " + payload.ref : "");
-          case "PublicEvent":
-            return "Made repository public";
-          default:
-            return null;
-        }
-      };
+      let lastActivityFetchAt = 0;
 
       const loadRecentActivity = async () => {
         if (activityLoading) return;
@@ -2256,117 +2214,113 @@
         activityRefresh.textContent = "Refreshing…";
         activityList.setAttribute("aria-busy", "true");
         try {
-          // Fetch a wider event window before filtering. The previous per_page=8
-          // request often contained only WatchEvent/ForkEvent noise and hid
-          // useful activity that appeared immediately after those events.
-          const { response, data: events } = await fetchJsonWithTimeout("https://api.github.com/users/michaelkage/events/public?per_page=100");
-          if (!Array.isArray(events)) throw new Error("Unexpected GitHub events response");
-          setMonitor("activity", "online", events.length + " recent public events returned · HTTP " + response.status);
-          const ordered = events
-            .map((event) => ({ event, description: describeEvent(event) }))
-            .filter((entry) => entry.description)
-            .sort((a, b) => Date.parse(b.event.created_at) - Date.parse(a.event.created_at));
-
-          // GitHub can emit several metadata-only push events for the same
-          // repository and branch. Collapse those within a 30-minute window
-          // so repeated branch updates do not monopolize the five visible rows.
-          const grouped = new Map();
-          for (const entry of ordered) {
-            const timestamp = Date.parse(entry.event.created_at);
-            const repo = entry.event.repo && entry.event.repo.name ? entry.event.repo.name : "";
-            const isMetadataPush = entry.event.type === "PushEvent" &&
-              (!Array.isArray(entry.event.payload && entry.event.payload.commits) ||
-               !entry.event.payload.commits.some((commit) => commit && typeof commit.message === "string" && commit.message.trim()));
-            const bucket = Number.isFinite(timestamp) ? Math.floor(timestamp / 1800000) : "unknown";
-            const key = isMetadataPush ? [repo, entry.description, bucket].join("|") : null;
-            if (key && grouped.has(key)) {
-              grouped.get(key).count += 1;
-            } else {
-              const item = { ...entry, count: 1 };
-              if (key) grouped.set(key, item);
-              if (!key) grouped.set(Symbol(), item);
-            }
+          // Daily-Log is the single source of truth for normalized, deduplicated
+          // portfolio activity. Never fall back to GitHub's truncated user feed.
+          const separator = activityDatasetUrl.includes("?") ? "&" : "?";
+          const { response, data: snapshot } = await fetchJsonWithTimeout(
+            activityDatasetUrl + separator + "v=" + Date.now()
+          );
+          if (!snapshot || !Array.isArray(snapshot.events) || !snapshot.generated_at) {
+            throw new Error("Daily-Log returned an invalid activity snapshot");
           }
-          const relevant = [...grouped.values()]
-            .map((entry) => ({
-              ...entry,
-              description: entry.count > 1
-                ? entry.description + " · " + entry.count + " pushes"
-                : entry.description
-            }))
+          const generatedAt = Date.parse(snapshot.generated_at);
+          if (!Number.isFinite(generatedAt)) throw new Error("Daily-Log snapshot has no valid generation date");
+          const ageMs = Date.now() - generatedAt;
+          if (ageMs > 48 * 60 * 60 * 1000 || ageMs < -5 * 60 * 1000) {
+            throw new Error("Daily-Log activity snapshot is stale or has a future timestamp");
+          }
+
+          const relevant = snapshot.events
+            .filter((event) => event && event.repository !== "michaelkage/Daily-Log" &&
+              typeof event.title === "string" && event.title.trim() &&
+              typeof event.repository === "string" &&
+              Number.isFinite(Date.parse(event.occurred_at)) &&
+              ["commit", "pull_request", "issue", "release"].includes(event.type))
+            .sort((a, b) => Date.parse(b.occurred_at) - Date.parse(a.occurred_at))
             .slice(0, 5);
 
+          setMonitor("activity", "online",
+            relevant.length + " recent project updates · Daily-Log snapshot generated " + formatAge(snapshot.generated_at));
           activityList.replaceChildren();
           if (!relevant.length) {
             const empty = document.createElement("li");
             empty.className = "activity-empty";
-            empty.textContent = "No supported public activity was found in the latest 100 GitHub events. GitHub only exposes a limited recent event history.";
+            empty.textContent = "Daily-Log is up to date. No recent activity was recorded across the other public projects.";
             activityList.append(empty);
-            activityUpdated.textContent = "Checked just now · no matching events";
           } else {
-            for (const entry of relevant) {
-              const event = entry.event;
+            const labels = { commit: "Commit", pull_request: "Pull request", issue: "Issue", release: "Release" };
+            for (const event of relevant) {
               const item = document.createElement("li");
               item.className = "activity-item";
 
               const copy = document.createElement("span");
               const title = document.createElement("a");
               title.className = "activity-title";
-              title.textContent = entry.description;
-              const repoName = event.repo && event.repo.name ? event.repo.name : "";
-              const repoParts = repoName.split("/");
-              if (repoParts.length === 2 && repoParts.every(Boolean)) {
-                title.href = "https://github.com/" + repoParts.map(encodeURIComponent).join("/");
+              title.textContent = (labels[event.type] || "Update") + " · " + event.title.trim();
+              let eventUrl = "";
+              try {
+                const parsed = new URL(event.url);
+                if (parsed.protocol === "https:" && parsed.hostname === "github.com") eventUrl = parsed.href;
+              } catch (_) {}
+              if (eventUrl) {
+                title.href = eventUrl;
                 title.target = "_blank";
                 title.rel = "noopener noreferrer";
-              } else {
-                title.removeAttribute("href");
               }
 
               const repo = document.createElement("a");
               repo.className = "activity-repo";
-              repo.textContent = repoName || "GitHub";
-              if (repoName) {
-                repo.href = "https://github.com/" + repoParts.map(encodeURIComponent).join("/");
-                repo.target = "_blank";
-                repo.rel = "noopener noreferrer";
-              }
+              repo.textContent = event.repository + (event.actor ? " · by " + event.actor : "");
+              repo.href = "https://github.com/" + event.repository.split("/").map(encodeURIComponent).join("/");
+              repo.target = "_blank";
+              repo.rel = "noopener noreferrer";
               copy.append(title, repo);
 
               const time = document.createElement("time");
               time.className = "activity-time";
-              if (event.created_at && !Number.isNaN(Date.parse(event.created_at))) {
-                time.dateTime = event.created_at;
-                time.textContent = formatAge(event.created_at);
-              } else {
-                time.textContent = "Recently";
-              }
+              time.dateTime = event.occurred_at;
+              time.textContent = formatAge(event.occurred_at);
               item.append(copy, time);
               activityList.append(item);
             }
-            activityUpdated.textContent = "Showing " + relevant.length + " recent events · checked just now";
           }
+          const total = snapshot.events.filter((event) =>
+            event && event.repository !== "michaelkage/Daily-Log" &&
+            ["commit", "pull_request", "issue", "release"].includes(event.type)
+          ).length;
+          activityUpdated.textContent = "Showing " + relevant.length + " of " + total +
+            " project updates · Daily-Log refreshed " + formatAge(snapshot.generated_at);
+          lastActivityFetchAt = Date.now();
         } catch (error) {
-          setMonitor("activity", "error", error && error.name === "AbortError" ? "Request timed out after 8 seconds" : "GitHub events API request failed");
+          setMonitor("activity", "error",
+            error && error.name === "AbortError" ? "Daily-Log snapshot request timed out after 8 seconds" :
+            error && error.message ? error.message : "Daily-Log activity snapshot unavailable");
           activityList.replaceChildren();
           const empty = document.createElement("li");
           empty.className = "activity-empty";
-          empty.textContent = error && error.name === "AbortError"
-            ? "GitHub activity request timed out after 8 seconds. Project links and maintained stage information remain available above."
-            : error && /403|429/.test(error.message)
-              ? "GitHub activity is temporarily rate-limited. Try again after the API limit resets."
-              : "Public activity feed unavailable. Project links and maintained stage information remain available above.";
+          empty.textContent = "The shared activity feed is temporarily unavailable. Daily-Log remains the source of truth; try Check again shortly.";
           activityList.append(empty);
-          activityUpdated.textContent = "Feed unavailable";
+          activityUpdated.textContent = "Shared activity feed unavailable";
         } finally {
           activityList.removeAttribute("aria-busy");
           activityLoading = false;
           activityRefresh.disabled = false;
-          activityRefresh.textContent = "Refresh feed";
+          activityRefresh.textContent = "Check again";
         }
       };
+
       activityRefresh.addEventListener("click", loadRecentActivity);
       loadRecentActivity();
+      window.setInterval(() => {
+        if (document.visibilityState === "visible" && Date.now() - lastActivityFetchAt >= activityRefreshInterval) {
+          loadRecentActivity();
+        }
+      }, 60 * 1000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && Date.now() - lastActivityFetchAt >= activityRefreshInterval) {
+          loadRecentActivity();
+        }
+      });
 
       // Installable shell: cache only the gateway, never its production sub-apps or API data.
       const installAction=document.getElementById("pwa-install");
