@@ -99,11 +99,11 @@ jobs:
           const end = html.indexOf("</script>", start);
           const script = start >= 0 && end > start ? html.slice(start + 8, end) : "";
           if (!html.includes('id="telemetry-refresh"')) throw new Error("Repository telemetry retry control is missing.");
-          if (!/telemetryRefresh\\.addEventListener\\("click",\\s*loadRepositoryTelemetry\\)/.test(script)) {
+          if (!script.includes('telemetryRefresh.addEventListener("click", loadRepositoryTelemetry)')) {
             throw new Error("Repository telemetry retry control is not connected to its loader.");
           }
-          if (!/const fetchJsonWithTimeout = async/.test(script) || !/await response\\.json\\(\\)/.test(script) ||
-              !/finally\\s*\\{\\s*window\\.clearTimeout\\(timeout\\)/.test(script)) {
+          if (!script.includes("const fetchJsonWithTimeout = async") || !script.includes("await response.json()") ||
+              !script.includes("window.clearTimeout(timeout)")) {
             throw new Error("Bounded JSON request helper is missing.");
           }
           const activityStart = script.indexOf('const activityList = document.getElementById("activity-list")');
@@ -125,7 +125,7 @@ jobs:
           if (!activity.includes("activityRefreshInterval") || !activity.includes("visibilitychange")) {
             throw new Error("The shared activity feed must refresh while the page remains open.");
           }
-          if (!/activityRefresh\\.addEventListener\\("click",\\s*loadRecentActivity\\)/.test(activity)) {
+          if (!activity.includes('activityRefresh.addEventListener("click", loadRecentActivity)')) {
             throw new Error("The activity refresh control is not connected.");
           }
           console.log("Repository telemetry and Daily-Log shared activity integration are valid.");
