@@ -729,19 +729,33 @@
     .portfolio-projects .section-label { color:var(--text); font-family:var(--display); font-size:clamp(34px,5vw,52px); font-weight:500; letter-spacing:-.055em; text-transform:none; }
     .section-period { color:var(--cyan); font-family:var(--mono); font-size:10px; letter-spacing:.1em; }
     .portfolio-projects .section-hint { color:var(--muted); font-size:8px; }
-    .portfolio-projects .repo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; border-top:1px solid var(--line); }
-    .portfolio-projects .repo-card { position:relative; min-height:180px; padding:22px 34px 22px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; }
+    .portfolio-projects .repo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:34px 22px; border-top:1px solid var(--line); padding-top:22px; }
+    .portfolio-projects .repo-card { position:relative; display:flex; min-width:0; flex-direction:column; padding:0 0 17px; border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; }
     .portfolio-projects .repo-card:hover { transform:none; border-color:var(--cyan); background:transparent; }
-    .portfolio-projects .repo-card .app-name { margin:0 0 9px; color:var(--text); font-family:var(--display); font-size:25px; font-weight:500; letter-spacing:-.035em; }
-    .portfolio-projects .repo-card .app-desc { display:block; min-height:44px; max-width:440px; color:#666158; font-family:var(--display); font-size:15px; line-height:1.45; }
-    .portfolio-projects .repo-card .app-meta { display:block; margin-top:14px; color:var(--muted); font-size:8px; letter-spacing:.06em; }
-    .project-card-footer { display:flex; flex-wrap:wrap; gap:16px; margin-top:11px; font-size:8px; letter-spacing:.08em; text-transform:uppercase; }
+    .project-cover { position:relative; display:flex; min-height:180px; aspect-ratio:16/9; align-items:flex-end; justify-content:space-between; gap:12px; overflow:hidden; margin-bottom:17px; padding:17px; border:1px solid rgba(23,23,21,.14); background:linear-gradient(135deg,#252b36,#11151d); color:#f7f4ed; isolation:isolate; }
+    .project-cover::before { position:absolute; z-index:-1; inset:0; content:""; opacity:.55; background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px); background-size:24px 24px; mask-image:linear-gradient(135deg,#000,transparent 82%); }
+    .project-cover::after { position:absolute; z-index:-1; width:210px; height:210px; right:-54px; top:-86px; content:""; border:1px solid rgba(255,255,255,.3); border-radius:50%; box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025); }
+    .project-cover.has-image { background:#171b22; }
+    .project-cover-image { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; opacity:.82; transition:transform .45s ease,opacity .25s ease; }
+    .repo-card:hover .project-cover-image { transform:scale(1.035); opacity:1; }
+    .project-cover.is-fallback .project-cover-image { display:none; }
+    .project-cover-copy { min-width:0; }
+    .project-cover-index,.project-cover-kind { display:block; color:rgba(255,255,255,.68); font-size:8px; letter-spacing:.16em; text-transform:uppercase; }
+    .project-cover-title { display:block; max-width:420px; margin-top:10px; color:#fff; font-family:var(--display); font-size:clamp(24px,3vw,42px); line-height:.95; letter-spacing:-.05em; overflow-wrap:anywhere; }
+    .project-cover-mark { flex:0 0 auto; color:rgba(255,255,255,.88); font-family:var(--display); font-size:clamp(35px,6vw,72px); line-height:.8; letter-spacing:-.09em; }
+    .portfolio-projects .repo-card .app-name { margin:0 0 8px; color:var(--text); font-family:var(--display); font-size:clamp(23px,2.6vw,30px); font-weight:500; letter-spacing:-.04em; }
+    .portfolio-projects .repo-card .app-desc { display:block; min-height:42px; max-width:540px; color:#666158; font-family:var(--display); font-size:16px; line-height:1.45; }
+    .project-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:13px; }
+    .project-tag { padding:5px 7px; border:1px solid var(--line); color:var(--muted); font-size:7px; letter-spacing:.08em; text-transform:uppercase; }
+    .portfolio-projects .repo-card .app-meta { display:block; margin-top:13px; color:var(--muted); font-size:8px; letter-spacing:.06em; }
+    .project-card-footer { display:flex; flex-wrap:wrap; gap:16px; margin-top:13px; font-size:8px; letter-spacing:.08em; text-transform:uppercase; }
     .project-card-footer a { color:var(--cyan); text-decoration:none; }
     .project-card-footer a:hover { text-decoration:underline; }
-    .projects-footer { display:flex; justify-content:space-between; gap:14px; margin-top:17px; color:var(--muted); font-size:8px; line-height:1.6; }
+    .projects-footer { display:flex; justify-content:space-between; gap:14px; margin-top:20px; color:var(--muted); font-size:8px; line-height:1.6; }
     .projects-footer a { color:var(--text); text-decoration:none; }
     .projects-footer a:hover { color:var(--cyan); }
     .portfolio-projects .repo-empty { grid-column:1/-1; padding:22px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; color:var(--muted); }
+    @media(max-width:620px) { .project-cover { min-height:150px; } .project-cover-title { font-size:29px; } }
     .portfolio-hero + .legacy-launcher { display:none!important; }
     @media(max-width:620px) {
       .portfolio-hero { padding:70px 0 48px; }
@@ -2121,16 +2135,53 @@
         card.className = "repo-card project-card";
         card.dataset.repo = repository.full_name;
         card.dataset.pushed = String(Date.parse(repository.pushed_at) || 0);
+
+        const cover = document.createElement("div");
+        cover.className = "project-cover is-fallback";
+        cover.setAttribute("aria-label", repository.name + " project preview");
+        const preview = document.createElement("img");
+        preview.className = "project-cover-image";
+        preview.alt = "";
+        preview.loading = "lazy";
+        preview.decoding = "async";
+        preview.referrerPolicy = "no-referrer";
+        preview.src = "https://opengraph.githubassets.com/1/" + repository.full_name;
+        preview.addEventListener("load", () => cover.classList.add("has-image"));
+        preview.addEventListener("error", () => cover.classList.add("is-fallback"));
+        const coverCopy = document.createElement("div");
+        coverCopy.className = "project-cover-copy";
+        const coverIndex = document.createElement("span");
+        coverIndex.className = "project-cover-index";
+        coverIndex.textContent = "SELECTED WORK / " + String(index + 1).padStart(2, "0");
+        const coverTitle = document.createElement("strong");
+        coverTitle.className = "project-cover-title";
+        coverTitle.textContent = repository.name.replace(/[-_]+/g, " ");
+        coverCopy.append(coverIndex, coverTitle);
+        const coverMark = document.createElement("span");
+        coverMark.className = "project-cover-mark";
+        coverMark.setAttribute("aria-hidden", "true");
+        coverMark.textContent = repository.name.split(/[-_\s]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+        cover.append(preview, coverCopy, coverMark);
+
         const name = document.createElement("span");
         name.className = "app-name";
         name.textContent = repository.name;
         const description = document.createElement("span");
         description.className = "app-desc";
         description.textContent = repository.description || "An open-source project by Michael Kage.";
+        const tags = document.createElement("div");
+        tags.className = "project-tags";
+        const tagValues = [repository.language, ...(Array.isArray(repository.topics) ? repository.topics.slice(0, 3) : [])].filter(Boolean);
+        tagValues.forEach(value => {
+          const tag = document.createElement("span");
+          tag.className = "project-tag";
+          tag.textContent = value;
+          tags.append(tag);
+        });
         const meta = document.createElement("span");
         meta.className = "app-meta";
         meta.dataset.repoMeta = "";
-        meta.textContent = [repository.language, "Updated " + formatAge(repository.pushed_at)].filter(Boolean).join(" · ");
+        meta.textContent = [repository.language, repository.stargazers_count ? repository.stargazers_count + " stars" : "", "Updated " + formatAge(repository.pushed_at)].filter(Boolean).join(" · ");
         meta.dataset.state = "ready";
         const footer = document.createElement("div");
         footer.className = "project-card-footer";
@@ -2153,7 +2204,9 @@
             }
           } catch (_) {}
         }
-        card.append(name, description, meta, footer);
+        card.append(cover, name, description);
+        if (tagValues.length) card.append(tags);
+        card.append(meta, footer);
         return card;
       };
       const loadRepositoryTelemetry = async () => {
