@@ -10,7 +10,7 @@ The portfolio uses plain HTML, CSS, and JavaScript. It has no framework, build s
 
 - **Introduction:** a concise overview of the developer and the kind of software being built.
 - **Selected work:** up to eight recently updated, public, non-fork, non-archived repositories, fetched from the GitHub account at page load.
-- **Project cards:** GitHub social-preview artwork when available, with a designed typographic fallback; repository description, language and topic tags, star count, last push recency, source link, and an optional live-project link.
+- **Project cards:** automatically captured browser screenshots of live project homepages when available, with GitHub social-preview artwork and a designed typographic cover as fallbacks; repository description, language and topic tags, star count, last push recency, source link, and an optional live-project link.
 - **Full repository index:** a link to GitHub for the complete repository catalogue.
 - **Development journal:** Daily-Log owns repository histories, activity timelines, project analytics, and engineering notes. The portfolio links there rather than duplicating those views.
 
@@ -33,7 +33,10 @@ The optional desktop environment and command palette remain available as seconda
 - Static HTML, CSS, and vanilla JavaScript.
 - One bounded GitHub REST request loads the public repository inventory.
 - Project cards are created from the live response; no manually maintained project shortlist.
-- Each card uses the repository's GitHub Open Graph preview image when available. If no preview exists or the image fails to load, the card falls back to a generated typographic cover using the repository name.
+- A scheduled GitHub Actions job discovers the same eight featured repositories, captures their live homepage or GitHub Pages site with headless Chromium, and publishes optimized JPEG previews to `assets/project-previews/`.
+- Browser screenshots use a 1440×810 viewport and a 480 KB per-image budget. The pipeline only captures public HTTPS targets and validates DNS-resolved addresses to avoid private-network destinations.
+- The generated `assets/project-previews/manifest.json` maps repository full names to their latest successful capture. Failed or unavailable sites retain the GitHub Open Graph image fallback, followed by a generated typographic cover.
+- The preview workflow runs daily and can be started manually from GitHub Actions. Its commits only update the preview asset directory and do not trigger another capture run.
 - Language, up to three GitHub topics, stars, and update recency provide project context without reproducing the activity history maintained by Daily-Log.
 - Forks, archived repositories, the portfolio repository, and Daily-Log are excluded from the selected-work grid.
 - The live list is limited to the eight most recently pushed qualifying repositories.
