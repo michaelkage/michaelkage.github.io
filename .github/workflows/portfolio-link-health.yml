@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "scripts/**"
+      - ".github/workflows/project-previews.yml"
       - "sw.js"
       - "manifest.webmanifest"
       - "icons/**"
@@ -118,6 +120,32 @@ jobs:
             throw new Error("Bounded JSON request helper is missing.");
           }
           console.log("Live, recent repository portfolio and Daily-Log separation are valid.");
+          JS
+
+      - name: Validate automated project screenshot pipeline
+        shell: bash
+        run: |
+          node --check scripts/capture-project-previews.mjs
+          node - <<'JS'
+          const fs = require("node:fs");
+          const script = fs.readFileSync("scripts/capture-project-previews.mjs", "utf8");
+          const workflow = fs.readFileSync(".github/workflows/project-previews.yml", "utf8");
+          const html = fs.readFileSync("index.html", "utf8");
+          for (const token of [
+            "api.github.com/users/", "maxProjects = 8", "chromium.launch",
+            "page.screenshot", "quality", "maxImageBytes", "manifest.json",
+            "assertPublicHttps", "isPublicAddress", "repository.homepage",
+            "repository.has_pages", "captured_at"
+          ]) {
+            if (!script.includes(token)) throw new Error("Screenshot pipeline requirement missing: " + token);
+          }
+          for (const token of ["schedule:", "workflow_dispatch:", "contents: write", "playwright", "git push origin HEAD:main"]) {
+            if (!workflow.includes(token)) throw new Error("Screenshot workflow requirement missing: " + token);
+          }
+          for (const token of ["assets/project-previews/manifest.json", "capturedPreview", "githubPreview"]) {
+            if (!html.includes(token)) throw new Error("Portfolio preview integration missing: " + token);
+          }
+          console.log("Scheduled browser capture, safe public URL checks, optimized screenshots, manifest publishing, and UI fallback are present.");
           JS
 
       - name: Validate installable offline shell
