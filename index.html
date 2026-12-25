@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eeeae1">
-  <meta name="description" content="A working index of Michael Kage's applications, experiments, repositories, and engineering activity.">
+  <meta name="description" content="Michael Kage builds software products, tools, and systems. Explore selected projects and open-source work.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://michaelkage.github.io/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,11 +15,11 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://michaelkage.github.io/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MK.SYSTEMS // Engineering Index">
-  <meta name="twitter:description" content="Production apps, open repositories, and the trail of decisions behind them.">
-  <meta property="og:title" content="Michael Kage | System Gateway">
-  <meta property="og:description" content="A working index of applications, experiments, repositories, and engineering activity.">
-  <title>Michael Kage // System Gateway</title>
+  <meta name="twitter:title" content="Michael Kage | Software Portfolio">
+  <meta name="twitter:description" content="Software products, tools, and systems built by Michael Kage.">
+  <meta property="og:title" content="Michael Kage | Software Portfolio">
+  <meta property="og:description" content="A portfolio of software products, tools, and systems built by Michael Kage.">
+  <title>Michael Kage — Software Portfolio</title>
   <style>
     :root {
       color-scheme: dark;
@@ -735,7 +735,9 @@
     .portfolio-projects .repo-card .app-name { margin:0 0 9px; color:var(--text); font-family:var(--display); font-size:25px; font-weight:500; letter-spacing:-.035em; }
     .portfolio-projects .repo-card .app-desc { display:block; min-height:44px; max-width:440px; color:#666158; font-family:var(--display); font-size:15px; line-height:1.45; }
     .portfolio-projects .repo-card .app-meta { display:block; margin-top:14px; color:var(--muted); font-size:8px; letter-spacing:.06em; }
-    .project-card-footer { display:block; margin-top:11px; color:var(--cyan); font-size:8px; letter-spacing:.08em; text-transform:uppercase; }
+    .project-card-footer { display:flex; flex-wrap:wrap; gap:16px; margin-top:11px; font-size:8px; letter-spacing:.08em; text-transform:uppercase; }
+    .project-card-footer a { color:var(--cyan); text-decoration:none; }
+    .project-card-footer a:hover { text-decoration:underline; }
     .projects-footer { display:flex; justify-content:space-between; gap:14px; margin-top:17px; color:var(--muted); font-size:8px; line-height:1.6; }
     .projects-footer a { color:var(--text); text-decoration:none; }
     .projects-footer a:hover { color:var(--cyan); }
@@ -2115,11 +2117,8 @@
       const telemetryRefresh = document.getElementById("telemetry-refresh");
       const projectLanguageSet = new Set();
       const renderProjectCard = (repository, index) => {
-        const card = document.createElement("a");
+        const card = document.createElement("article");
         card.className = "repo-card project-card";
-        card.href = repository.html_url;
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
         card.dataset.repo = repository.full_name;
         card.dataset.pushed = String(Date.parse(repository.pushed_at) || 0);
         const name = document.createElement("span");
@@ -2133,9 +2132,27 @@
         meta.dataset.repoMeta = "";
         meta.textContent = [repository.language, "Updated " + formatAge(repository.pushed_at)].filter(Boolean).join(" · ");
         meta.dataset.state = "ready";
-        const footer = document.createElement("span");
+        const footer = document.createElement("div");
         footer.className = "project-card-footer";
-        footer.textContent = repository.homepage ? "Live project ↗" : "View source ↗";
+        const sourceLink = document.createElement("a");
+        sourceLink.href = repository.html_url;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        sourceLink.textContent = "Source ↗";
+        footer.append(sourceLink);
+        if (typeof repository.homepage === "string" && repository.homepage.trim()) {
+          try {
+            const liveUrl = new URL(repository.homepage.trim());
+            if (liveUrl.protocol === "https:" || liveUrl.protocol === "http:") {
+              const liveLink = document.createElement("a");
+              liveLink.href = liveUrl.href;
+              liveLink.target = "_blank";
+              liveLink.rel = "noopener noreferrer";
+              liveLink.textContent = "Live project ↗";
+              footer.append(liveLink);
+            }
+          } catch (_) {}
+        }
         card.append(name, description, meta, footer);
         return card;
       };
