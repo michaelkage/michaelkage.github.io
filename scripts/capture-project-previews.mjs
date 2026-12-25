@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { mkdir, readdir, stat, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, stat, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
@@ -121,7 +121,6 @@ async function capture(browser, repository, url) {
     let image;
     for (const quality of [76, 68, 58]) {
       image = await page.screenshot({
-        path: base,
         type: "jpeg",
         quality,
         animations: "disabled",
@@ -131,6 +130,7 @@ async function capture(browser, repository, url) {
       if (image.byteLength <= maxImageBytes) break;
     }
     if (!image || image.byteLength > maxImageBytes) throw new Error("Screenshot exceeds the 480 KB publishing budget.");
+    await writeFile(base, image);
 
     return {
       path: `./assets/project-previews/${repository.name}.jpg`,
@@ -155,11 +155,16 @@ const featured = repositories
     !excluded.has(repository.full_name) && typeof repository.html_url === "string" &&
     Number.isFinite(Date.parse(repository.pushed_at)))
   .sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at))
-  .slice(0, maxProjects)
   .map(repository => ({ repository, url: resolveProjectUrl(repository) }))
-  .filter(item => item.url);
+  .filter(item => item.url)
+  .slice(0, maxProjects);
 
 console.log(`Found ${featured.length} featured repositories with a configured live homepage or GitHub Pages site.`);
+let previousRepositories = {};
+try {
+  const previous = JSON.parse(await readFile(path.join(outputDir, "manifest.json"), "utf8"));
+  previousRepositories = previous.repositories && typeof previous.repositories === "object" ? previous.repositories : {};
+} catch {}
 const browser = await chromium.launch({ headless: true });
 const captured = {};
 try {
@@ -171,6 +176,17 @@ try {
       console.log(`Saved ${captured[repository.full_name].path} (${captured[repository.full_name].bytes} bytes)`);
     } catch (error) {
       console.warn(`Skipped ${repository.full_name}: ${error.message}`);
+      const previous = previousRepositories[repository.full_name];
+      if (previous?.path?.startsWith("./assets/project-previews/")) {
+        const previousPath = path.resolve(previous.path);
+        if (previousPath.startsWith(`${outputDir}${path.sep}`)) {
+          try {
+            await stat(previousPath);
+            captured[repository.full_name] = { ...previous, last_attempt_at: new Date().toISOString(), last_attempt_error: error.message.slice(0, 240) };
+            console.log(`Retained last successful preview for ${repository.full_name}.`);
+          } catch {}
+        }
+      }
     }
   }
 } finally {
