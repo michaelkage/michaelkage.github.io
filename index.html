@@ -710,7 +710,7 @@
     }
 
     /* Portfolio presentation: projects are the content, the old launcher stays available as a utility. */
-    .legacy-launcher,.legacy-panel { display:none!important; }
+    .legacy-launcher,.legacy-panel,.boot-screen { display:none!important; }\n    .top-actions .utility-button,.top-actions .status { display:none!important; }\n    .top-link { color:var(--muted); font-size:8px; letter-spacing:.1em; text-decoration:none; }\n    .top-link:hover { color:var(--cyan); }
     .portfolio-hero { padding:clamp(74px,12vw,142px) 0 68px; border-bottom:1px solid var(--line); }
     .portfolio-hero .hero-kicker { color:var(--cyan); font-size:10px; letter-spacing:.16em; }
     .portfolio-hero h1 { max-width:900px; margin:24px 0 22px; font-family:var(--display); font-size:clamp(54px,10vw,112px); font-weight:500; line-height:.88; letter-spacing:-.075em; }
@@ -771,11 +771,11 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">⌘</div>
         <div>
-          <p class="eyebrow">Independent systems // Engineering index</p>
-          <p class="brand-name">MK.SYSTEMS</p>
+          <p class="eyebrow">Software portfolio // Independent developer</p>
+          <p class="brand-name">MICHAEL KAGE</p>
         </div>
       </div>
-      <div class="top-actions"><button class="utility-button" id="desktop-open" type="button">▦ DESKTOP <kbd>Ctrl ⇧ D</kbd></button><button class="utility-button" id="palette-open" type="button">⌕ COMMAND <kbd>Ctrl K</kbd></button><button class="utility-button" id="settings-open" type="button" aria-haspopup="dialog">⚙ SETTINGS <kbd>Ctrl ,</kbd></button><span class="status">Gateway online</span></div>
+      <div class="top-actions"><a class="top-link" href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="top-link" href="https://michaelkage.github.io/Daily-Log/">DAILY-LOG ↗</a><button class="utility-button" id="desktop-open" type="button">▦ DESKTOP <kbd>Ctrl ⇧ D</kbd></button><button class="utility-button" id="palette-open" type="button">⌕ COMMAND <kbd>Ctrl K</kbd></button><button class="utility-button" id="settings-open" type="button" aria-haspopup="dialog">⚙ SETTINGS <kbd>Ctrl ,</kbd></button><span class="status">Available</span></div>
     </header>
 
     <section class="hero portfolio-hero" aria-labelledby="page-title">
