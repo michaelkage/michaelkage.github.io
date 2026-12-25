@@ -10,7 +10,7 @@ The portfolio uses plain HTML, CSS, and JavaScript. It has no framework, build s
 
 - **Introduction:** a concise overview of the developer and the kind of software being built.
 - **Selected work:** up to eight recently updated, public, non-fork, non-archived repositories, fetched from the GitHub account at page load.
-- **Project cards:** repository name, GitHub description, primary language, last push recency, and direct links to source code and, when supplied by the repository, a live project.
+- **Project cards:** GitHub social-preview artwork when available, with a designed typographic fallback; repository description, language and topic tags, star count, last push recency, source link, and an optional live-project link.
 - **Full repository index:** a link to GitHub for the complete repository catalogue.
 - **Development journal:** Daily-Log owns repository histories, activity timelines, project analytics, and engineering notes. The portfolio links there rather than duplicating those views.
 
@@ -33,6 +33,8 @@ The optional desktop environment and command palette remain available as seconda
 - Static HTML, CSS, and vanilla JavaScript.
 - One bounded GitHub REST request loads the public repository inventory.
 - Project cards are created from the live response; no manually maintained project shortlist.
+- Each card uses the repository's GitHub Open Graph preview image when available. If no preview exists or the image fails to load, the card falls back to a generated typographic cover using the repository name.
+- Language, up to three GitHub topics, stars, and update recency provide project context without reproducing the activity history maintained by Daily-Log.
 - Forks, archived repositories, the portfolio repository, and Daily-Log are excluded from the selected-work grid.
 - The live list is limited to the eight most recently pushed qualifying repositories.
 - GitHub API failures produce a clear fallback link to the public profile. Project cards distinguish source links from verified HTTP(S) homepage links.
