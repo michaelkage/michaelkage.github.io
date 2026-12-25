@@ -64,9 +64,15 @@ The retained desktop utilities store preferences in the current browser profile.
 .
 ├── .github/
 │   └── workflows/
-│       └── portfolio-link-health.yml
+│       ├── portfolio-link-health.yml
+│       └── project-previews.yml
+├── assets/
+│   └── project-previews/
+│       └── manifest.json (generated)
 ├── icons/
 │   └── mk-system.svg
+├── scripts/
+│   └── capture-project-previews.mjs
 ├── index.html
 ├── manifest.webmanifest
 ├── sw.js
