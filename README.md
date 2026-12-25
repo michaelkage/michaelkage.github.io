@@ -15,14 +15,14 @@ This project intentionally uses plain HTML, CSS, and JavaScript. It has no frame
 | OmniPocket | `/OmniPocket/` |
 | WasteLens dashboard prototype | `/wastelens-dashboard-prototype/` |
 
-The root gateway links to the public repository directory and keeps manually maintained project-stage information separate from automatically fetched GitHub activity.
+The root gateway links to the public repository directory and keeps manually maintained project-stage information separate from automatically fetched GitHub activity. The public activity feed reads `https://michaelkage.github.io/Daily-Log/data/dashboard.json`, excludes Daily-Log's own maintenance events, and refreshes on page load, every 15 minutes while visible, and when the tab becomes active again. It checks snapshot freshness before displaying the feed.
 
 ## Gateway features
 
 - First-visit boot sequence with a local replay setting.
 - Six primary application shortcuts and a searchable command palette.
 - Repository directory with search and sorting.
-- GitHub repository telemetry and recent public activity.
+- GitHub repository telemetry and a live portfolio activity feed sourced from Daily-Log's normalized snapshots.
 - System monitor for GitHub API, activity feed, and production-route reachability.
 - Desktop environment with live same-origin previews for Campus Plug and OmniPocket.
 - Window controls: drag, resize, minimize, maximize, restore, and close.
