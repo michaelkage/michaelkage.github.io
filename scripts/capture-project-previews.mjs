@@ -1,5 +1,5 @@
 import { createRequire } from "node:module";
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, stat, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
@@ -18,21 +18,20 @@ const excluded = new Set([`${owner}/michaelkage.github.io`, `${owner}/Daily-Log`
 const maxProjects = 8;
 const maxImageBytes = 480_000;
 
+const addressCache = new Map();
+
 function isPublicAddress(address) {
   if (address.includes(":")) {
     const normalized = address.toLowerCase();
-    return normalized !== "::1" && !normalized.startsWith("fc") &&
-      !normalized.startsWith("fd") && !normalized.startsWith("fe80:") &&
-      normalized !== "::" && !normalized.startsWith("2001:db8:");
+    return /^[23]/.test(normalized) && !normalized.startsWith("2001:db8:");
   }
   const parts = address.split(".").map(Number);
   if (parts.length !== 4 || parts.some(value => !Number.isInteger(value) || value < 0 || value > 255)) return false;
   const [a, b] = parts;
-  return a !== 0 && a !== 10 && a !== 127 && a !== 169 ||
-    (a === 172 && b >= 16 && b <= 31) ||
-    (a === 192 && b === 168) ||
-    (a === 169 && b === 254) ? false :
-    !(a === 100 && b >= 64 && b <= 127) && !(a >= 224);
+  const privateOrReserved = a === 0 || a === 10 || a === 127 || a >= 224 ||
+    (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127);
+  return !privateOrReserved;
 }
 
 async function assertPublicHttps(rawUrl) {
@@ -46,7 +45,11 @@ async function assertPublicHttps(rawUrl) {
     if (!isPublicAddress(url.hostname)) throw new Error("Private IP targets are not allowed.");
     return url;
   }
-  const addresses = await lookup(url.hostname, { all: true, verbatim: true });
+  let addresses = addressCache.get(url.hostname);
+  if (!addresses) {
+    addresses = await lookup(url.hostname, { all: true, verbatim: true });
+    addressCache.set(url.hostname, addresses);
+  }
   if (!addresses.length || addresses.some(entry => !isPublicAddress(entry.address))) {
     throw new Error("The project hostname does not resolve exclusively to public addresses.");
   }
@@ -88,10 +91,13 @@ async function capture(browser, repository, url) {
   page.setDefaultNavigationTimeout(45_000);
   await page.route("**/*", async route => {
     const requestUrl = route.request().url();
-    if (requestUrl.startsWith("https://") || requestUrl.startsWith("data:") || requestUrl.startsWith("blob:")) {
+    if (requestUrl.startsWith("data:") || requestUrl.startsWith("blob:")) return route.continue();
+    try {
+      await assertPublicHttps(requestUrl);
       return route.continue();
+    } catch {
+      return route.abort();
     }
-    return route.abort();
   });
 
   try {
@@ -184,9 +190,9 @@ for (const filename of await readdir(outputDir)) {
   if (filename.endsWith(".jpg") && !currentFiles.has(filename)) {
     // Keep historical files out of the published tree once a repository leaves the current capture set.
     const filePath = path.join(outputDir, filename);
-    const stat = await (await import("node:fs/promises")).stat(filePath);
-    if (Date.now() - stat.mtimeMs > 30 * 24 * 60 * 60 * 1000) {
-      await (await import("node:fs/promises")).unlink(filePath);
+    const fileStat = await stat(filePath);
+    if (Date.now() - fileStat.mtimeMs > 30 * 24 * 60 * 60 * 1000) {
+      await unlink(filePath);
     }
   }
 }
