@@ -103,7 +103,7 @@ jobs:
             'https://api.github.com/users/michaelkage/repos?per_page=100&type=public&sort=updated&direction=desc',
             'MAX_FEATURED_PROJECTS = 8', '!repo.fork', '!repo.archived',
             'michaelkage/michaelkage.github.io', 'michaelkage/Daily-Log',
-            'repo.pushed_at', 'repository.description', 'repository.language'
+            'repo.pushed_at', 'repository.description', 'repository.language', 'repository.topics', 'repository.stargazers_count', 'opengraph.githubassets.com', 'project-cover-image', 'project-tags'
           ]) {
             if (!html.includes(token) && !script.includes(token)) throw new Error("Portfolio inventory requirement missing: " + token);
           }
