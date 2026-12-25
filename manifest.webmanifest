@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "MK.SYSTEMS // Gateway",
-  "short_name": "MK.SYSTEMS",
-  "description": "A central launcher for production applications, repositories, and engineering activity.",
+  "name": "Michael Kage — Software Portfolio",
+  "short_name": "MK Portfolio",
+  "description": "Software projects and open-source work by Michael Kage.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
