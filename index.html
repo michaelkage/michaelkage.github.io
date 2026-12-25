@@ -1126,7 +1126,7 @@
           card.hidden = !matches;
           if (matches) visible++;
         }
-        repoCount.textContent = visible + " of " + directoryCards.length + " entries";
+        repoCount.textContent = visible + " recent projects";
         repoEmpty.hidden = visible !== 0;
       };
       repoSearch.addEventListener("input", filterRepositories);
