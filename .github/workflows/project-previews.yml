@@ -1,0 +1,61 @@
+name: Refresh live project previews
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/capture-project-previews.mjs"
+      - ".github/workflows/project-previews.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project-preview-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    name: Capture current featured projects
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install browser capture runtime
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/project-preview"
+          npm install --prefix "$RUNNER_TEMP/project-preview" --no-save playwright@1.57.0
+          "$RUNNER_TEMP/project-preview/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: Capture live application interfaces
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PLAYWRIGHT_MODULE_PATH: ${{ runner.temp }}/project-preview/node_modules/playwright
+        run: node scripts/capture-project-previews.mjs
+
+      - name: Publish refreshed previews to main
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/project-previews
+          if git diff --cached --quiet; then
+            echo "Project previews are unchanged; no commit required."
+            exit 0
+          fi
+          git commit -m "chore: refresh live project previews"
+          git push origin HEAD:main
