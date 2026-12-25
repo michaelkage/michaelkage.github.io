@@ -89,7 +89,7 @@ jobs:
           console.log("Stable app identity, session recovery, lifecycle states, and launch history are present.");
           JS
 
-      - name: Validate repository telemetry and shared activity integration
+      - name: Validate live portfolio project inventory
         shell: bash
         run: |
           node - <<'JS'
@@ -98,37 +98,26 @@ jobs:
           const start = html.indexOf("<script>");
           const end = html.indexOf("</script>", start);
           const script = start >= 0 && end > start ? html.slice(start + 8, end) : "";
-          if (!html.includes('id="telemetry-refresh"')) throw new Error("Repository telemetry retry control is missing.");
-          if (!script.includes('telemetryRefresh.addEventListener("click", loadRepositoryTelemetry)')) {
-            throw new Error("Repository telemetry retry control is not connected to its loader.");
+          for (const token of [
+            'id="projects"', 'id="repo-grid"', 'id="repo-count"',
+            'https://api.github.com/users/michaelkage/repos?per_page=100&type=public&sort=updated&direction=desc',
+            'MAX_FEATURED_PROJECTS = 8', '!repo.fork', '!repo.archived',
+            'michaelkage/michaelkage.github.io', 'michaelkage/Daily-Log',
+            'repo.pushed_at', 'repository.description', 'repository.language'
+          ]) {
+            if (!html.includes(token) && !script.includes(token)) throw new Error("Portfolio inventory requirement missing: " + token);
+          }
+          if (!script.includes("renderProjectCard") || !script.includes("repoGrid.append(card)")) {
+            throw new Error("Repository cards must be generated from live GitHub data.");
+          }
+          if (!html.includes("Daily-Log") || !html.includes("Development journal")) {
+            throw new Error("The portfolio must link to Daily-Log without duplicating its activity dashboard.");
           }
           if (!script.includes("const fetchJsonWithTimeout = async") || !script.includes("await response.json()") ||
               !script.includes("window.clearTimeout(timeout)")) {
             throw new Error("Bounded JSON request helper is missing.");
           }
-          const activityStart = script.indexOf('const activityList = document.getElementById("activity-list")');
-          const activityEnd = script.indexOf('const installAction=', activityStart);
-          if (activityStart < 0 || activityEnd < 0) throw new Error("Shared activity loader is missing.");
-          const activity = script.slice(activityStart, activityEnd);
-          if (!activity.includes("https://michaelkage.github.io/Daily-Log/data/dashboard.json")) {
-            throw new Error("The gateway must consume Daily-Log's published activity snapshot.");
-          }
-          if (activity.includes("users/michaelkage/events/public")) {
-            throw new Error("The gateway must not use GitHub's truncated public user event feed.");
-          }
-          for (const field of ["snapshot.events", "snapshot.generated_at", "event.occurred_at", "event.repository", "event.actor", "event.url"]) {
-            if (!activity.includes(field)) throw new Error("Shared activity mapping is missing: " + field);
-          }
-          if (!activity.includes('event.repository !== "michaelkage/Daily-Log"')) {
-            throw new Error("Daily-Log maintenance events must not dominate the portfolio feed.");
-          }
-          if (!activity.includes("activityRefreshInterval") || !activity.includes("visibilitychange")) {
-            throw new Error("The shared activity feed must refresh while the page remains open.");
-          }
-          if (!activity.includes('activityRefresh.addEventListener("click", loadRecentActivity)')) {
-            throw new Error("The activity refresh control is not connected.");
-          }
-          console.log("Repository telemetry and Daily-Log shared activity integration are valid.");
+          console.log("Live, recent repository portfolio and Daily-Log separation are valid.");
           JS
 
       - name: Validate installable offline shell
