@@ -187,7 +187,11 @@ jobs:
             'const detectLanguage', 'navigator.languages', 'mk.language.preference.v1',
             'heroAccent:"SỌ́FÍTÍWÈ"', 'heroAccent:"SOFTWARE"',
             'heroTail:"WEY DEY DO BETTER THINGS."', 'whatItDoes:"Ohun tí iṣẹ́ yìí ń ṣe"',
-            'sourceLink:"See source code ↗"', 'data-i18n-placeholder="searchPlaceholder"'
+            'sourceLink:"See source code ↗"', 'data-i18n-placeholder="searchPlaceholder"',
+            'value="fr"', 'value="zh"', 'value="pt"', 'value="es"', 'value="de"', 'value="ar"', 'value="hi"',
+            'heroAccent:"LOGICIELS"', 'heroAccent:"软件"', 'heroAccent:"SOFTWARE"', 'heroAccent:"برمجيات"',
+            'heroAccent:"सॉफ़्टवेयर"', 'code.startsWith("pt")', 'code.startsWith("zh")',
+            'document.documentElement.dir = language === "ar" ? "rtl" : "ltr"'
           ]) assert.ok(html.includes(token), "missing language feature: " + token);
           for (const token of [
             'cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/',
@@ -196,7 +200,7 @@ jobs:
           ]) assert.ok(html.includes(token), "missing project icon feature: " + token);
           assert.ok(html.includes('window.mkProjectCount'));
           assert.ok(html.includes('document.documentElement.lang = language'));
-          console.log("English, Yoruba, and Nigerian Pidgin language selection/detection and external technology/site icons are present; all inline scripts parse.");
+          console.log("Ten language options, automatic locale detection, Arabic RTL layout, and external technology/site icons are present; all inline scripts parse.");
           JS
 
       - name: Validate automated project screenshot pipeline
