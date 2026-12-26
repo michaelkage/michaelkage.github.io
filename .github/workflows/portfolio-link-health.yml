@@ -132,11 +132,11 @@ jobs:
           const start = html.indexOf("const cleanProjectSummary =");
           const end = html.indexOf("const readProjectSummaryCache =", start);
           if (start < 0 || end < 0) throw new Error("README summary parser is missing.");
-          const parser = new Function(html.slice(start, end) + "\\nreturn cleanProjectSummary;")();
-          const summary = parser("# Demo\\n\\n[![Build](badge.svg)](build-url)\\n\\nA practical campus platform that helps students discover services, coordinate everyday tasks, and access useful information from one place.\\n\\n## Installation\\n\\nRun npm install.");
+          const parser = new Function(html.slice(start, end) + "\nreturn cleanProjectSummary;")();
+          const summary = parser("# Demo\n\n[![Build](badge.svg)](build-url)\n\nA practical campus platform that helps students discover services, coordinate everyday tasks, and access useful information from one place.\n\n## Installation\n\nRun npm install.");
           assert.match(summary, /^A practical campus platform/);
           assert.ok(summary.length <= 230);
-          assert.equal(parser("# Empty\\n\\n## Installation\\n\\nnpm install"), "");
+          assert.equal(parser("# Empty\n\n## Installation\n\nnpm install"), "");
           for (const token of [
             "PROJECT_SUMMARY_CACHE_TTL", "/readme", "application/vnd.github.raw+json",
             "cleanProjectSummary", "What it does", "mk.project-summary.v1:"
