@@ -8,7 +8,7 @@ The portfolio uses plain HTML, CSS, and JavaScript. It has no framework, build s
 
 
 ### Language and project identity
-- The portfolio interface supports English, Yoruba, and Nigerian Pidgin, with an automatic browser-language preference and a manual language selector. The choice is stored locally in the visitor's browser.
+- The portfolio interface supports English, Yoruba, Nigerian Pidgin, French, Simplified Chinese, Portuguese, Spanish, German, Arabic, and Hindi. It detects supported browser locales automatically (including regional variants such as pt-BR and zh-CN), offers a manual language selector, and stores the visitor's preference locally. Arabic switches the document to right-to-left layout.
 - Project cards use Devicon assets from jsDelivr based on repository language/topic metadata, with a website favicon fallback when a repository has a homepage. Cards keep their initials if no suitable icon is available.
 
 ## Portfolio structure
