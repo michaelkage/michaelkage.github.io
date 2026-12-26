@@ -2688,6 +2688,7 @@
         const language = resolveLanguage(preference);
         const dictionary = dictionaries[language];
         document.documentElement.lang = language;
+        document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
         document.documentElement.dataset.language = language;
         document.querySelectorAll("[data-i18n]").forEach(element => {
           const value = dictionary[element.dataset.i18n];
