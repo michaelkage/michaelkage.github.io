@@ -1,62 +1,62 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T18:06:05.231Z",
+  "generated_at": "2026-12-26T13:32:41.328Z",
   "capture_count": 7,
   "repositories": {
-    "michaelkage/NETWATCH": {
-      "path": "./assets/project-previews/NETWATCH.jpg",
-      "source_url": "https://michaelkage.github.io/NETWATCH/",
-      "captured_at": "2026-12-25T18:05:46.025Z",
-      "page_title": "NETWATCH — Know your network.",
-      "bytes": 63147,
-      "viewport": "1440x810"
-    },
-    "michaelkage/Life-Itself": {
-      "path": "./assets/project-previews/Life-Itself.jpg",
-      "source_url": "https://michaelkage.github.io/Life-Itself/",
-      "captured_at": "2026-12-25T18:05:48.675Z",
-      "page_title": "Life Itself — Engineering Manual",
-      "bytes": 94130,
+    "michaelkage/campus-plug67": {
+      "path": "./assets/project-previews/campus-plug67.jpg",
+      "source_url": "https://michaelkage.github.io/campus-plug67/",
+      "captured_at": "2026-12-26T13:32:21.718Z",
+      "page_title": "Campus Plug - Student Marketplace",
+      "bytes": 69570,
       "viewport": "1440x810"
     },
     "michaelkage/OmniPocket": {
       "path": "./assets/project-previews/OmniPocket.jpg",
       "source_url": "https://michaelkage.github.io/OmniPocket/",
-      "captured_at": "2026-12-25T18:05:52.574Z",
+      "captured_at": "2026-12-26T13:32:27.235Z",
       "page_title": "OmniPocket",
-      "bytes": 60182,
+      "bytes": 60531,
       "viewport": "1440x810"
     },
-    "michaelkage/campus-plug67": {
-      "path": "./assets/project-previews/campus-plug67.jpg",
-      "source_url": "https://michaelkage.github.io/campus-plug67/",
-      "captured_at": "2026-12-25T18:05:56.639Z",
-      "page_title": "Campus Plug - Student Marketplace",
-      "bytes": 65544,
+    "michaelkage/Life-Itself": {
+      "path": "./assets/project-previews/Life-Itself.jpg",
+      "source_url": "https://michaelkage.github.io/Life-Itself/",
+      "captured_at": "2026-12-26T13:32:29.952Z",
+      "page_title": "Life Itself — Engineering Manual",
+      "bytes": 94130,
+      "viewport": "1440x810"
+    },
+    "michaelkage/NETWATCH": {
+      "path": "./assets/project-previews/NETWATCH.jpg",
+      "source_url": "https://michaelkage.github.io/NETWATCH/",
+      "captured_at": "2026-12-26T13:32:32.671Z",
+      "page_title": "NETWATCH — Know your network.",
+      "bytes": 63147,
       "viewport": "1440x810"
     },
     "michaelkage/DadPay": {
       "path": "./assets/project-previews/DadPay.jpg",
       "source_url": "https://michaelkage.github.io/DadPay/",
-      "captured_at": "2026-12-25T18:05:59.490Z",
+      "captured_at": "2026-12-26T13:32:35.752Z",
       "page_title": "DadPay — USSD banking, made clearer",
-      "bytes": 96276,
+      "bytes": 95195,
       "viewport": "1440x810"
     },
     "michaelkage/Vanguard": {
       "path": "./assets/project-previews/Vanguard.jpg",
       "source_url": "https://michaelkage.github.io/Vanguard/",
-      "captured_at": "2026-12-25T18:06:02.291Z",
+      "captured_at": "2026-12-26T13:32:38.536Z",
       "page_title": "Vanguard — Protocol field manual",
-      "bytes": 91365,
+      "bytes": 90556,
       "viewport": "1440x810"
     },
     "michaelkage/DropKeep": {
       "path": "./assets/project-previews/DropKeep.jpg",
       "source_url": "https://michaelkage.github.io/DropKeep/",
-      "captured_at": "2026-12-25T18:06:05.207Z",
+      "captured_at": "2026-12-26T13:32:41.303Z",
       "page_title": "DropKeep — Smart Notes & Quick Inbox",
-      "bytes": 51859,
+      "bytes": 51863,
       "viewport": "1440x810"
     }
   }
