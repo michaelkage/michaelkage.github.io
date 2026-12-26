@@ -12,6 +12,7 @@ The portfolio uses plain HTML, CSS, and JavaScript. It has no framework, build s
 - **Selected work:** up to eight recently updated, public, non-fork, non-archived repositories, fetched from the GitHub account at page load.
 - **Project cards:** automatically captured browser screenshots of live project homepages when available, with GitHub social-preview artwork and a designed typographic cover as fallbacks; repository description, language and topic tags, star count, last push recency, source link, and an optional live-project link.
 - **Project explanations:** each featured card reads the repository's GitHub README and extracts its opening useful paragraph into a short project brief. GitHub's repository description is the fallback; when neither exists, the card says documentation is unavailable rather than inventing features. Summaries are cleaned of Markdown/badges, capped at 230 characters, and cached in the visitor's browser for seven days.
+- **Project discovery:** visitors can filter the live selection by repository language or GitHub topic, or combine a category with free-text search across project names, summaries, and tags. Filter choices are generated from the current featured repositories rather than maintained as a static category list.
 - **Full repository index:** a link to GitHub for the complete repository catalogue.
 - **Development journal:** Daily-Log owns repository histories, activity timelines, project analytics, and engineering notes. The portfolio links there rather than duplicating those views.
 
@@ -40,6 +41,7 @@ The optional desktop environment and command palette remain available as seconda
 - The generated `assets/project-previews/manifest.json` maps repository full names to their latest successful capture. Failed or unavailable sites retain the GitHub Open Graph image fallback, followed by a generated typographic cover.
 - The preview workflow runs daily and can be started manually from GitHub Actions. Its commits only update the preview asset directory and do not trigger another capture run.
 - Language, up to three GitHub topics, stars, and update recency provide project context without reproducing the activity history maintained by Daily-Log.
+- Accessible category filter chips are generated from languages and topics in the live eight-project selection; the existing search narrows those results by card text.
 - Forks, archived repositories, the portfolio repository, and Daily-Log are excluded from the selected-work grid.
 - The live list is limited to the eight most recently pushed qualifying repositories.
 - GitHub API failures produce a clear fallback link to the public profile. Project cards distinguish source links from verified HTTP(S) homepage links.
