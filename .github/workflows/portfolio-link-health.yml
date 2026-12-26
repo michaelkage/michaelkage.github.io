@@ -172,6 +172,33 @@ jobs:
           console.log("Project filters are generated from repository languages/topics, accessible, and combined with text search.");
           JS
 
+      - name: Validate language support and external project icons
+        shell: bash
+        run: |
+          node - <<'JS'
+          const fs = require("node:fs");
+          const assert = require("node:assert/strict");
+          const html = fs.readFileSync("index.html", "utf8");
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/g)].map(match => match[1]);
+          assert.ok(scripts.length >= 2, "portfolio includes its application and language scripts");
+          for (const script of scripts) new Function(script);
+          for (const token of [
+            'id="language-select"', 'value="yo"', 'value="pcm"', 'data-i18n="heroKicker"',
+            'const detectLanguage', 'navigator.languages', 'mk.language.preference.v1',
+            'heroAccent:"SỌ́FÍTÍWÈ"', 'heroAccent:"SOFTWARE"',
+            'heroTail:"WEY DEY DO BETTER THINGS."', 'whatItDoes:"Ohun tí iṣẹ́ yìí ń ṣe"',
+            'sourceLink:"See source code ↗"', 'data-i18n-placeholder="searchPlaceholder"'
+          ]) assert.ok(html.includes(token), "missing language feature: " + token);
+          for (const token of [
+            'cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/',
+            'DEVICON_BY_LANGUAGE', 'DEVICON_BY_TOPIC', 'getProjectIconUrl',
+            'www.google.com/s2/favicons', 'project-tech-icon'
+          ]) assert.ok(html.includes(token), "missing project icon feature: " + token);
+          assert.ok(html.includes('window.mkProjectCount'));
+          assert.ok(html.includes('document.documentElement.lang = language'));
+          console.log("English, Yoruba, and Nigerian Pidgin language selection/detection and external technology/site icons are present; all inline scripts parse.");
+          JS
+
       - name: Validate automated project screenshot pipeline
         shell: bash
         run: |
