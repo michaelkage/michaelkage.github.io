@@ -146,6 +146,29 @@ jobs:
           console.log("README summaries are cleaned, bounded, cached, and safely fall back when documentation is absent.");
           JS
 
+      - name: Validate dynamic project filters
+        shell: bash
+        run: |
+          node - <<'JS'
+          const fs = require("node:fs");
+          const assert = require("node:assert/strict");
+          const html = fs.readFileSync("index.html", "utf8");
+          const script = html.match(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/i)?.[1];
+          assert.ok(script, "portfolio inline script exists");
+          new Function(script);
+          for (const token of [
+            'id="project-filters"', 'data-project-filter="all"',
+            'const renderProjectFilters =', 'activeProjectFilter',
+            'card.dataset.projectFilters', 'matchesCategory',
+            'aria-pressed', 'Search projects, tools, or technologies'
+          ]) {
+            assert.ok(html.includes(token), "missing project filter feature: " + token);
+          }
+          assert.match(script, /repository\\.topics/);
+          assert.match(script, /filterRepositories\\(\\)/);
+          console.log("Project filters are generated from repository languages/topics, accessible, and combined with text search.");
+          JS
+
       - name: Validate automated project screenshot pipeline
         shell: bash
         run: |
