@@ -2291,7 +2291,10 @@
         const language = String(repository.language || "").toLowerCase();
         const topics = Array.isArray(repository.topics) ? repository.topics.map(topic => String(topic).toLowerCase()) : [];
         const iconPath = DEVICON_BY_LANGUAGE[language] || topics.map(topic => DEVICON_BY_TOPIC[topic]).find(Boolean);
-        return iconPath ? "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/" + iconPath : "";
+        if (iconPath) return "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/" + iconPath;
+        try {
+          return repository.homepage ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(new URL(repository.homepage).hostname) + "&sz=128" : "";
+        } catch (_) { return ""; }
       };
       const renderProjectCard = (repository, index) => {
         const card = document.createElement("article");
@@ -2349,13 +2352,13 @@
           icon.src = projectIconUrl;
           icon.addEventListener("load", () => coverMark.classList.add("has-icon"), { once:true });
           icon.addEventListener("error", () => {
-            if (repository.homepage && icon.dataset.fallback !== "favicon") {
+            if (repository.homepage && icon.dataset.fallback !== "favicon" && !icon.src.includes("google.com/s2/favicons")) {
               icon.dataset.fallback = "favicon";
               try { icon.src = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(new URL(repository.homepage).hostname) + "&sz=128"; return; } catch (_) {}
             }
             icon.remove();
             coverMark.classList.remove("has-icon");
-          }, { once:true });
+          });
           coverMark.append(icon);
         }
         cover.append(preview, coverCopy, coverMark);
