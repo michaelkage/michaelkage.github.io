@@ -6,6 +6,11 @@ The root domain is a portfolio of software projects and products by Michael Kage
 
 The portfolio uses plain HTML, CSS, and JavaScript. It has no framework, build step, package manager, or runtime dependency.
 
+
+### Language and project identity
+- The portfolio interface supports English, Yoruba, and Nigerian Pidgin, with an automatic browser-language preference and a manual language selector. The choice is stored locally in the visitor's browser.
+- Project cards use Devicon assets from jsDelivr based on repository language/topic metadata, with a website favicon fallback when a repository has a homepage. Cards keep their initials if no suitable icon is available.
+
 ## Portfolio structure
 
 - **Introduction:** a concise overview of the developer and the kind of software being built.
