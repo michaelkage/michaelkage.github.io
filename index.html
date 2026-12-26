@@ -280,6 +280,11 @@
     .repo-search { flex: 1 1 240px; }
     .repo-search { width: min(100%, 420px); min-height: 42px; padding: 0 13px; border: 1px solid rgba(125,151,183,.25); border-radius: 8px; color: var(--text); background: rgba(9,15,25,.9); font: inherit; font-size: 11px; }
     .repo-search::placeholder { color: #71819a; }
+    .project-filter-list { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 14px; }
+    .project-filter { min-height:30px; padding:0 10px; border:1px solid rgba(125,151,183,.22); border-radius:999px; color:#9eacc0; background:rgba(9,15,25,.72); font:inherit; font-size:9px; cursor:pointer; transition:background .16s ease,border-color .16s ease,color .16s ease; }
+    .project-filter:hover { border-color:rgba(0,229,255,.45); color:var(--text); }
+    .project-filter[aria-pressed="true"] { border-color:rgba(0,229,255,.5); color:var(--cyan); background:rgba(0,229,255,.09); }
+    .project-filter:focus-visible { outline:2px solid var(--cyan); outline-offset:2px; }
     .repo-sort { min-height: 42px; padding: 0 11px; border: 1px solid rgba(125,151,183,.25); border-radius: 8px; color: var(--text); background: rgba(9,15,25,.9); font: inherit; font-size: 10px; }
     .repo-count { margin: 0; color: var(--muted); font-size: 10px; }
     .repo-empty { grid-column: 1 / -1; margin: 0; padding: 18px; border: 1px dashed rgba(125,151,183,.25); border-radius: 10px; color: var(--muted); font-size: 11px; }
@@ -915,9 +920,12 @@
         </div>
         <span class="section-hint" id="repo-count" aria-live="polite">Loading recent projects…</span>
       </div>
-      <div class="repo-tools" hidden>
-        <input id="repo-search" type="search" aria-label="Filter projects">
-        <select id="repo-sort" aria-label="Sort projects"><option value="updated">Recently updated</option></select>
+      <div class="repo-tools">
+        <input class="repo-search" id="repo-search" type="search" placeholder="Search projects, tools, or technologies…" aria-label="Search projects, tools, or technologies">
+        <select class="repo-sort" id="repo-sort" aria-label="Sort projects"><option value="updated">Recently updated</option></select>
+      </div>
+      <div class="project-filter-list" id="project-filters" role="group" aria-label="Filter projects by technology or topic">
+        <button class="project-filter" type="button" data-project-filter="all" aria-pressed="true">All projects</button>
       </div>
       <nav class="repo-grid" id="repo-grid" aria-label="Recent public projects">
         <p class="repo-empty" id="repo-empty">Loading the latest public projects from GitHub…</p>
@@ -1119,6 +1127,8 @@
       const directoryCards = [];
       const MAX_FEATURED_PROJECTS = 8;
       const repoSearch = document.getElementById("repo-search");
+      const projectFilters = document.getElementById("project-filters");
+      let activeProjectFilter = "all";
       const repoCount = document.getElementById("repo-count");
       const repoSort = document.getElementById("repo-sort");
       const repoEmpty = document.getElementById("repo-empty");
@@ -1139,12 +1149,45 @@
         let visible = 0;
         for (const card of directoryCards) {
           const matchesQuery = card.textContent.toLocaleLowerCase().includes(query);
-          const matches = matchesQuery;
+          const categories = (card.dataset.projectFilters || "").split("|").filter(Boolean);
+          const matchesCategory = activeProjectFilter === "all" || categories.includes(activeProjectFilter);
+          const matches = matchesQuery && matchesCategory;
           card.hidden = !matches;
           if (matches) visible++;
         }
-        repoCount.textContent = visible + " recent projects";
+        repoCount.textContent = visible + " of " + directoryCards.length + " projects";
         repoEmpty.hidden = visible !== 0;
+      };
+      const renderProjectFilters = (repositories) => {
+        const counts = new Map();
+        for (const repository of repositories) {
+          const values = [repository.language, ...(Array.isArray(repository.topics) ? repository.topics : [])]
+            .filter((value) => typeof value === "string" && value.trim())
+            .map((value) => value.trim().toLowerCase());
+          for (const value of new Set(values)) counts.set(value, (counts.get(value) || 0) + 1);
+        }
+        const filters = [...counts.entries()]
+          .filter(([, count]) => count >= 1)
+          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+          .slice(0, 8);
+        projectFilters.replaceChildren();
+        const options = [["all", "All projects"], ...filters.map(([value]) => [value, value.replace(/(^|[-_ ])([a-z])/g, (_, gap, letter) => gap + letter.toUpperCase())])];
+        for (const [value, label] of options) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "project-filter";
+          button.dataset.projectFilter = value;
+          button.textContent = label;
+          button.setAttribute("aria-pressed", String(value === activeProjectFilter));
+          button.addEventListener("click", () => {
+            activeProjectFilter = value;
+            for (const filter of projectFilters.querySelectorAll("[data-project-filter]")) {
+              filter.setAttribute("aria-pressed", String(filter.dataset.projectFilter === activeProjectFilter));
+            }
+            filterRepositories();
+          });
+          projectFilters.append(button);
+        }
       };
       repoSearch.addEventListener("input", filterRepositories);
       repoSort.addEventListener("change", sortRepositories);
@@ -2212,6 +2255,7 @@
         card.className = "repo-card project-card";
         card.dataset.repo = repository.full_name;
         card.dataset.pushed = String(Date.parse(repository.pushed_at) || 0);
+        card.dataset.projectFilters = [repository.language, ...(Array.isArray(repository.topics) ? repository.topics : [])].filter((value) => typeof value === "string" && value.trim()).map((value) => value.trim().toLowerCase()).join("|");
 
         const cover = document.createElement("div");
         cover.className = "project-cover is-fallback";
@@ -2332,7 +2376,9 @@
           directoryCards.splice(0, directoryCards.length);
           repoCards.splice(0, repoCards.length);
           projectLanguageSet.clear();
+          activeProjectFilter = "all";
           repoGrid.replaceChildren();
+          renderProjectFilters(featured);
           featured.forEach((repository, index) => {
             const card = renderProjectCard(repository, index);
             card.dataset.summaryState = "loading";
