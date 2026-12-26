@@ -781,7 +781,12 @@
       .projects-footer { flex-direction:column; }
     }
 
-  </style>
+  
+    .project-cover-mark { position:relative; display:grid; place-items:center; overflow:hidden; }
+    .project-cover-mark img { position:absolute; inset:0; width:100%; height:100%; padding:10px; object-fit:contain; border-radius:inherit; background:rgba(8,11,18,.82); }
+    .project-cover-mark.has-icon { color:transparent; }
+    .desktop-icon-glyph img { filter:drop-shadow(0 2px 5px rgba(0,0,0,.3)); }
+</style>
 </head>
 <body>
   <div class="boot-screen" id="boot-screen" aria-label="System boot sequence" aria-live="polite">
@@ -1162,7 +1167,7 @@
           card.hidden = !matches;
           if (matches) visible++;
         }
-        repoCount.textContent = visible + " of " + directoryCards.length + " projects";
+        repoCount.textContent = window.mkProjectCount ? window.mkProjectCount(visible, directoryCards.length) : visible + " of " + directoryCards.length + " projects";
         repoEmpty.hidden = visible !== 0;
       };
       const renderProjectFilters = (repositories) => {
@@ -1185,6 +1190,7 @@
           button.className = "project-filter";
           button.dataset.projectFilter = value;
           button.textContent = label;
+          if (value === "all") button.dataset.i18n = "allProjects";
           button.setAttribute("aria-pressed", String(value === activeProjectFilter));
           button.addEventListener("click", () => {
             activeProjectFilter = value;
@@ -1940,6 +1946,14 @@
           const glyph = document.createElement("span");
           glyph.className = "desktop-icon-glyph";
           glyph.textContent = app.local ? "▣" : "↗";
+          const iconUrl = app.element.dataset.iconUrl;
+          if (iconUrl) {
+            const icon = document.createElement("img");
+            icon.alt = ""; icon.loading = "lazy"; icon.decoding = "async"; icon.referrerPolicy = "no-referrer";
+            icon.src = iconUrl; icon.style.cssText = "width:20px;height:20px;object-fit:contain";
+            icon.addEventListener("error", () => icon.remove(), { once:true });
+            glyph.replaceChildren(icon);
+          }
           const name = document.createElement("span");
           name.className = "desktop-icon-name";
           name.textContent = app.name;
@@ -2257,9 +2271,33 @@
       const telemetryRefresh = document.getElementById("telemetry-refresh");
       const projectLanguageSet = new Set();
       let projectPreviewManifest = {};
+      const DEVICON_BY_LANGUAGE = {
+        javascript:"javascript/javascript-original.svg",typescript:"typescript/typescript-original.svg",
+        python:"python/python-original.svg",go:"go/go-original.svg",rust:"rust/rust-original.svg",
+        java:"java/java-original.svg",kotlin:"kotlin/kotlin-original.svg",dart:"dart/dart-original.svg",
+        php:"php/php-original.svg",ruby:"ruby/ruby-original.svg",swift:"swift/swift-original.svg",
+        "c++":"cplusplus/cplusplus-original.svg","c#":"csharp/csharp-original.svg",html:"html5/html5-original.svg",
+        css:"css3/css3-original.svg",shell:"bash/bash-original.svg",powershell:"powershell/powershell-original.svg",
+        vue:"vuejs/vuejs-original.svg",svelte:"svelte/svelte-original.svg"
+      };
+      const DEVICON_BY_TOPIC = {
+        react:"react/react-original.svg",nextjs:"nextjs/nextjs-original.svg",nodejs:"nodejs/nodejs-original.svg",
+        supabase:"supabase/supabase-original.svg",firebase:"firebase/firebase-plain.svg",docker:"docker/docker-original.svg",
+        postgresql:"postgresql/postgresql-original.svg",mongodb:"mongodb/mongodb-original.svg",
+        tailwindcss:"tailwindcss/tailwindcss-original.svg",vite:"vitejs/vitejs-original.svg",
+        "github-actions":"githubactions/githubactions-original.svg",electron:"electron/electron-original.svg"
+      };
+      const getProjectIconUrl = (repository) => {
+        const language = String(repository.language || "").toLowerCase();
+        const topics = Array.isArray(repository.topics) ? repository.topics.map(topic => String(topic).toLowerCase()) : [];
+        const iconPath = DEVICON_BY_LANGUAGE[language] || topics.map(topic => DEVICON_BY_TOPIC[topic]).find(Boolean);
+        return iconPath ? "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/" + iconPath : "";
+      };
       const renderProjectCard = (repository, index) => {
         const card = document.createElement("article");
         card.className = "repo-card project-card";
+        const linkedApp = document.querySelector('.app-link[data-repo="' + repository.full_name + '"]');
+        if (linkedApp) linkedApp.dataset.iconUrl = getProjectIconUrl(repository) || "";
         card.dataset.repo = repository.full_name;
         card.dataset.pushed = String(Date.parse(repository.pushed_at) || 0);
         card.dataset.projectFilters = [repository.language, ...(Array.isArray(repository.topics) ? repository.topics : [])].filter((value) => typeof value === "string" && value.trim()).map((value) => value.trim().toLowerCase()).join("|");
@@ -2300,6 +2338,26 @@
         coverMark.className = "project-cover-mark";
         coverMark.setAttribute("aria-hidden", "true");
         coverMark.textContent = repository.name.split(/[-_\s]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+        const projectIconUrl = getProjectIconUrl(repository);
+        if (projectIconUrl) {
+          const icon = document.createElement("img");
+          icon.className = "project-tech-icon";
+          icon.alt = "";
+          icon.loading = "lazy";
+          icon.decoding = "async";
+          icon.referrerPolicy = "no-referrer";
+          icon.src = projectIconUrl;
+          icon.addEventListener("load", () => coverMark.classList.add("has-icon"), { once:true });
+          icon.addEventListener("error", () => {
+            if (repository.homepage && icon.dataset.fallback !== "favicon") {
+              icon.dataset.fallback = "favicon";
+              try { icon.src = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(new URL(repository.homepage).hostname) + "&sz=128"; return; } catch (_) {}
+            }
+            icon.remove();
+            coverMark.classList.remove("has-icon");
+          }, { once:true });
+          coverMark.append(icon);
+        }
         cover.append(preview, coverCopy, coverMark);
 
         const name = document.createElement("span");
@@ -2312,6 +2370,7 @@
         const summaryLabel = document.createElement("span");
         summaryLabel.className = "project-summary-label";
         summaryLabel.textContent = "What it does";
+        summaryLabel.dataset.i18n = "whatItDoes";
         const tags = document.createElement("div");
         tags.className = "project-tags";
         const tagValues = [repository.language, ...(Array.isArray(repository.topics) ? repository.topics.slice(0, 3) : [])].filter(Boolean);
@@ -2333,6 +2392,7 @@
         sourceLink.target = "_blank";
         sourceLink.rel = "noopener noreferrer";
         sourceLink.textContent = "Source ↗";
+        sourceLink.dataset.i18n = "sourceLink";
         footer.append(sourceLink);
         if (typeof repository.homepage === "string" && repository.homepage.trim()) {
           try {
@@ -2343,6 +2403,7 @@
               liveLink.target = "_blank";
               liveLink.rel = "noopener noreferrer";
               liveLink.textContent = "Live project ↗";
+              liveLink.dataset.i18n = "liveProject";
               footer.append(liveLink);
             }
           } catch (_) {}
@@ -2406,6 +2467,7 @@
             const empty = document.createElement("p");
             empty.className = "repo-empty";
             empty.textContent = "No public projects are available right now. Browse the GitHub profile for the full repository list.";
+            empty.dataset.i18n = "noProjects";
             repoGrid.append(empty);
           }
           repoCount.textContent = featured.length + " recently updated projects";
@@ -2491,6 +2553,101 @@
           });
         }).catch(()=>{/* The gateway remains fully usable without offline support. */});
       }
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const dictionaries = {
+        en: {
+          heroKicker:"Independent software developer · Lagos, Nigeria",heroLead:"I BUILD",heroAccent:"SOFTWARE",heroTail:"THAT DOES THINGS.",
+          intro:"I'm Michael Kage. I design and build products, tools, and systems — from practical web applications to ambitious experiments in automation, AI, and software infrastructure.",
+          exploreWork:"Explore selected work",githubProfile:"GitHub profile",developmentJournal:"Development journal",portfolioNote:"Building in public. Shipping continuously.",
+          workEyebrow:"A selection from the workshop",selectedWork:"Selected work",searchPlaceholder:"Search projects, tools, or technologies…",
+          sortProjects:"Sort projects",recentlyUpdated:"Recently updated",filterProjects:"Filter projects by technology or topic",allProjects:"All projects",
+          recentProjects:"Recent public projects",loadingProjects:"Loading the latest public projects from GitHub…",whatItDoes:"What it does",
+          sourceLink:"Source ↗",liveProject:"Live project ↗",liveRepoNote:"Projects are pulled from the live public repository list.",
+          browseRepos:"Browse every repository",noProjects:"No public projects are available right now. Browse the GitHub profile for the full repository list."
+        },
+        yo: {
+          heroKicker:"Olùgbéejáde sọ́fítíwè olómìnira · Èkó, Nàìjíríà",heroLead:"MO Ń KỌ́",heroAccent:"SỌ́FÍTÍWÈ",heroTail:"TÓ Ń ṢE IṢẸ́.",
+          intro:"Èmi ni Michael Kage. Mo ń ṣe àwòrán àti ìkọ́lé àwọn ọjà, irinṣẹ́ àti ètò — láti inú àwọn ohun èlò wẹ́ẹ̀bù tó wúlò dé àwọn àdánwò ìdàgbàsókè nínú adaṣiṣẹ́, AI àti ètò ìkọ̀mputa.",
+          exploreWork:"Wo àwọn iṣẹ́ tí mo ti ṣe",githubProfile:"Àkọọ́lẹ̀ GitHub",developmentJournal:"Àkọsílẹ̀ ìdàgbàsókè",portfolioNote:"Mo ń kọ́ ní gbangba. Mo ń ṣe ìtẹ̀jáde déédéé.",
+          workEyebrow:"Àwọn iṣẹ́ láti inú yàrá iṣẹ́ mi",selectedWork:"Àwọn iṣẹ́ àyànfẹ́",searchPlaceholder:"Wá iṣẹ́, irinṣẹ́ tàbí ẹ̀rọ ìmọ̀ ẹ̀rọ…",
+          sortProjects:"Ṣètò àwọn iṣẹ́",recentlyUpdated:"Àwọn tí a ṣe àtúnṣe sí láìpẹ́",filterProjects:"Ṣàlẹ̀mọ́ iṣẹ́ nípa ẹ̀rọ tàbí àkòrí",allProjects:"Gbogbo iṣẹ́",
+          recentProjects:"Àwọn iṣẹ́ gbogbo ènìyàn tó ṣẹ̀ṣẹ̀ dé",loadingProjects:"A ń kó àwọn iṣẹ́ tuntun jù lọ láti GitHub wá…",whatItDoes:"Ohun tí iṣẹ́ yìí ń ṣe",
+          sourceLink:"Kóòdù orísun ↗",liveProject:"Ṣí iṣẹ́ lórí ayélujára ↗",liveRepoNote:"A ń gba àwọn iṣẹ́ láti inú àkójọ ibi ìpamọ́ gbogbo ènìyàn tó wà láàyè.",
+          browseRepos:"Wo gbogbo ibi ìpamọ́",noProjects:"Kò sí iṣẹ́ gbogbo ènìyàn lọ́wọ́lọ́wọ́. Ṣèbẹ̀wò sí àkọọ́lẹ̀ GitHub fún àkójọ gbogbo iṣẹ́."
+        },
+        pcm: {
+          heroKicker:"Independent software developer · Lagos, Nigeria",heroLead:"I DEY BUILD",heroAccent:"SOFTWARE",heroTail:"WEY DEY DO BETTER THINGS.",
+          intro:"I be Michael Kage. I dey design and build products, tools, and systems — from useful web apps reach big experiments for automation, AI, and software infrastructure.",
+          exploreWork:"See the projects wey I don build",githubProfile:"My GitHub profile",developmentJournal:"Development journal",portfolioNote:"I dey build am in public. I dey ship work steady.",
+          workEyebrow:"Some work wey come out from my workshop",selectedWork:"Selected work",searchPlaceholder:"Find projects, tools, or technologies…",
+          sortProjects:"Arrange projects",recentlyUpdated:"The ones wey dem update recently",filterProjects:"Filter projects by technology or topic",allProjects:"All projects",
+          recentProjects:"Recent public projects",loadingProjects:"I dey load the latest projects from GitHub…",whatItDoes:"Wetin e dey do",
+          sourceLink:"See source code ↗",liveProject:"Open live project ↗",liveRepoNote:"These projects dey come from the live public repository list.",
+          browseRepos:"Browse all repositories",noProjects:"No public project dey available now. Check the GitHub profile to see all the repositories."
+        }
+      };
+      const selector = document.getElementById("language-select");
+      const storageKey = "mk.language.preference.v1";
+      const detectLanguage = () => {
+        const candidates = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        for (const candidate of candidates) {
+          const code = String(candidate).toLowerCase();
+          if (code === "pcm" || code.startsWith("pcm-")) return "pcm";
+          if (code === "yo" || code.startsWith("yo-")) return "yo";
+        }
+        return "en";
+      };
+      const resolveLanguage = preference => preference === "auto" ? detectLanguage() : dictionaries[preference] ? preference : "en";
+      const applyLanguage = preference => {
+        const language = resolveLanguage(preference);
+        const dictionary = dictionaries[language];
+        document.documentElement.lang = language;
+        document.documentElement.dataset.language = language;
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+          const value = dictionary[element.dataset.i18n];
+          if (typeof value === "string" && element.textContent !== value) element.textContent = value;
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+          const value = dictionary[element.dataset.i18nPlaceholder];
+          if (typeof value === "string") element.setAttribute("placeholder", value);
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(element => {
+          const value = dictionary[element.dataset.i18nAria];
+          if (typeof value === "string") element.setAttribute("aria-label", value);
+        });
+        if (selector && selector.value !== preference) selector.value = preference;
+        window.mkLanguage = language;
+      };
+      let preference = "auto";
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved && ["auto","en","yo","pcm"].includes(saved)) preference = saved;
+      } catch (_) {}
+      window.mkProjectCount = (visible,total) => {
+        const language = window.mkLanguage || "en";
+        if (language === "yo") return visible + " nínú " + total + " iṣẹ́";
+        if (language === "pcm") return visible + " out of " + total + " projects";
+        return visible + " of " + total + " projects";
+      };
+      if (selector) selector.addEventListener("change", () => {
+        preference = selector.value;
+        try { localStorage.setItem(storageKey, preference); } catch (_) {}
+        applyLanguage(preference);
+        const count = document.getElementById("repo-count");
+        if (count && window.mkProjectCount) {
+          const match = count.textContent.match(/(\d+)\D+(\d+)/);
+          if (match) count.textContent = window.mkProjectCount(Number(match[1]), Number(match[2]));
+        }
+      });
+      applyLanguage(preference);
+      const observer = new MutationObserver(records => {
+        if (records.some(record => [...record.addedNodes].some(node => node.nodeType === 1))) applyLanguage(preference);
+      });
+      observer.observe(document.body,{childList:true,subtree:true});
     })();
   </script>
 </body>
