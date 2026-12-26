@@ -79,7 +79,7 @@
     .hero { padding: 76px 0 38px; }
     .hero-kicker { color: var(--cyan); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
     h1 { margin: 17px 0 12px; font-size: clamp(34px, 7vw, 62px); line-height: 1.04; letter-spacing: -.065em; }
-    h1 span { color: var(--cyan); text-shadow: 0 0 28px rgba(0,229,255,.2); }
+    h1 .hero-accent { color: var(--cyan); text-shadow: 0 0 28px rgba(0,229,255,.2); }
     .intro { max-width: 620px; margin: 0; color: #a7b5c8; font-size: 14px; line-height: 1.8; }
     .terminal {
       overflow: hidden; border: 1px solid var(--line); border-radius: 14px;
@@ -110,6 +110,13 @@
 
 
     .top-actions { display:flex; align-items:center; gap:9px; }
+    .language-control { display:inline-flex; align-items:center; gap:6px; min-height:34px; padding:0 8px; border:1px solid rgba(0,229,255,.28); border-radius:7px; color:var(--cyan); background:rgba(0,229,255,.06); }
+    .language-control span { font-size:11px; }
+    .language-select { max-width:118px; border:0; outline:0; color:var(--text); background:transparent; font:inherit; font-size:9px; cursor:pointer; }
+    .language-select option { color:#e8f1fb; background:#101827; }
+    .project-cover-mark { position:relative; display:grid; place-items:center; }
+    .project-cover-mark img { position:absolute; inset:0; width:100%; height:100%; padding:10px; object-fit:contain; border-radius:inherit; background:rgba(8,11,18,.78); }
+    .project-cover-mark.has-icon { color:transparent; }
     .utility-button { min-height:34px; padding:0 10px; border:1px solid rgba(0,229,255,.28); border-radius:7px; color:var(--cyan); background:rgba(0,229,255,.06); font:inherit; font-size:9px; cursor:pointer; }
     .utility-button:hover { border-color:rgba(0,229,255,.7); background:rgba(0,229,255,.12); }
     .monitor-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
@@ -160,7 +167,7 @@
     .shell.is-compact .app-link,.shell.is-compact .repo-card { padding:12px 13px; }
     .shell.is-compact .app-grid,.shell.is-compact .repo-grid,.shell.is-compact .pinned-grid { gap:7px; }
     .force-reduced-motion *, .force-reduced-motion *::before, .force-reduced-motion *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
-    @media (max-width:620px) { .top-actions { gap:6px; } .top-actions .status { display:none; } .utility-button { padding:0 7px; font-size:8px; } .settings-panel { padding:17px; } .settings-actions { align-items:flex-start; } }
+    @media (max-width:620px) { .top-actions { gap:6px; } .top-actions .status { display:none; } .language-control { padding:0 6px; } .language-select { max-width:76px; font-size:8px; } .utility-button { padding:0 7px; font-size:8px; } .settings-panel { padding:17px; } .settings-actions { align-items:flex-start; } }
 
 
     .desktop-overlay { position:fixed; inset:0; z-index:850; display:flex; flex-direction:column; overflow:hidden; color:#e8f1fb; background:radial-gradient(ellipse at 18% 14%,rgba(0,229,255,.14),transparent 34rem),radial-gradient(ellipse at 88% 82%,rgba(155,123,255,.15),transparent 32rem),linear-gradient(135deg,#080d18,#0b1424 58%,#090e1a); }
@@ -799,19 +806,19 @@
           <p class="brand-name">MICHAEL KAGE</p>
         </div>
       </div>
-      <div class="top-actions"><a class="top-link" href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="top-link" href="https://michaelkage.github.io/Daily-Log/">DAILY-LOG ↗</a><button class="utility-button" id="desktop-open" type="button">▦ DESKTOP <kbd>Ctrl ⇧ D</kbd></button><button class="utility-button" id="palette-open" type="button">⌕ COMMAND <kbd>Ctrl K</kbd></button><button class="utility-button" id="settings-open" type="button" aria-haspopup="dialog">⚙ SETTINGS <kbd>Ctrl ,</kbd></button><span class="status">Available</span></div>
+      <div class="top-actions"><label class="language-control" for="language-select"><span aria-hidden="true">文</span><select class="language-select" id="language-select" aria-label="Choose language"><option value="auto">Auto</option><option value="en">English</option><option value="yo">Yorùbá</option><option value="pcm">Naija Pidgin</option></select></label><a class="top-link" href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="top-link" href="https://michaelkage.github.io/Daily-Log/">DAILY-LOG ↗</a><button class="utility-button" id="desktop-open" type="button">▦ DESKTOP <kbd>Ctrl ⇧ D</kbd></button><button class="utility-button" id="palette-open" type="button">⌕ COMMAND <kbd>Ctrl K</kbd></button><button class="utility-button" id="settings-open" type="button" aria-haspopup="dialog">⚙ SETTINGS <kbd>Ctrl ,</kbd></button><span class="status">Available</span></div>
     </header>
 
     <section class="hero portfolio-hero" aria-labelledby="page-title">
-      <div class="hero-kicker">Independent software developer · Lagos, Nigeria</div>
-      <h1 id="page-title">I BUILD <span>SOFTWARE</span><br>THAT DOES THINGS.</h1>
-      <p class="intro">I'm Michael Kage. I design and build products, tools, and systems — from practical web applications to ambitious experiments in automation, AI, and software infrastructure.</p>
+      <div class="hero-kicker" data-i18n="heroKicker">Independent software developer · Lagos, Nigeria</div>
+      <h1 id="page-title"><span class="hero-phrase" data-i18n="heroLead">I BUILD</span> <span class="hero-accent" data-i18n="heroAccent">SOFTWARE</span><br><span class="hero-phrase" data-i18n="heroTail">THAT DOES THINGS.</span></h1>
+      <p class="intro" data-i18n="intro">I'm Michael Kage. I design and build products, tools, and systems — from practical web applications to ambitious experiments in automation, AI, and software infrastructure.</p>
       <div class="hero-actions">
-        <a class="hero-action hero-action-primary" href="#projects">Explore selected work <span aria-hidden="true">↓</span></a>
-        <a class="hero-action" href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
-        <a class="hero-action" href="https://michaelkage.github.io/Daily-Log/">Development journal ↗</a>
+        <a class="hero-action hero-action-primary" href="#projects"><span data-i18n="exploreWork">Explore selected work</span> <span aria-hidden="true">↓</span></a>
+        <a class="hero-action" href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer"><span data-i18n="githubProfile">GitHub profile</span> ↗</a>
+        <a class="hero-action" href="https://michaelkage.github.io/Daily-Log/"><span data-i18n="developmentJournal">Development journal</span> ↗</a>
       </div>
-      <div class="portfolio-note"><span class="portfolio-note-mark"></span> Building in public. Shipping continuously.</div>
+      <div class="portfolio-note"><span class="portfolio-note-mark"></span> <span data-i18n="portfolioNote">Building in public. Shipping continuously.</span></div>
     </section>
 
     <section class="section legacy-launcher" aria-labelledby="apps-title" hidden>
@@ -915,23 +922,23 @@
     <section class="section portfolio-projects" id="projects" aria-labelledby="repos-title">
       <div class="section-head">
         <div>
-          <p class="eyebrow">A selection from the workshop</p>
-          <h2 class="section-label" id="repos-title">Selected work<span class="section-period"> / 01</span></h2>
+          <p class="eyebrow" data-i18n="workEyebrow">A selection from the workshop</p>
+          <h2 class="section-label" id="repos-title"><span data-i18n="selectedWork">Selected work</span><span class="section-period"> / 01</span></h2>
         </div>
         <span class="section-hint" id="repo-count" aria-live="polite">Loading recent projects…</span>
       </div>
       <div class="repo-tools">
-        <input class="repo-search" id="repo-search" type="search" placeholder="Search projects, tools, or technologies…" aria-label="Search projects, tools, or technologies">
-        <select class="repo-sort" id="repo-sort" aria-label="Sort projects"><option value="updated">Recently updated</option></select>
+        <input class="repo-search" id="repo-search" type="search" placeholder="Search projects, tools, or technologies…" aria-label="Search projects, tools, or technologies" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder">
+        <select class="repo-sort" id="repo-sort" aria-label="Sort projects" data-i18n-aria="sortProjects"><option value="updated" data-i18n="recentlyUpdated">Recently updated</option></select>
       </div>
-      <div class="project-filter-list" id="project-filters" role="group" aria-label="Filter projects by technology or topic">
-        <button class="project-filter" type="button" data-project-filter="all" aria-pressed="true">All projects</button>
+      <div class="project-filter-list" id="project-filters" role="group" aria-label="Filter projects by technology or topic" data-i18n-aria="filterProjects">
+        <button class="project-filter" type="button" data-project-filter="all" aria-pressed="true" data-i18n="allProjects">All projects</button>
       </div>
-      <nav class="repo-grid" id="repo-grid" aria-label="Recent public projects">
-        <p class="repo-empty" id="repo-empty">Loading the latest public projects from GitHub…</p>
+      <nav class="repo-grid" id="repo-grid" aria-label="Recent public projects" data-i18n-aria="recentProjects">
+        <p class="repo-empty" id="repo-empty" data-i18n="loadingProjects">Loading the latest public projects from GitHub…</p>
       </nav>      <div class="projects-footer">
-        <span>Projects are pulled from the live public repository list.</span>
-        <a href="https://github.com/michaelkage?tab=repositories" target="_blank" rel="noopener noreferrer">Browse every repository ↗</a>
+        <span data-i18n="liveRepoNote">Projects are pulled from the live public repository list.</span>
+        <a href="https://github.com/michaelkage?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-i18n="browseRepos">Browse every repository</span> ↗</a>
       </div>
     </section>
 
