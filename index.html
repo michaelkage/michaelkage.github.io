@@ -786,6 +786,37 @@
     .project-cover-mark img { position:absolute; inset:0; width:100%; height:100%; padding:10px; object-fit:contain; border-radius:inherit; background:rgba(8,11,18,.82); }
     .project-cover-mark.has-icon { color:transparent; }
     .desktop-icon-glyph img { filter:drop-shadow(0 2px 5px rgba(0,0,0,.3)); }
+
+    /* Project directory: editorial rows, real screenshots only, no GitHub-generated preview tiles. */
+    .portfolio-projects .repo-grid { grid-template-columns:1fr; gap:0; padding-top:0; border-top:1px solid var(--line); }
+    .portfolio-projects .repo-card {
+      display:grid; grid-template-columns:minmax(190px,.82fr) minmax(0,1.18fr);
+      grid-template-areas:"cover name" "cover summary" "cover description" "cover tags" "cover meta" "cover footer";
+      align-content:start; align-items:start; column-gap:clamp(20px,3.4vw,42px); row-gap:0;
+      padding:25px 0; border:0; border-bottom:1px solid var(--line);
+    }
+    .portfolio-projects .repo-card:hover { border-color:var(--line); background:transparent; }
+    .portfolio-projects .project-cover { grid-area:cover; align-self:stretch; width:100%; min-height:190px; height:100%; aspect-ratio:16/11; margin:0; padding:15px; }
+    .portfolio-projects .project-cover-title { font-size:clamp(22px,2.5vw,34px); }
+    .portfolio-projects .project-cover-mark { font-size:clamp(32px,4vw,52px); }
+    .portfolio-projects .repo-card .app-name { grid-area:name; margin:0 0 5px; font-size:clamp(23px,2.6vw,31px); }
+    .portfolio-projects .project-summary-label { grid-area:summary; margin:5px 0 3px; color:var(--accent); }
+    .portfolio-projects .repo-card .app-desc { grid-area:description; min-height:0; max-width:620px; margin:0; font-size:clamp(15px,1.35vw,17px); line-height:1.5; }
+    .portfolio-projects .project-tags { grid-area:tags; margin-top:12px; }
+    .portfolio-projects .repo-card .app-meta { grid-area:meta; margin-top:13px; padding:0; }
+    .portfolio-projects .project-card-footer { grid-area:footer; margin-top:13px; }
+    .portfolio-projects .project-cover.is-fallback { background:linear-gradient(135deg,#252b36,#11151d); }
+    .portfolio-projects .project-cover.is-fallback .project-cover-mark { color:rgba(255,255,255,.9); }
+    @media(max-width:700px) {
+      .portfolio-projects .repo-card {
+        grid-template-columns:minmax(0,1fr); grid-template-areas:"cover" "name" "summary" "description" "tags" "meta" "footer";
+        row-gap:0; padding:21px 0;
+      }
+      .portfolio-projects .project-cover { min-height:0; height:auto; aspect-ratio:16/9; margin-bottom:16px; }
+      .portfolio-projects .repo-card .app-name { font-size:27px; }
+      .portfolio-projects .repo-card .app-desc { font-size:16px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .portfolio-projects .project-cover-image { transition:none; } }
 </style>
 </head>
 <body>
@@ -2317,19 +2348,18 @@
         preview.decoding = "async";
         preview.referrerPolicy = "no-referrer";
         const capturedPreview = projectPreviewManifest[repository.full_name];
-        const githubPreview = "https://opengraph.githubassets.com/1/" + repository.full_name;
-        preview.src = capturedPreview && typeof capturedPreview.path === "string"
-          ? capturedPreview.path + "?v=" + encodeURIComponent(capturedPreview.captured_at || projectPreviewManifest.generated_at || "1")
-          : githubPreview;
-        preview.addEventListener("load", () => cover.classList.add("has-image"));
+        if (capturedPreview && typeof capturedPreview.path === "string") {
+          preview.src = capturedPreview.path + "?v=" + encodeURIComponent(capturedPreview.captured_at || projectPreviewManifest.generated_at || "1");
+        }
+        preview.addEventListener("load", () => {
+          cover.classList.remove("is-fallback");
+          cover.classList.add("has-image");
+        }, { once:true });
         preview.addEventListener("error", () => {
-          if (capturedPreview && preview.dataset.fallback !== "github") {
-            preview.dataset.fallback = "github";
-            preview.src = githubPreview;
-          } else {
-            cover.classList.add("is-fallback");
-          }
-        });
+          cover.classList.remove("has-image");
+          cover.classList.add("is-fallback");
+          preview.removeAttribute("src");
+        }, { once:true });
         const coverCopy = document.createElement("div");
         coverCopy.className = "project-cover-copy";
         const coverIndex = document.createElement("span");
