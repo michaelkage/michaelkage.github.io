@@ -65,10 +65,10 @@ jobs:
           if parser.stack:
               raise SystemExit(f"Unclosed HTML tags: {parser.stack}")
           scripts = re.findall(r"<script\b[^>]*>([\s\S]*?)</script>", html, re.I)
-          if len(scripts) != 1:
-              raise SystemExit(f"Expected one inline script, found {len(scripts)}")
-          Path("/tmp/portfolio-inline.js").write_text(scripts[0], encoding="utf-8")
-          print(f"HTML structure valid; {len(parser.ids)} unique IDs; inline script extracted.")
+          if not scripts:
+              raise SystemExit("Expected at least one inline script.")
+          Path("/tmp/portfolio-inline.js").write_text("\n;\n".join(scripts), encoding="utf-8")
+          print(f"HTML structure valid; {len(parser.ids)} unique IDs; {len(scripts)} inline scripts extracted.")
           PY
           node --check /tmp/portfolio-inline.js
 
