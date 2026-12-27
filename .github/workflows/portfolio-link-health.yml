@@ -105,7 +105,7 @@ jobs:
             'https://api.github.com/users/michaelkage/repos?per_page=100&type=public&sort=updated&direction=desc',
             'MAX_FEATURED_PROJECTS = 8', '!repo.fork', '!repo.archived',
             'michaelkage/michaelkage.github.io', 'michaelkage/Daily-Log',
-            'repo.pushed_at', 'repository.description', 'repository.language', 'repository.topics', 'repository.stargazers_count', 'opengraph.githubassets.com', 'project-cover-image', 'project-tags', 'projectPreviewManifest', 'assets/project-previews/manifest.json', 'capturedPreview.captured_at'
+            'repo.pushed_at', 'repository.description', 'repository.language', 'repository.topics', 'repository.stargazers_count', 'project-cover-image', 'project-tags', 'projectPreviewManifest', 'assets/project-previews/manifest.json', 'capturedPreview.captured_at'
           ]) {
             if (!html.includes(token) && !script.includes(token)) throw new Error("Portfolio inventory requirement missing: " + token);
           }
@@ -223,10 +223,12 @@ jobs:
           for (const token of ["schedule:", "workflow_dispatch:", "contents: write", "playwright", "git push origin HEAD:main"]) {
             if (!workflow.includes(token)) throw new Error("Screenshot workflow requirement missing: " + token);
           }
-          for (const token of ["assets/project-previews/manifest.json", "capturedPreview", "githubPreview"]) {
+          for (const token of ["assets/project-previews/manifest.json", "capturedPreview", "project-cover.is-fallback", "grid-template-areas", "project-cover-image"]) {
             if (!html.includes(token)) throw new Error("Portfolio preview integration missing: " + token);
           }
-          console.log("Scheduled browser capture, safe public URL checks, optimized screenshots, manifest publishing, and UI fallback are present.");
+          if (html.includes("opengraph.githubassets.com")) throw new Error("GitHub-generated repository preview cards must not be used in the portfolio.");
+          if (!html.includes("grid-template-areas:\"cover name\"")) throw new Error("Editorial project rows are missing.");
+          console.log("Scheduled browser capture, safe public URL checks, optimized screenshots, clean editorial rows, and typographic fallback are present.");
           JS
 
       - name: Validate installable offline shell
