@@ -15,7 +15,7 @@ The portfolio uses plain HTML, CSS, and JavaScript. It has no framework, build s
 
 - **Introduction:** a concise overview of the developer and the kind of software being built.
 - **Selected work:** up to eight recently updated, public, non-fork, non-archived repositories, fetched from the GitHub account at page load.
-- **Project cards:** automatically captured browser screenshots of live project homepages when available, with GitHub social-preview artwork and a designed typographic cover as fallbacks; repository description, language and topic tags, star count, last push recency, source link, and an optional live-project link.
+- **Project showcase:** a clean editorial list rather than boxed repository cards. Each row pairs a compact real browser screenshot (when the capture pipeline has one) with a readable project brief, technology tags, update context, and source/live links. If a screenshot is unavailable, the portfolio uses its own restrained typographic treatment—never GitHub's auto-generated repository social-preview artwork.
 - **Project explanations:** each featured card reads the repository's GitHub README and extracts its opening useful paragraph into a short project brief. GitHub's repository description is the fallback; when neither exists, the card says documentation is unavailable rather than inventing features. Summaries are cleaned of Markdown/badges, capped at 230 characters, and cached in the visitor's browser for seven days.
 - **Project discovery:** visitors can filter the live selection by repository language or GitHub topic, or combine a category with free-text search across project names, summaries, and tags. Filter choices are generated from the current featured repositories rather than maintained as a static category list.
 - **Full repository index:** a link to GitHub for the complete repository catalogue.
@@ -43,7 +43,7 @@ The optional desktop environment and command palette remain available as seconda
 - Project cards are created from the live response; no manually maintained project shortlist.
 - A scheduled GitHub Actions job discovers the same eight featured repositories, captures their live homepage or GitHub Pages site with headless Chromium, and publishes optimized JPEG previews to `assets/project-previews/`.
 - Browser screenshots use a 1440×810 viewport and a 480 KB per-image budget. The pipeline only captures public HTTPS targets and validates DNS-resolved addresses to avoid private-network destinations.
-- The generated `assets/project-previews/manifest.json` maps repository full names to their latest successful capture. Failed or unavailable sites retain the GitHub Open Graph image fallback, followed by a generated typographic cover.
+- The generated `assets/project-previews/manifest.json` maps repository full names to their latest successful capture. Failed or unavailable sites retain the portfolio's own designed fallback; GitHub-generated Open Graph repository cards are deliberately not displayed in the showcase.
 - The preview workflow runs daily and can be started manually from GitHub Actions. Its commits only update the preview asset directory and do not trigger another capture run.
 - Language, up to three GitHub topics, stars, and update recency provide project context without reproducing the activity history maintained by Daily-Log.
 - Accessible category filter chips are generated from languages and topics in the live eight-project selection; the existing search narrows those results by card text.
