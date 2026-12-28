@@ -1,44 +1,44 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T13:45:10.120Z",
+  "generated_at": "2026-12-28T17:02:49.956Z",
   "capture_count": 7,
   "repositories": {
-    "michaelkage/campus-plug67": {
-      "path": "./assets/project-previews/campus-plug67.jpg",
-      "source_url": "https://michaelkage.github.io/campus-plug67/",
-      "captured_at": "2026-12-27T13:44:50.344Z",
-      "page_title": "Campus Plug - Student Marketplace",
-      "bytes": 69248,
-      "viewport": "1440x810"
-    },
     "michaelkage/WhatsApp": {
       "path": "./assets/project-previews/WhatsApp.jpg",
       "source_url": "https://michaelkage.github.io/WhatsApp/",
-      "captured_at": "2026-12-27T13:44:53.159Z",
+      "captured_at": "2026-12-28T17:02:28.280Z",
       "page_title": "WhatsApp Control Workspace — System Console",
-      "bytes": 75561,
+      "bytes": 75521,
       "viewport": "1440x810"
     },
-    "michaelkage/Life-Itself": {
-      "path": "./assets/project-previews/Life-Itself.jpg",
-      "source_url": "https://michaelkage.github.io/Life-Itself/",
-      "captured_at": "2026-12-27T13:44:56.095Z",
-      "page_title": "Life Itself — Engineering Manual",
-      "bytes": 94130,
+    "michaelkage/campus-plug67": {
+      "path": "./assets/project-previews/campus-plug67.jpg",
+      "source_url": "https://michaelkage.github.io/campus-plug67/",
+      "captured_at": "2026-12-28T17:02:32.230Z",
+      "page_title": "Campus Plug - Student Marketplace",
+      "bytes": 69248,
       "viewport": "1440x810"
     },
     "michaelkage/OmniPocket": {
       "path": "./assets/project-previews/OmniPocket.jpg",
       "source_url": "https://michaelkage.github.io/OmniPocket/",
-      "captured_at": "2026-12-27T13:45:01.311Z",
+      "captured_at": "2026-12-28T17:02:37.878Z",
       "page_title": "OmniPocket",
-      "bytes": 60513,
+      "bytes": 60531,
+      "viewport": "1440x810"
+    },
+    "michaelkage/Life-Itself": {
+      "path": "./assets/project-previews/Life-Itself.jpg",
+      "source_url": "https://michaelkage.github.io/Life-Itself/",
+      "captured_at": "2026-12-28T17:02:40.864Z",
+      "page_title": "Life Itself — Engineering Manual",
+      "bytes": 94130,
       "viewport": "1440x810"
     },
     "michaelkage/NETWATCH": {
       "path": "./assets/project-previews/NETWATCH.jpg",
       "source_url": "https://michaelkage.github.io/NETWATCH/",
-      "captured_at": "2026-12-27T13:45:04.054Z",
+      "captured_at": "2026-12-28T17:02:43.570Z",
       "page_title": "NETWATCH — Know your network.",
       "bytes": 63147,
       "viewport": "1440x810"
@@ -46,7 +46,7 @@
     "michaelkage/DadPay": {
       "path": "./assets/project-previews/DadPay.jpg",
       "source_url": "https://michaelkage.github.io/DadPay/",
-      "captured_at": "2026-12-27T13:45:07.261Z",
+      "captured_at": "2026-12-28T17:02:47.014Z",
       "page_title": "DadPay — USSD banking, made clearer",
       "bytes": 95195,
       "viewport": "1440x810"
@@ -54,7 +54,7 @@
     "michaelkage/Vanguard": {
       "path": "./assets/project-previews/Vanguard.jpg",
       "source_url": "https://michaelkage.github.io/Vanguard/",
-      "captured_at": "2026-12-27T13:45:10.094Z",
+      "captured_at": "2026-12-28T17:02:49.930Z",
       "page_title": "Vanguard — Protocol field manual",
       "bytes": 90556,
       "viewport": "1440x810"
