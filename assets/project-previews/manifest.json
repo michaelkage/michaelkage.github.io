@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T17:02:49.956Z",
+  "generated_at": "2026-12-29T15:17:36.304Z",
   "capture_count": 7,
   "repositories": {
     "michaelkage/WhatsApp": {
       "path": "./assets/project-previews/WhatsApp.jpg",
       "source_url": "https://michaelkage.github.io/WhatsApp/",
-      "captured_at": "2026-12-28T17:02:28.280Z",
+      "captured_at": "2026-12-29T15:17:15.649Z",
       "page_title": "WhatsApp Control Workspace — System Console",
-      "bytes": 75521,
+      "bytes": 74073,
       "viewport": "1440x810"
     },
     "michaelkage/campus-plug67": {
       "path": "./assets/project-previews/campus-plug67.jpg",
       "source_url": "https://michaelkage.github.io/campus-plug67/",
-      "captured_at": "2026-12-28T17:02:32.230Z",
+      "captured_at": "2026-12-29T15:17:20.082Z",
       "page_title": "Campus Plug - Student Marketplace",
       "bytes": 69248,
       "viewport": "1440x810"
@@ -22,7 +22,7 @@
     "michaelkage/OmniPocket": {
       "path": "./assets/project-previews/OmniPocket.jpg",
       "source_url": "https://michaelkage.github.io/OmniPocket/",
-      "captured_at": "2026-12-28T17:02:37.878Z",
+      "captured_at": "2026-12-29T15:17:25.617Z",
       "page_title": "OmniPocket",
       "bytes": 60531,
       "viewport": "1440x810"
@@ -30,7 +30,7 @@
     "michaelkage/Life-Itself": {
       "path": "./assets/project-previews/Life-Itself.jpg",
       "source_url": "https://michaelkage.github.io/Life-Itself/",
-      "captured_at": "2026-12-28T17:02:40.864Z",
+      "captured_at": "2026-12-29T15:17:28.166Z",
       "page_title": "Life Itself — Engineering Manual",
       "bytes": 94130,
       "viewport": "1440x810"
@@ -38,7 +38,7 @@
     "michaelkage/NETWATCH": {
       "path": "./assets/project-previews/NETWATCH.jpg",
       "source_url": "https://michaelkage.github.io/NETWATCH/",
-      "captured_at": "2026-12-28T17:02:43.570Z",
+      "captured_at": "2026-12-29T15:17:30.866Z",
       "page_title": "NETWATCH — Know your network.",
       "bytes": 63147,
       "viewport": "1440x810"
@@ -46,17 +46,17 @@
     "michaelkage/DadPay": {
       "path": "./assets/project-previews/DadPay.jpg",
       "source_url": "https://michaelkage.github.io/DadPay/",
-      "captured_at": "2026-12-28T17:02:47.014Z",
+      "captured_at": "2026-12-29T15:17:33.483Z",
       "page_title": "DadPay — USSD banking, made clearer",
-      "bytes": 95195,
+      "bytes": 95856,
       "viewport": "1440x810"
     },
     "michaelkage/Vanguard": {
       "path": "./assets/project-previews/Vanguard.jpg",
       "source_url": "https://michaelkage.github.io/Vanguard/",
-      "captured_at": "2026-12-28T17:02:49.930Z",
+      "captured_at": "2026-12-29T15:17:36.284Z",
       "page_title": "Vanguard — Protocol field manual",
-      "bytes": 90556,
+      "bytes": 91365,
       "viewport": "1440x810"
     }
   }
