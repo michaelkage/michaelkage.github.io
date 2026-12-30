@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-30",
+  "instructions": "This file controls the homepage Featured Builds. Reorder items to change their order; add/remove objects to change the selection. Keep href as a case-study path or a trusted https URL. No HTML is needed.",
+  "featured": [
+    {
+      "slug": "fetch",
+      "name": "Fetch",
+      "category": "ANDROID / MEDIA TOOLING",
+      "description": "A focused media extraction and download workspace.",
+      "href": "./work/fetch.html",
+      "repository": "michaelkage/Fetch",
+      "mark": "F",
+      "motif": "orbit",
+      "accent": "#ff795e",
+      "tags": [
+        "Android",
+        "Media",
+        "Downloads"
+      ]
+    },
+    {
+      "slug": "netwatch",
+      "name": "NETWATCH",
+      "category": "SYSTEMS / NETWORKS",
+      "description": "Make network health understandable at a glance.",
+      "href": "./work/netwatch.html",
+      "repository": "michaelkage/NETWATCH",
+      "mark": "N",
+      "motif": "signal",
+      "accent": "#75c6df",
+      "tags": [
+        "Rust",
+        "Networking",
+        "Monitoring"
+      ]
+    },
+    {
+      "slug": "phone-intelligence",
+      "name": "Phone Intelligence",
+      "category": "ANDROID / AUTOMATION",
+      "description": "A connected intelligence layer for independent device automations.",
+      "href": "./work/phone-intelligence.html",
+      "repository": "michaelkage/Phone-Intelligence",
+      "mark": "PI",
+      "motif": "matrix",
+      "accent": "#b19aff",
+      "tags": [
+        "Android",
+        "Automation",
+        "Neon"
+      ]
+    },
+    {
+      "slug": "whatsapp-workspace",
+      "name": "WhatsApp Workspace",
+      "category": "MESSAGING / AI",
+      "description": "A smarter workspace for conversations, automation and recovery.",
+      "href": "./work/whatsapp-workspace.html",
+      "repository": "michaelkage/WhatsApp",
+      "mark": "W",
+      "motif": "portal",
+      "accent": "#6ed2ad",
+      "tags": [
+        "Baileys",
+        "AI",
+        "Messaging"
+      ]
+    }
+  ]
+}
