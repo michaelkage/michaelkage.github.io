@@ -1217,6 +1217,41 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
   .topbar .top-link,.topbar .language-control,.film-scroll{transition:none}
 }
 
+
+/* UX AUDIT FOLLOW-THROUGH — clear platform shortcuts and direct story navigation */
+.topbar .top-actions .top-link{min-height:44px;padding:0 5px}
+.film-scroll{
+  min-height:52px;display:inline-flex;align-items:center;gap:13px;
+  padding:7px 16px 7px 8px;border:1px solid rgba(255,154,120,.48);
+  border-radius:999px;background:rgba(9,11,16,.72);
+  box-shadow:0 8px 28px rgba(0,0,0,.2);
+}
+.film-scroll>span:first-child{
+  display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;
+  border:1px solid rgba(255,154,120,.72);border-radius:50%;
+  color:#ffd0bf;background:rgba(255,120,79,.16);
+  font:600 19px/1 var(--mono);text-shadow:none;
+  animation:storyArrow 1.8s ease-in-out infinite;
+}
+.film-scroll .film-scroll-label{display:inline}
+@keyframes storyArrow{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.film-scroll:hover{border-color:#ffad91;background:rgba(30,17,17,.9);transform:translateY(-2px)}
+.film-side-note{
+  display:flex;flex-direction:row;align-items:center;gap:8px;
+  writing-mode:horizontal-tb;white-space:nowrap;
+  right:clamp(20px,5vw,70px);bottom:8vh;
+  padding:9px 12px;border:1px solid rgba(255,154,120,.35);
+  border-left:0;border-radius:5px;
+  color:#fff0e9!important;font-size:9px;letter-spacing:.13em;
+  background:rgba(9,11,16,.84);
+}
+.film-side-note-year{color:#ffb39a}
+@media(max-width:760px){
+  .film-scroll{min-height:50px;gap:10px;margin-top:25px;padding-right:13px}
+  .film-scroll>span:first-child{width:32px;height:32px;flex-basis:32px}
+  .film-side-note{right:20px;bottom:5vh;font-size:8px;padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){.film-scroll>span:first-child{animation:none}}
 </style>
 </head>
 <body>
@@ -1254,7 +1289,7 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
       </div>
     </header>
 
-    <section class="kage-film" id="home"><div class="film-copy"><p class="film-kicker">INDEPENDENT BUILDER · LAGOS, NIGERIA</p><h1>IDEAS INTO<br><em>REALITY.</em></h1><p>I’m Michael Kage. I build software, explore systems and turn curiosity into things that work.</p><a class="film-scroll" href="#origin"><span></span> SCROLL TO ENTER THE STORY</a></div><div class="film-side-note">A BUILDER’S STORY / 2026</div></section>
+    <section class="kage-film" id="home"><div class="film-copy"><p class="film-kicker">INDEPENDENT BUILDER · LAGOS, NIGERIA</p><h1>IDEAS INTO<br><em>REALITY.</em></h1><p>I’m Michael Kage. I build software, explore systems and turn curiosity into things that work.</p><a class="film-scroll" href="#origin" aria-label="Enter the story: jump to The Beginning"><span aria-hidden="true">↓</span><span class="film-scroll-label">SCROLL TO ENTER THE STORY</span></a></div><div class="film-side-note"><span>A BUILDER&#39;S STORY</span><span class="film-side-note-year">/ 2026</span></div></section>
 <div class="kage-storyline">
 <section class="film-chapter" id="origin" data-scene="0"><div class="film-chapter-copy"><span>01 / THE BEGINNING</span><h2>It started with <em>curiosity.</em></h2><p>Arduino. Motors. Taking things apart to understand how they work.</p></div><small>THE FIRST SPARK</small></section>
 <section class="film-chapter" data-scene="1"><div class="film-chapter-copy"><span>02 / THE SHIFT</span><h2>From using things to <em>building them.</em></h2><p>Learn by making. Test. Break things. Try again.</p></div><small>PROTOTYPE / TEST / IMPROVE</small></section>
@@ -3262,6 +3297,19 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
   if(reduce)renderer.render(scene,camera);
  });
  if(reduce){const stop=()=>{if(raf)cancelAnimationFrame(raf)};addEventListener("pagehide",stop,{once:true})}
+})();
+</script>
+
+<script>
+(()=> {
+  const trigger=document.getElementById("palette-open");
+  if(!trigger)return;
+  const key=trigger.querySelector("kbd");
+  const platform=navigator.userAgentData?.platform||navigator.platform||"";
+  const apple=/mac|iphone|ipad|ipod/i.test(platform);
+  const shortcut=apple?"⌘ K":"Ctrl K";
+  if(key)key.textContent=shortcut;
+  trigger.setAttribute("aria-label","Open command palette ("+shortcut+")");
 })();
 </script>
 </body>
