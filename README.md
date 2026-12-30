@@ -8,13 +8,13 @@ Built with static HTML, CSS, vanilla JavaScript and a custom Three.js scene. No 
 
 ## The experience
 
-- **A dimensional 3D world:** a custom extruded K monogram, Arduino-inspired board, laptop, intersecting gateways, rotating geometric solids, floating fragments, constellations and a particle spiral. Camera movement follows the story as visitors scroll.
+- **A dimensional 3D world:** a custom extruded K monogram, Arduino-inspired board, laptop, intersecting gateways, a continuous sculpted wireframe terrain, architectural orbital frames, constellations and a particle spiral. Mouse movement adds subtle parallax; camera interpolation follows scroll position. Camera movement follows the story as visitors scroll.
 - **A short, story-led introduction:** curiosity, the shift from using tools to building them, the workshop, and what comes next. Copy stays concise; the visual world carries the atmosphere.
-- **Featured Builds:** curated project cards with original CSS artwork, each linking to its case study or project.
+- **Featured Builds:** curated full-width editorial rows with typographic hierarchy, concise descriptions, inline technology tags and direct links.
 - **Live project directory:** up to eight recently updated public, non-fork, non-archived repositories, fetched from GitHub when the page loads.
 - **Project discovery:** compact filter chips generated from repository languages and topics. No bulky search field and no GitHub-generated social-preview tiles.
 - **About:** a brief introduction to Michael, his interests and working approach.
-- **Secondary utilities:** the existing desktop environment, command palette, settings, session recovery and launch history remain available without taking over the homepage.
+- **Secondary utilities:** the existing desktop environment, command palette, settings, session recovery and launch history remain available with desktop mode and system settings launched from the Ctrl+K command palette rather than the main header.
 
 The interface supports English, Yoruba, Nigerian Pidgin, French, Simplified Chinese, Portuguese, Spanish, German, Arabic and Hindi. Supported browser locales are detected automatically; visitors can also choose manually. Arabic switches the document to right-to-left layout.
 
@@ -38,7 +38,7 @@ No HTML edits are needed for routine project rotation. The portfolio reads this 
 
 The separate project directory remains automatic. It excludes this portfolio repository and Daily-Log, then sorts qualifying repositories by GitHub `pushed_at`. README opening paragraphs are cleaned and capped at 230 characters; summaries are cached in the visitor's browser for seven days. GitHub API failures produce a clear fallback link to the public profile.
 
-Project cards use small technology/site icons where available and original typographic artwork. The old screenshot-capture workflow and generated preview images have been removed; the page does not depend on GitHub social-preview artwork.
+The live directory is rendered as full-width editorial rows. Thumbnail rectangles, technology-logo tiles and bordered card containers are deliberately absent. The old screenshot-capture workflow and generated preview images have been removed.
 
 Daily-Log owns repository histories, activity timelines, project analytics and engineering notes. The portfolio links there rather than duplicating those views.
 
