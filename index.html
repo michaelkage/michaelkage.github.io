@@ -957,6 +957,24 @@
     @media(max-width:760px) { .story-grid,.about-columns { grid-template-columns:1fr; } .story-sticky { position:relative; top:auto; } .story-monogram { margin-bottom:26px; } .story-chapters { gap:14px; } .story-chapter { min-height:0; padding:21px 18px; } .story-topline span:last-child { display:none; } }
     @media(prefers-reduced-motion:reduce) { [data-reveal] { opacity:1; transform:none; transition:none; } }
 
+
+    .capability-kage { display:grid; grid-template-columns:.8fr 1.2fr; gap:30px 70px; margin-top:clamp(80px,12vw,145px); padding:36px 0 42px; border-top:1px solid rgba(255,104,77,.28); }
+    .capability-head h2 { margin:14px 0; font:400 clamp(34px,5vw,58px)/1.02 Newsreader,Georgia,serif; letter-spacing:-.045em; }
+    .capability-head h2 em { color:var(--kage-accent); font-weight:400; }
+    .capability-head>p:last-child,.capability-foot { color:#a7b5c8; font-size:11px; line-height:1.9; }
+    .capability-groups { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .capability-groups>div { padding:16px; border:1px solid rgba(125,151,183,.18); background:rgba(13,19,32,.72); }
+    .capability-groups span,.workflow-strip>span { display:block; margin-bottom:12px; color:var(--kage-accent); font-size:8px; letter-spacing:.14em; }
+    .capability-groups strong { display:block; color:#e0eaf6; font-size:10px; font-weight:500; line-height:1.7; }
+    .capability-groups small { display:block; margin-top:8px; color:#8392a7; font-size:9px; line-height:1.65; }
+    .workflow-strip { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:17px; border:1px solid rgba(255,104,77,.25); background:rgba(255,104,77,.035); }
+    .workflow-strip>span { margin:0 12px 0 0; }
+    .workflow-strip b { color:#dce8f7; font-size:9px; font-weight:500; }
+    .workflow-strip i { color:var(--kage-accent); font-style:normal; }
+    .capability-foot { grid-column:1/-1; max-width:800px; margin:0; }
+    .capability-cta { grid-column:1/-1; justify-self:start; display:flex; gap:18px; padding:12px 0; border-bottom:1px solid rgba(255,104,77,.4); color:var(--kage-accent); font-size:10px; text-decoration:none; letter-spacing:.08em; }
+    @media(max-width:760px){.capability-kage{grid-template-columns:1fr;gap:22px}.capability-groups{grid-template-columns:1fr}.workflow-strip{justify-content:flex-start}.workflow-strip>span{width:100%}}
+
   </style>
 </head>
 <body>
@@ -1040,6 +1058,20 @@
         <div class="about-facts"><div><span>BASE</span><strong>Lagos, Nigeria</strong></div><div><span>FOCUS</span><strong>Product-minded engineering</strong></div><div><span>INTERESTS</span><strong>Software · Hardware · Design · Music</strong></div><div><span>WORK STYLE</span><strong>Curious, iterative, hands-on</strong></div><div><span>OPEN TO</span><strong>Building with ambitious teams</strong></div></div>
       </div>
       <p class="about-note">I don't claim to know everything. I do take ownership of learning what a problem needs — and seeing the work through.</p>
+    </section>
+
+
+    <section class="capability-kage" aria-labelledby="capability-title">
+      <div class="capability-head"><p class="builder-overline">THE WORKING TOOLKIT</p><h2 id="capability-title">Broad curiosity.<br><em>Practical range.</em></h2><p>I don't collect technologies for decoration. I reach for tools based on the problem, and I'm comfortable learning what the next layer requires.</p></div>
+      <div class="capability-groups">
+        <div><span>01 / WEB</span><strong>React · TypeScript · JavaScript · Vite · HTML · CSS · PHP</strong><small>Interfaces, dashboards, product flows and web applications.</small></div>
+        <div><span>02 / MOBILE + DEVICES</span><strong>Android · Kotlin · Jetpack Compose · MacroDroid · Arduino</strong><small>Mobile experiences, device-side workflows and hardware experiments.</small></div>
+        <div><span>03 / SYSTEMS</span><strong>Rust · APIs · PostgreSQL · Neon · GitHub Actions</strong><small>Backend foundations, automation, data flows and cross-platform tooling.</small></div>
+        <div><span>04 / REAL-TIME + CREATIVE</span><strong>Unreal Engine 5 · Unity · Interactive UI</strong><small>Exploring the intersection of software, interaction and visual experience.</small></div>
+      </div>
+      <div class="workflow-strip"><span>MY BUILD LOOP</span><b>Understand</b><i>→</i><b>Prototype</b><i>→</i><b>Test</b><i>→</i><b>Refine</b><i>→</i><b>Ship</b></div>
+      <p class="capability-foot">AI is part of my development workflow — for research, implementation acceleration, debugging and exploring alternatives. It helps me move faster; I still own the product decisions, integration and responsibility for the result.</p>
+      <a class="capability-cta" href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">Explore my public work on GitHub <span>↗</span></a>
     </section>
 
     <section class="featured-builds" aria-labelledby="featured-title">
