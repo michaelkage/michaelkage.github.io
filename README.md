@@ -1,6 +1,6 @@
 # Michael Kage — Software Portfolio
 
-The root domain is a portfolio of software projects and products by Michael Kage. It focuses on the work itself: a short introduction, a live selection of recently updated projects, and direct links to source code and deployed applications.
+The root domain is Michael Kage's personal builder profile: a clear introduction, working principles, a curated selection of active builds, and a live directory of recently updated public repositories. It presents the person and the way he works first, then lets the projects prove it.
 
 **Live:** https://michaelkage.github.io/
 
@@ -13,8 +13,10 @@ The portfolio uses plain HTML, CSS, and JavaScript. It has no framework, build s
 
 ## Portfolio structure
 
-- **Introduction:** a concise overview of the developer and the kind of software being built.
-- **Selected work:** up to eight recently updated, public, non-fork, non-archived repositories, fetched from the GitHub account at page load.
+- **Personal introduction:** an editorial hero that positions Michael Kage as an independent builder working across web, mobile, automation, and infrastructure.
+- **Working principles:** a short explanation of the build approach—start with the problem, build and learn, then make the result dependable.
+- **Curated builds:** four manually selected project spotlights (Fetch, NETWATCH, Phone Intelligence, and WhatsApp Control Workspace) with concise, README-grounded descriptions and direct source links.
+- **Live repository index:** up to eight recently updated, public, non-fork, non-archived repositories, fetched from the GitHub account at page load.
 - **Project showcase:** a clean editorial list rather than boxed repository cards. Each row pairs a compact real browser screenshot (when the capture pipeline has one) with a readable project brief, technology tags, update context, and source/live links. If a screenshot is unavailable, the portfolio uses its own restrained typographic treatment—never GitHub's auto-generated repository social-preview artwork.
 - **Project explanations:** each featured card reads the repository's GitHub README and extracts its opening useful paragraph into a short project brief. GitHub's repository description is the fallback; when neither exists, the card says documentation is unavailable rather than inventing features. Summaries are cleaned of Markdown/badges, capped at 230 characters, and cached in the visitor's browser for seven days.
 - **Project discovery:** visitors can filter the live selection by repository language or GitHub topic, or combine a category with free-text search across project names, summaries, and tags. Filter choices are generated from the current featured repositories rather than maintained as a static category list.
@@ -90,7 +92,7 @@ The retained desktop utilities store preferences in the current browser profile.
 
 ## Visual system
 
-The portfolio uses Newsreader for display typography and IBM Plex Mono for utility text, with a warm paper, ink, and vermilion palette. Fonts load from Google Fonts with local serif and monospace fallbacks.
+The portfolio uses an editorial visual system: oversized Newsreader display typography, IBM Plex Mono utility labels, warm paper and ink surfaces, and a restrained vermilion accent. Curated project spotlights use distinct typographic artwork rather than generic repository cards. Fonts load from Google Fonts with local serif and monospace fallbacks.
 
 ## Validation and deployment
 
