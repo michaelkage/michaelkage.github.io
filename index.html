@@ -990,6 +990,50 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
 
   
 .kage-logo-image{display:block;width:100%;height:100%;object-fit:contain}.section-hint,.repo-empty,.repo-description,.repo-meta,.app-meta,.stage-note,.stage-source,.monitor-detail,.pinned-detail,.footer,.settings-intro,.settings-group small,.terminal-title,.boot-caption{color:#c2cad4!important}.section-label,.repo-name,.app-name,.pinned-name,.monitor-name,.settings-group strong{color:#f5f4f0!important}.repo-card a,.app-link,.projects-footer a{color:#ff9a78!important}.repo-card,.app-card,.monitor-card,.pinned-card{box-shadow:0 12px 34px rgba(0,0,0,.18)}
+
+/* KAGE / MULTIDIMENSIONAL PASS — keep the original mark, deepen the world. */
+.kage-vignette{
+ background:
+  radial-gradient(ellipse at 73% 42%,rgba(15,19,31,.04),rgba(9,11,16,.25) 60%),
+  linear-gradient(90deg,rgba(9,11,16,.78),rgba(9,11,16,.18) 58%,rgba(9,11,16,.06)),
+  linear-gradient(0deg,rgba(9,11,16,.92),transparent 43%,rgba(9,11,16,.18));
+}
+body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");mix-blend-mode:screen}
+#kage-world{filter:saturate(1.18) contrast(1.08)}
+.film-projects{align-items:stretch}
+.film-project{--project-accent:#ff795e;min-height:285px;padding:26px 27px;border-color:rgba(255,255,255,.13);isolation:isolate;background:radial-gradient(ellipse at 80% 20%,color-mix(in srgb,var(--project-accent) 23%,transparent),transparent 52%),linear-gradient(145deg,#171b25,#0b0e15 75%);box-shadow:inset 0 1px rgba(255,255,255,.08),0 24px 70px rgba(0,0,0,.16)}
+.film-project:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,transparent 18%,rgba(255,255,255,.045) 48%,transparent 74%);transform:translateX(-70%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.film-project:hover:before{transform:translateX(70%)}
+.film-project:after{right:-30px;top:-120px;width:270px;height:270px;border:1px solid color-mix(in srgb,var(--project-accent) 60%,transparent);border-radius:50%;box-shadow:0 0 0 22px color-mix(in srgb,var(--project-accent) 8%,transparent),0 0 0 52px rgba(255,255,255,.025),0 0 0 88px rgba(255,255,255,.018);opacity:.85}
+.film-project strong{max-width:75%;font-size:clamp(32px,4.2vw,53px);line-height:1}
+.film-project small{max-width:320px;color:#d1d6df}
+.film-project>span,.film-project>b{color:#e0e4eb}
+.film-project>b{color:var(--project-accent)}
+.film-project[data-motif="signal"]{--project-accent:#75c6df}
+.film-project[data-motif="matrix"]{--project-accent:#b19aff}
+.film-project[data-motif="portal"]{--project-accent:#6ed2ad}
+.film-project-glyph{position:absolute;right:30px;top:40px;width:116px;height:116px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--project-accent) 65%,transparent);border-radius:50%;color:var(--project-accent);font:500 31px var(--mono);text-shadow:0 0 28px var(--project-accent);box-shadow:0 0 55px color-mix(in srgb,var(--project-accent) 14%,transparent),inset 0 0 32px color-mix(in srgb,var(--project-accent) 10%,transparent);transform:rotate(-13deg)}
+.film-project-glyph:before,.film-project-glyph:after{content:"";position:absolute;inset:12px;border:1px solid color-mix(in srgb,var(--project-accent) 48%,transparent);border-radius:38% 62% 47% 53%;transform:rotate(45deg)}
+.film-project-glyph:after{inset:-15px;border-radius:50%;border-style:dashed;opacity:.55;transform:rotate(-24deg)}
+.film-project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.film-project-tags i{padding:5px 7px;border:1px solid rgba(255,255,255,.14);color:#c5ceda;font:8px var(--mono);font-style:normal;letter-spacing:.08em}
+.film-project-loading{grid-column:1/-1;padding:26px 0;color:#bfc8d4;font:10px var(--mono);letter-spacing:.12em}
+.project-art{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 24%,rgba(255,120,79,.22),transparent 52%),linear-gradient(135deg,#1a202b,#0c1119)!important}
+.project-art:before{content:"";position:absolute;inset:10%;border:1px solid rgba(255,255,255,.12);transform:rotate(-12deg) skewY(5deg);background:repeating-linear-gradient(0deg,transparent 0 18px,rgba(255,255,255,.035) 19px 20px),repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.035) 19px 20px)}
+.project-art-orbit{position:absolute;right:-10%;top:-45%;width:80%;aspect-ratio:1;border:1px solid rgba(255,120,79,.45);border-radius:50%;box-shadow:0 0 0 18px rgba(255,120,79,.04),0 0 0 44px rgba(255,255,255,.025),0 0 0 76px rgba(255,255,255,.018);transform:rotate(27deg)}
+.project-art .project-cover-mark{z-index:1;color:#ff9a78;text-shadow:0 0 28px rgba(255,120,79,.3)}
+.project-art .project-cover-mark img{width:32px;height:32px;inset:auto 0 0 auto;padding:5px;background:#101722;border:1px solid rgba(255,255,255,.14)}
+.project-art .project-cover-copy{z-index:1}
+.repo-tools{display:none!important}
+.project-filter-list{display:flex;gap:7px;overflow-x:auto;padding:5px 0 15px;scrollbar-width:none}
+.project-filter-list::-webkit-scrollbar{display:none}
+.project-filter{flex:0 0 auto;padding:9px 12px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(255,255,255,.035);font:9px var(--mono);letter-spacing:.08em;transition:background .2s,border-color .2s,color .2s}
+.project-filter:hover{border-color:rgba(255,120,79,.55)}
+.project-filter[aria-pressed=true]{border-color:rgba(255,120,79,.65);background:rgba(255,120,79,.12);color:#ff9a78!important}
+.portfolio-projects .repo-grid{border-top:0}
+@media(max-width:720px){.film-project{min-height:245px;padding:22px}.film-project-glyph{right:22px;top:34px;width:88px;height:88px;font-size:25px}.film-project strong{max-width:82%}}
+@media(prefers-reduced-motion:reduce){.film-project:before{display:none}}
+
 </style>
 </head>
 <body>
@@ -1027,11 +1071,7 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
 <section class="film-chapter" data-scene="1"><div class="film-chapter-copy"><span>02 / THE SHIFT</span><h2>From using things to <em>building them.</em></h2><p>Learn by making. Test. Break things. Try again.</p></div><small>PROTOTYPE / TEST / IMPROVE</small></section>
 <section class="film-chapter" data-scene="2"><div class="film-chapter-copy"><span>03 / THE WORKSHOP</span><h2>Different tools. <em>One mindset.</em></h2><p>Web. Android. Automation. Networks. Infrastructure. Follow the problem across the stack.</p></div><small>ONE BUILDER · MANY LAYERS</small></section>
 <section class="film-chapter" data-scene="3"><div class="film-chapter-copy"><span>04 / WHAT’S NEXT</span><h2>Still learning. Still <em>building.</em></h2><p>UNILAG student. Independent projects. Bigger problems ahead.</p></div><small>THE NEXT CHAPTER IS UNWRITTEN</small></section></div>
-<section class="film-work" aria-labelledby="film-work-title"><p class="film-kicker">SELECTED BUILDS / 2026</p><h2 id="film-work-title">Ideas, made <em>tangible.</em></h2><div class="film-projects">
-<a class="film-project fp-fetch" href="./work/fetch.html"><span>01 / ANDROID · MEDIA TOOLING</span><strong>Fetch</strong><small>Make media extraction feel simple.</small><b>CASE STUDY ↗</b></a>
-<a class="film-project fp-netwatch" href="./work/netwatch.html"><span>02 / SYSTEMS · NETWORKS</span><strong>NETWATCH</strong><small>Make network health make sense.</small><b>CASE STUDY ↗</b></a>
-<a class="film-project fp-phone" href="./work/phone-intelligence.html"><span>03 / AUTOMATION · ANDROID</span><strong>Phone Intelligence</strong><small>Connect independent automations.</small><b>CASE STUDY ↗</b></a>
-<a class="film-project fp-whatsapp" href="./work/whatsapp-workspace.html"><span>04 / MESSAGING · AI</span><strong>WhatsApp Workspace</strong><small>Build a smarter messaging workspace.</small><b>CASE STUDY ↗</b></a></div><p class="film-more">MORE EXPERIMENTS <a href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">GITHUB / MICHAELKAGE ↗</a></p></section>
+<section class="film-work" aria-labelledby="film-work-title"><p class="film-kicker">SELECTED BUILDS / 2026</p><h2 id="film-work-title">Ideas, made <em>tangible.</em></h2><div class="film-projects" id="film-projects" aria-live="polite"><p class="film-project-loading">Opening the featured builds…</p></div><p class="film-more">MORE EXPERIMENTS <a href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">GITHUB / MICHAELKAGE ↗</a></p></section>
 <section class="film-about" id="about"><div><span>05 / THE PERSON BEHIND THE BUILDS</span><h2>Hey, I’m <em>Michael.</em></h2><p>Lagos-based builder, University of Lagos student and curious problem-solver. Outside software: PC hardware, gaming, music and exploring how things work. I use AI to move faster, but I own the decisions, integration and result.</p></div><div class="film-facts"><b>FOCUS <i>Software & systems</i></b><b>APPROACH <i>Build · Test · Refine</i></b><b>TOOLKIT <i>Web · Android · Rust · AI</i></b><b>OPEN TO <i>Interesting problems & teams</i></b></div></section><section class="section legacy-panel" id="pinned-section" aria-labelledby="pinned-title">
       <div class="section-head">
         <h2 class="section-label" id="pinned-title">02 / Your shortcuts</h2>
@@ -1049,10 +1089,6 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
           <h2 class="section-label" id="repos-title"><span data-i18n="selectedWork">Selected work</span><span class="section-period"> / 01</span></h2>
         </div>
         <span class="section-hint" id="repo-count" aria-live="polite">Loading recent projects…</span>
-      </div>
-      <div class="repo-tools">
-        <input class="repo-search" id="repo-search" type="search" placeholder="Search projects, tools, or technologies…" aria-label="Search projects, tools, or technologies" data-i18n-placeholder="searchPlaceholder" data-i18n-aria="searchPlaceholder">
-        <select class="repo-sort" id="repo-sort" aria-label="Sort projects" data-i18n-aria="sortProjects"><option value="updated" data-i18n="recentlyUpdated">Recently updated</option></select>
       </div>
       <div class="project-filter-list" id="project-filters" role="group" aria-label="Filter projects by technology or topic" data-i18n-aria="filterProjects">
         <button class="project-filter" type="button" data-project-filter="all" aria-pressed="true" data-i18n="allProjects">All projects</button>
@@ -1256,32 +1292,16 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
       const repoCards = [...document.querySelectorAll(".app-link[data-repo]")].filter((card) => card.querySelector("[data-repo-meta]"));
       const directoryCards = [];
       const MAX_FEATURED_PROJECTS = 8;
-      const repoSearch = document.getElementById("repo-search");
       const projectFilters = document.getElementById("project-filters");
       let activeProjectFilter = "all";
       const repoCount = document.getElementById("repo-count");
-      const repoSort = document.getElementById("repo-sort");
       const repoEmpty = document.getElementById("repo-empty");
       const originalOrder = new Map();
-      const sortRepositories = () => {
-        const mode = "updated";
-        const sorted = [...directoryCards].sort((a, b) => {
-          if (mode === "featured") return originalOrder.get(a) - originalOrder.get(b);
-          if (mode === "name") return a.querySelector(".app-name").textContent.localeCompare(b.querySelector(".app-name").textContent);
-          if (mode === "stars") return Number(b.dataset.stars || -1) - Number(a.dataset.stars || -1) || originalOrder.get(a) - originalOrder.get(b);
-          if (mode === "updated") return Number(b.dataset.pushed || 0) - Number(a.dataset.pushed || 0) || originalOrder.get(a) - originalOrder.get(b);
-          return 0;
-        });
-        for (const card of sorted) repoGrid.append(card);
-      };
       const filterRepositories = () => {
-        const query = repoSearch.value.trim().toLocaleLowerCase();
         let visible = 0;
         for (const card of directoryCards) {
-          const matchesQuery = card.textContent.toLocaleLowerCase().includes(query);
           const categories = (card.dataset.projectFilters || "").split("|").filter(Boolean);
-          const matchesCategory = activeProjectFilter === "all" || categories.includes(activeProjectFilter);
-          const matches = matchesQuery && matchesCategory;
+          const matches = activeProjectFilter === "all" || categories.includes(activeProjectFilter);
           card.hidden = !matches;
           if (matches) visible++;
         }
@@ -1320,8 +1340,6 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
           projectFilters.append(button);
         }
       };
-      repoSearch.addEventListener("input", filterRepositories);
-      repoSort.addEventListener("change", sortRepositories);
 
 
       // Pinned destinations are stored locally and always reference existing launcher links.
@@ -2388,7 +2406,6 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
 
       const telemetryRefresh = document.getElementById("telemetry-refresh");
       const projectLanguageSet = new Set();
-      let projectPreviewManifest = {};
       const DEVICON_BY_LANGUAGE = {
         javascript:"javascript/javascript-original.svg",typescript:"typescript/typescript-original.svg",
         python:"python/python-original.svg",go:"go/go-original.svg",rust:"rust/rust-original.svg",
@@ -2424,32 +2441,13 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
         card.dataset.projectFilters = [repository.language, ...(Array.isArray(repository.topics) ? repository.topics : [])].filter((value) => typeof value === "string" && value.trim()).map((value) => value.trim().toLowerCase()).join("|");
 
         const cover = document.createElement("div");
-        cover.className = "project-cover is-fallback";
-        cover.setAttribute("aria-label", repository.name + " project preview");
-        const preview = document.createElement("img");
-        preview.className = "project-cover-image";
-        preview.alt = "";
-        preview.loading = "lazy";
-        preview.decoding = "async";
-        preview.referrerPolicy = "no-referrer";
-        const capturedPreview = projectPreviewManifest[repository.full_name];
-        if (capturedPreview && typeof capturedPreview.path === "string") {
-          preview.src = capturedPreview.path + "?v=" + encodeURIComponent(capturedPreview.captured_at || projectPreviewManifest.generated_at || "1");
-        }
-        preview.addEventListener("load", () => {
-          cover.classList.remove("is-fallback");
-          cover.classList.add("has-image");
-        }, { once:true });
-        preview.addEventListener("error", () => {
-          cover.classList.remove("has-image");
-          cover.classList.add("is-fallback");
-          preview.removeAttribute("src");
-        }, { once:true });
+        cover.className = "project-cover is-fallback project-art";
+        cover.setAttribute("aria-label", repository.name + " abstract project artwork");
         const coverCopy = document.createElement("div");
         coverCopy.className = "project-cover-copy";
         const coverIndex = document.createElement("span");
         coverIndex.className = "project-cover-index";
-        coverIndex.textContent = "SELECTED WORK / " + String(index + 1).padStart(2, "0");
+        coverIndex.textContent = "PROJECT / " + String(index + 1).padStart(2, "0");
         const coverTitle = document.createElement("strong");
         coverTitle.className = "project-cover-title";
         coverTitle.textContent = repository.name.replace(/[-_]+/g, " ");
@@ -2457,7 +2455,10 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
         const coverMark = document.createElement("span");
         coverMark.className = "project-cover-mark";
         coverMark.setAttribute("aria-hidden", "true");
-        coverMark.textContent = repository.name.split(/[-_\s]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+        coverMark.textContent = repository.name.split(/[-_\\s]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+        const coverOrbit = document.createElement("span");
+        coverOrbit.className = "project-art-orbit";
+        coverOrbit.setAttribute("aria-hidden", "true");
         const projectIconUrl = getProjectIconUrl(repository);
         if (projectIconUrl) {
           const icon = document.createElement("img");
@@ -2467,18 +2468,10 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
           icon.decoding = "async";
           icon.referrerPolicy = "no-referrer";
           icon.src = projectIconUrl;
-          icon.addEventListener("load", () => coverMark.classList.add("has-icon"), { once:true });
-          icon.addEventListener("error", () => {
-            if (repository.homepage && icon.dataset.fallback !== "favicon" && !icon.src.includes("google.com/s2/favicons")) {
-              icon.dataset.fallback = "favicon";
-              try { icon.src = "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(new URL(repository.homepage).hostname) + "&sz=128"; return; } catch (_) {}
-            }
-            icon.remove();
-            coverMark.classList.remove("has-icon");
-          });
+          icon.addEventListener("error", () => icon.remove(), { once:true });
           coverMark.append(icon);
         }
-        cover.append(preview, coverCopy, coverMark);
+        cover.append(coverCopy, coverMark, coverOrbit);
 
         const name = document.createElement("span");
         name.className = "app-name";
@@ -2543,15 +2536,6 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
           );
           if (!Array.isArray(repositories)) throw new Error("Unexpected GitHub repositories response");
           setMonitor("api", "online", repositories.length + " public repositories returned · HTTP " + response.status);
-          try {
-            const { data: previewManifest } = await fetchJsonWithTimeout("./assets/project-previews/manifest.json?v=" + Date.now(), 5000);
-            projectPreviewManifest = previewManifest && previewManifest.repositories && typeof previewManifest.repositories === "object"
-              ? previewManifest.repositories
-              : {};
-          } catch (_) {
-            projectPreviewManifest = {};
-          }
-
           const featured = repositories
             .filter((repo) => repo && repo.owner?.login?.toLowerCase() === "michaelkage" &&
               !repo.fork && !repo.archived && !repo.disabled &&
@@ -2591,7 +2575,6 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
             repoGrid.append(empty);
           }
           repoCount.textContent = featured.length + " recently updated projects";
-          sortRepositories();
           filterRepositories();
         } catch (error) {
           setMonitor("api", "error", error && error.name === "AbortError" ? "Request timed out after 8 seconds" : "GitHub API request failed");
@@ -2864,8 +2847,234 @@ body{background:#090b10;color:#f5f4f0;overflow-x:hidden}#kage-world{position:fix
     })();
   </script>
 
+
+<script>
+(()=> {
+ const host=document.getElementById("film-projects");
+ if(!host)return;
+ const safeHref=(value)=>{
+  if(typeof value!=="string"||!value.trim())return "";
+  try{const url=new URL(value,location.href);return url.protocol==="https:"||url.origin===location.origin?url.href:""}catch(_){return ""}
+ };
+ const make=(tag,className,text)=>{
+  const el=document.createElement(tag);
+  if(className)el.className=className;
+  if(text!==undefined)el.textContent=text;
+  return el;
+ };
+ const render=(items)=>{
+  host.replaceChildren();
+  const valid=Array.isArray(items)?items.filter(item=>item&&typeof item.name==="string"&&safeHref(item.href||("https://github.com/"+item.repository))):[];
+  valid.forEach((item,index)=>{
+   const href=safeHref(item.href)||safeHref("https://github.com/"+item.repository);
+   if(!href)return;
+   const card=make("a","film-project");
+   card.href=href;
+   if(/^https:\/\//.test(href)){card.target="_blank";card.rel="noopener noreferrer"}
+   card.dataset.motif=String(item.motif||"orbit");
+   card.style.setProperty("--project-accent",/^#[0-9a-f]{6}$/i.test(item.accent||"")?item.accent:"#ff795e");
+   const category=make("span","",String(item.category||("BUILD / "+String(index+1).padStart(2,"0"))));
+   const glyph=make("span","film-project-glyph",String(item.mark||item.name.slice(0,2)).slice(0,3));
+   glyph.setAttribute("aria-hidden","true");
+   const title=make("strong","",item.name);
+   const description=make("small","",String(item.description||"An independent build."));
+   const tags=make("div","film-project-tags");
+   (Array.isArray(item.tags)?item.tags:[]).slice(0,3).forEach(tag=>tags.append(make("i","",String(tag))));
+   const action=make("b","",item.action||"EXPLORE BUILD ↗");
+   card.append(category,glyph,title,description);
+   if(tags.childElementCount)card.append(tags);
+   card.append(action);
+   host.append(card);
+  });
+  if(!host.children.length)host.append(make("p","film-project-loading","No featured projects configured yet."));
+ };
+ fetch("./assets/featured-projects.json?v=1",{cache:"no-cache"})
+  .then(response=>{if(!response.ok)throw new Error("Featured project manifest unavailable");return response.json()})
+  .then(data=>render(data.featured))
+  .catch(()=>render([
+   {name:"Fetch",category:"ANDROID / MEDIA TOOLING",description:"A focused media extraction and download workspace.",href:"./work/fetch.html",mark:"F",motif:"orbit",accent:"#ff795e",tags:["Android","Media"]},
+   {name:"NETWATCH",category:"SYSTEMS / NETWORKS",description:"Make network health understandable at a glance.",href:"./work/netwatch.html",mark:"N",motif:"signal",accent:"#75c6df",tags:["Rust","Networking"]},
+   {name:"Phone Intelligence",category:"ANDROID / AUTOMATION",description:"A connected intelligence layer for independent automations.",href:"./work/phone-intelligence.html",mark:"PI",motif:"matrix",accent:"#b19aff",tags:["Android","Automation"]},
+   {name:"WhatsApp Workspace",category:"MESSAGING / AI",description:"A smarter workspace for conversations, automation and recovery.",href:"./work/whatsapp-workspace.html",mark:"W",motif:"portal",accent:"#6ed2ad",tags:["Baileys","AI"]}
+  ]));
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>
-(()=>{const c=document.getElementById('kage-world'),bar=document.getElementById('kage-progress'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!c||!window.THREE)return;const T=THREE,scene=new T.Scene();scene.background=new T.Color(0x090b10);scene.fog=new T.FogExp2(0x090b10,.032);const camera=new T.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(0,.1,12);const renderer=new T.WebGLRenderer({canvas:c,antialias:innerWidth>700,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.25:1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;scene.add(new T.AmbientLight(0x8292aa,1.25));const key=new T.PointLight(0xff794f,90,32);key.position.set(3,4,5);scene.add(key);const rim=new T.PointLight(0x6d86ff,75,25);rim.position.set(-5,-2,-4);scene.add(rim);const world=new T.Group();scene.add(world);const metal=new T.MeshPhysicalMaterial({color:0xff784f,metalness:.8,roughness:.22,clearcoat:1,clearcoatRoughness:.15}),dark=new T.MeshStandardMaterial({color:0x222b39,metalness:.7,roughness:.34}),white=new T.MeshStandardMaterial({color:0xe7e9ed,metalness:.55,roughness:.28});function createK(){const s=new T.Shape();s.moveTo(-1.2,-1.7);s.lineTo(-.62,-1.7);s.lineTo(-.62,-.12);s.lineTo(.58,-1.7);s.lineTo(1.34,-1.7);s.lineTo(.08,-.03);s.lineTo(1.42,1.7);s.lineTo(.62,1.7);s.lineTo(-.62,.18);s.lineTo(-.62,1.7);s.lineTo(-1.2,1.7);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:.42,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:.1,bevelThickness:.1});g.center();return new T.Mesh(g,metal)}const logo=new T.Group();logo.add(createK());const orbit=new T.Mesh(new T.TorusGeometry(2.25,.018,8,144),new T.MeshBasicMaterial({color:0xff784f,transparent:true,opacity:.6}));orbit.rotation.x=.5;logo.add(orbit);const orbit2=new T.Mesh(new T.TorusGeometry(2.65,.009,6,144),new T.MeshBasicMaterial({color:0x9aa8bc,transparent:true,opacity:.4}));orbit2.rotation.y=1.1;logo.add(orbit2);logo.position.set(2.25,.3,0);world.add(logo);const origin=new T.Group();origin.position.set(-2.2,-.15,-1.5);world.add(origin);origin.add(new T.Mesh(new T.BoxGeometry(3.4,.15,2.2),new T.MeshStandardMaterial({color:0x17453c,metalness:.5,roughness:.5})));const chip=new T.Mesh(new T.BoxGeometry(.9,.24,.8),dark);chip.position.y=.18;origin.add(chip);for(let i=0;i<16;i++){const pin=new T.Mesh(new T.BoxGeometry(.05,.05,.05),metal);pin.position.set(-1.3+(i%8)*.36,.12,-.75+Math.floor(i/8)*1.5);origin.add(pin)}const laptop=new T.Group();laptop.position.set(2.3,-.2,-2);world.add(laptop);const base=new T.Mesh(new T.BoxGeometry(2.8,.12,1.8),dark);base.position.y=-.75;laptop.add(base);const screen=new T.Mesh(new T.BoxGeometry(2.65,1.65,.12),white);screen.position.set(0,.12,-.82);laptop.add(screen);const glow=new T.Mesh(new T.PlaneGeometry(2.4,1.4),new T.MeshBasicMaterial({color:0xff784f}));glow.position.set(0,.12,-.75);laptop.add(glow);const portals=new T.Group();portals.position.set(0,0,-3);world.add(portals);[0xff784f,0x7ca6d9,0xa78bfa,0x6ac5a4].forEach((col,i)=>{const p=new T.Mesh(new T.TorusGeometry(.72,.07,12,72),new T.MeshPhysicalMaterial({color:col,metalness:.65,roughness:.22,emissive:col,emissiveIntensity:.12}));p.position.set((i-1.5)*1.7,Math.sin(i*1.4)*.35,0);portals.add(p)});const sg=new T.BufferGeometry(),pts=[];for(let i=0;i<480;i++)pts.push((Math.random()-.5)*34,(Math.random()-.5)*22,(Math.random()-.5)*22-5);sg.setAttribute('position',new T.Float32BufferAttribute(pts,3));const stars=new T.Points(sg,new T.PointsMaterial({color:0xb9c7d9,size:.022,transparent:true,opacity:.55}));scene.add(stars);const grid=new T.GridHelper(55,55,0x344052,0x202a38);grid.position.y=-3.2;grid.material.transparent=true;grid.material.opacity=.24;scene.add(grid);const chapters=[...document.querySelectorAll('[data-scene]')],cam=[new T.Vector3(0,.1,12),new T.Vector3(-1.7,.2,11),new T.Vector3(1.5,.1,10.5),new T.Vector3(0,.2,12),new T.Vector3(0,0,12)],aim=[new T.Vector3(0,0,0),new T.Vector3(-.8,0,-.5),new T.Vector3(1,0,-.8),new T.Vector3(0,0,-1),new T.Vector3(0,0,0)];let target=0,current=0,tick=0;function onScroll(){const max=document.documentElement.scrollHeight-innerHeight,y=max>0?window.scrollY/max:0;if(bar)bar.style.width=(y*100)+'%';let n=0;chapters.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.58)n=i});target=n}addEventListener('scroll',onScroll,{passive:true});onScroll();function animate(){if(reduce&&tick>2)return;requestAnimationFrame(animate);tick++;current+=(target-current)*.035;const idx=Math.min(3,Math.floor(current)),mix=current-idx;camera.position.lerp(cam[idx].clone().lerp(cam[idx+1],mix),.045);camera.lookAt(aim[idx].clone().lerp(aim[idx+1],mix));const t=tick*.004;logo.rotation.y=t*.45;logo.rotation.z=Math.sin(t*.5)*.07;logo.position.y=.3+Math.sin(t)*.14;orbit.rotation.z=t*.2;origin.rotation.x=Math.sin(t*.7)*.1;origin.rotation.y=t*.15;laptop.rotation.y=Math.sin(t*.6)*.13;portals.children.forEach((p,i)=>{p.rotation.x=t*.3+i*.2;p.rotation.y=t*.4+i*.3;p.position.y=Math.sin(t+i)*.22});stars.rotation.y=t*.007;world.rotation.y+=(target-1.5)*.0018;renderer.render(scene,camera)}animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.25:1.7));renderer.setSize(innerWidth,innerHeight)})})();
+(()=> {
+ const canvas=document.getElementById("kage-world");
+ const progress=document.getElementById("kage-progress");
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!canvas||!window.THREE)return;
+ const T=THREE,scene=new T.Scene();
+ scene.background=new T.Color(0x090b10);
+ scene.fog=new T.FogExp2(0x090b10,.019);
+ const camera=new T.PerspectiveCamera(43,innerWidth/innerHeight,.1,180);
+ camera.position.set(0,.25,14);
+ const renderer=new T.WebGLRenderer({canvas,antialias:innerWidth>720,alpha:false,powerPreference:"high-performance"});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.15:1.65));
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.outputColorSpace=T.SRGBColorSpace;
+ renderer.toneMapping=T.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.15;
+ scene.add(new T.HemisphereLight(0x9da9c8,0x14101c,1.65));
+ const warm=new T.PointLight(0xff704f,155,48);warm.position.set(4,5,6);scene.add(warm);
+ const cold=new T.PointLight(0x6e83ff,145,55);cold.position.set(-7,-3,-10);scene.add(cold);
+ const violet=new T.PointLight(0x9b70ff,90,38);violet.position.set(1,5,-18);scene.add(violet);
+ const world=new T.Group();scene.add(world);
+ const copper=new T.MeshPhysicalMaterial({color:0xff784f,metalness:.82,roughness:.19,clearcoat:1,clearcoatRoughness:.12,emissive:0x451509,emissiveIntensity:.14});
+ const darkMetal=new T.MeshStandardMaterial({color:0x263044,metalness:.78,roughness:.3});
+ const porcelain=new T.MeshPhysicalMaterial({color:0xd5d9e6,metalness:.55,roughness:.25,clearcoat:.8});
+ const ghost=new T.MeshBasicMaterial({color:0xa5b4d0,wireframe:true,transparent:true,opacity:.42});
+ const glowCopper=new T.MeshBasicMaterial({color:0xff8a66,transparent:true,opacity:.7});
+ const glowBlue=new T.MeshBasicMaterial({color:0x78a9ff,transparent:true,opacity:.56});
+ const seeded=(n)=>{let x=n>>>0;return()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296}};
+ const rand=seeded(260630);
+ const mat=(color,metalness=.55,roughness=.3,emissive=0)=>new T.MeshStandardMaterial({color,metalness,roughness,emissive,emissiveIntensity:.16});
+ function createK(){
+  const s=new T.Shape();s.moveTo(-1.2,-1.7);s.lineTo(-.62,-1.7);s.lineTo(-.62,-.12);s.lineTo(.58,-1.7);s.lineTo(1.34,-1.7);s.lineTo(.08,-.03);s.lineTo(1.42,1.7);s.lineTo(.62,1.7);s.lineTo(-.62,.18);s.lineTo(-.62,1.7);s.lineTo(-1.2,1.7);s.closePath();
+  const geo=new T.ExtrudeGeometry(s,{depth:.46,bevelEnabled:true,bevelSegments:6,steps:1,bevelSize:.11,bevelThickness:.12});geo.center();
+  return new T.Mesh(geo,copper);
+ }
+ const logo=new T.Group();logo.add(createK());
+ const kRingA=new T.Mesh(new T.TorusGeometry(2.38,.018,8,180),glowCopper);kRingA.rotation.set(.48,.15,0);logo.add(kRingA);
+ const kRingB=new T.Mesh(new T.TorusGeometry(2.78,.012,8,180),glowBlue);kRingB.rotation.set(1.22,.45,.7);logo.add(kRingB);
+ const kRingC=new T.Mesh(new T.TorusGeometry(3.18,.008,6,180),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.18}));kRingC.rotation.set(.2,1.15,.25);logo.add(kRingC);
+ logo.position.set(2.35,.25,-1.4);world.add(logo);
+ // Origin artifact: a tiny board, traces, and pins — the first physical spark.
+ const origin=new T.Group();origin.position.set(-3.15,-.55,-2.4);world.add(origin);
+ const board=new T.Mesh(new T.BoxGeometry(3.6,.16,2.35),mat(0x17483f,.52,.4));origin.add(board);
+ const chip=new T.Mesh(new T.BoxGeometry(.92,.27,.82),darkMetal);chip.position.y=.2;origin.add(chip);
+ const chipTop=new T.Mesh(new T.BoxGeometry(.58,.018,.48),mat(0x101722,.6,.24));chipTop.position.set(0,.345,0);origin.add(chipTop);
+ for(let i=0;i<20;i++){
+  const pin=new T.Mesh(new T.BoxGeometry(.045,.055,.06),copper);
+  pin.position.set(-1.48+(i%10)*.33,.13,-.93+Math.floor(i/10)*1.86);origin.add(pin);
+ }
+ for(let i=0;i<8;i++){
+  const trace=new T.Mesh(new T.BoxGeometry(.025,.018,.46+(i%3)*.18),glowCopper);
+  trace.position.set(-1.1+(i%4)*.72,.095,-.58+Math.floor(i/4)*1.12);origin.add(trace);
+ }
+ const laptop=new T.Group();laptop.position.set(4.2,-.35,-4.6);world.add(laptop);
+ const base=new T.Mesh(new T.BoxGeometry(2.8,.13,1.85),darkMetal);base.position.y=-.78;laptop.add(base);
+ const screenFrame=new T.Mesh(new T.BoxGeometry(2.68,1.68,.13),porcelain);screenFrame.position.set(0,.12,-.83);laptop.add(screenFrame);
+ const screen=new T.Mesh(new T.PlaneGeometry(2.42,1.4),new T.MeshBasicMaterial({color:0x111b2b}));screen.position.set(0,.12,-.755);laptop.add(screen);
+ // A portal made of intersecting, tilted dimensions. It is the scene's visual anchor after K.
+ const gateway=new T.Group();gateway.position.set(-.2,.15,-12);world.add(gateway);
+ const gatewayColors=[0xff784f,0x8caaff,0xb18aff,0x70d8b2];
+ const gatewayRings=[];
+ for(let i=0;i<5;i++){
+  const ring=new T.Mesh(new T.TorusGeometry(2.05+i*.24,.025+(i%2)*.012,8,180),new T.MeshPhysicalMaterial({color:gatewayColors[i%4],metalness:.65,roughness:.18,emissive:gatewayColors[i%4],emissiveIntensity:.26,transparent:true,opacity:.8}));
+  ring.rotation.set(.35+i*.46,.25+i*.31,i*.38);ring.scale.set(1,1.18-i*.045,1);gateway.add(ring);gatewayRings.push(ring);
+ }
+ const innerPortal=new T.Mesh(new T.CircleGeometry(1.65,72),new T.MeshBasicMaterial({color:0x18233d,transparent:true,opacity:.5,side:T.DoubleSide}));innerPortal.position.z=-.15;gateway.add(innerPortal);
+ // The impossible-looking rotating solids: nested Platonic forms and a torus-knot ribbon.
+ const relics=[];
+ const relicDefs=[
+  {g:new T.IcosahedronGeometry(1.25,1),m:ghost,p:[-6.2,2.1,-8.5],s:1.0},
+  {g:new T.DodecahedronGeometry(1.12,0),m:mat(0x4e547b,.8,.22,0x201050),p:[6.1,2.6,-12],s:1.0},
+  {g:new T.OctahedronGeometry(.95,1),m:new T.MeshPhysicalMaterial({color:0x80a7d9,metalness:.75,roughness:.16,wireframe:true,transparent:true,opacity:.55}),p:[-5,-2.2,-15],s:1.4},
+  {g:new T.TorusKnotGeometry(.82,.025,180,12,2,5),m:glowCopper,p:[5.6,-2.2,-10],s:1.25},
+  {g:new T.TetrahedronGeometry(1.15,1),m:new T.MeshPhysicalMaterial({color:0xb79bff,metalness:.8,roughness:.22,wireframe:true,transparent:true,opacity:.6}),p:[0,4.1,-18],s:1.2}
+ ];
+ relicDefs.forEach((d,i)=>{const mesh=new T.Mesh(d.g,d.m);mesh.position.set(...d.p);mesh.scale.setScalar(d.s);world.add(mesh);relics.push({mesh,speed:.15+rand()*.35,phase:rand()*6.28})});
+ // A cluster of broken monoliths and glass shards, arranged like a drifting constellation.
+ const shards=[];
+ for(let i=0;i<34;i++){
+  const geo=i%3===0?new T.TetrahedronGeometry(.22+rand()*.42,0):i%3===1?new T.OctahedronGeometry(.18+rand()*.3,0):new T.IcosahedronGeometry(.16+rand()*.28,0);
+  const material=i%4===0?copper:i%4===1?ghost:i%4===2?glowBlue:porcelain;
+  const mesh=new T.Mesh(geo,material);
+  mesh.position.set((rand()-.5)*22,(rand()-.5)*12,-4-rand()*28);
+  mesh.rotation.set(rand()*6,rand()*6,rand()*6);
+  world.add(mesh);shards.push({mesh,phase:rand()*6.28,speed:.08+rand()*.22,drift:.08+rand()*.24});
+ }
+ // A spiral of luminous particles dives through the portal.
+ const spiralPositions=[],spiralColors=[];
+ for(let i=0;i<1800;i++){
+  const t=i/1800,angle=t*Math.PI*24,r=.25+t*4.8;
+  spiralPositions.push(Math.cos(angle)*r,Math.sin(angle)*r*.62,-t*12);
+  const c=new T.Color().setHSL(.56+t*.19,.72,.48+t*.22);
+  spiralColors.push(c.r,c.g,c.b);
+ }
+ const spiralGeo=new T.BufferGeometry();
+ spiralGeo.setAttribute("position",new T.Float32BufferAttribute(spiralPositions,3));
+ spiralGeo.setAttribute("color",new T.Float32BufferAttribute(spiralColors,3));
+ const spiral=new T.Points(spiralGeo,new T.PointsMaterial({size:.026,vertexColors:true,transparent:true,opacity:.82,depthWrite:false}));
+ spiral.position.set(0,0,-9);world.add(spiral);
+ // A dense starfield plus connected constellations, not a uniform particle wallpaper.
+ const starPositions=[],starLinePositions=[];
+ const starCoords=[];
+ for(let i=0;i<820;i++){
+  const p=new T.Vector3((rand()-.5)*48,(rand()-.5)*30,-4-rand()*42);
+  starCoords.push(p);starPositions.push(p.x,p.y,p.z);
+ }
+ for(let i=0;i<starCoords.length;i+=1){
+  let nearest=-1,best=8;
+  for(let j=i+1;j<Math.min(i+18,starCoords.length);j++){
+   const d=starCoords[i].distanceTo(starCoords[j]);
+   if(d<best){best=d;nearest=j}
+  }
+  if(nearest>=0)starLinePositions.push(starCoords[i].x,starCoords[i].y,starCoords[i].z,starCoords[nearest].x,starCoords[nearest].y,starCoords[nearest].z);
+ }
+ const starGeo=new T.BufferGeometry();starGeo.setAttribute("position",new T.Float32BufferAttribute(starPositions,3));
+ const stars=new T.Points(starGeo,new T.PointsMaterial({color:0xd5e0ff,size:.028,transparent:true,opacity:.75,depthWrite:false}));scene.add(stars);
+ const constellationGeo=new T.BufferGeometry();constellationGeo.setAttribute("position",new T.Float32BufferAttribute(starLinePositions,3));
+ const constellations=new T.LineSegments(constellationGeo,new T.LineBasicMaterial({color:0x7084b1,transparent:true,opacity:.18}));scene.add(constellations);
+ // A tilted grid plane gives the scene a sense of impossible depth.
+ const grid=new T.GridHelper(70,70,0x72516a,0x263149);grid.position.set(0,-4.4,-15);grid.rotation.x=.06;grid.material.transparent=true;grid.material.opacity=.19;scene.add(grid);
+ const chapters=[...document.querySelectorAll("[data-scene]")];
+ const cameraPath=[
+  new T.Vector3(0,.25,14),
+  new T.Vector3(-3.2,.6,11),
+  new T.Vector3(3.5,.35,9.4),
+  new T.Vector3(0,.4,13),
+  new T.Vector3(0,.25,14)
+ ];
+ const lookPath=[
+  new T.Vector3(0,0,-1),
+  new T.Vector3(-2.2,.1,-2.8),
+  new T.Vector3(1.7,.1,-7.2),
+  new T.Vector3(0,0,-4),
+  new T.Vector3(0,0,-1)
+ ];
+ let target=0,current=0,tick=0,raf=0;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const y=max>0?scrollY/max:0;
+  if(progress)progress.style.width=(y*100)+"%";
+  let n=0;chapters.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.58)n=i});
+  target=clamp(n,0,3);
+ }
+ addEventListener("scroll",onScroll,{passive:true});onScroll();
+ function animate(){
+  raf=requestAnimationFrame(animate);tick++;
+  current+=(target-current)*.025;
+  const idx=Math.min(3,Math.floor(current)),mix=current-idx;
+  const nextPos=cameraPath[idx].clone().lerp(cameraPath[idx+1],mix);
+  const nextAim=lookPath[idx].clone().lerp(lookPath[idx+1],mix);
+  camera.position.lerp(nextPos,.045);camera.lookAt(nextAim);
+  const t=tick*.0032;
+  logo.rotation.y=t*.34;logo.rotation.z=Math.sin(t*.48)*.065;logo.position.y=.25+Math.sin(t*.7)*.15;
+  kRingA.rotation.z=t*.12;kRingB.rotation.x=1.22+Math.sin(t*.18)*.12;kRingC.rotation.y=1.15+t*.09;
+  origin.rotation.x=Math.sin(t*.5)*.06;origin.rotation.y=t*.08;
+  laptop.rotation.y=Math.sin(t*.38)*.14;
+  gateway.rotation.y=t*.12;gateway.rotation.z=Math.sin(t*.2)*.08;
+  gatewayRings.forEach((ring,i)=>{ring.rotation.x+=.0007*(i%2?1:-1);ring.rotation.y+=.0009*(i+1)});
+  relics.forEach(({mesh,speed,phase})=>{mesh.rotation.x=t*speed+phase;mesh.rotation.y=t*speed*.8+phase;mesh.position.y+=Math.sin(t+phase)*.0008});
+  shards.forEach(({mesh,phase,speed,drift})=>{mesh.rotation.x+=speed*.004;mesh.rotation.y+=speed*.006;mesh.position.y+=Math.sin(t+phase)*drift*.001});
+  spiral.rotation.z=-t*.08;spiral.rotation.y=Math.sin(t*.13)*.12;
+  stars.rotation.y=t*.003;constellations.rotation.y=-t*.002;
+  warm.position.x=4+Math.sin(t*.4)*2;warm.position.y=4+Math.cos(t*.35)*2;
+  renderer.render(scene,camera);
+ }
+ if(!reduce)animate();else renderer.render(scene,camera);
+ addEventListener("resize",()=>{
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.15:1.65));
+  renderer.setSize(innerWidth,innerHeight);
+  if(reduce)renderer.render(scene,camera);
+ });
+ if(reduce){const stop=()=>{if(raf)cancelAnimationFrame(raf)};addEventListener("pagehide",stop,{once:true})}
+})();
 </script>
 </body>
 </html>
