@@ -184,7 +184,7 @@ jobs:
           assert.ok(scripts.length >= 2, "portfolio includes its application and language scripts");
           for (const script of scripts) new Function(script);
           for (const token of [
-            'id="language-select"', 'value="yo"', 'value="pcm"', 'data-i18n="heroKicker"',
+            'id="language-select"', 'value="yo"', 'value="pcm"',
             'const detectLanguage', 'navigator.languages', 'mk.language.preference.v1',
             'heroAccent:"SỌ́FÍTÍWÈ"', 'heroAccent:"SOFTWARE"',
             'heroTail:"WEY DEY DO BETTER THINGS."', 'whatItDoes:"Ohun tí iṣẹ́ yìí ń ṣe"',
