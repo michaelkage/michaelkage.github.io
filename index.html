@@ -1252,6 +1252,25 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
   .film-side-note{right:20px;bottom:5vh;font-size:8px;padding:7px 9px}
 }
 @media(prefers-reduced-motion:reduce){.film-scroll>span:first-child{animation:none}}
+
+/* VISUAL LEGIBILITY PASS — keep the 3D world atmospheric, not noisy */
+body:before{opacity:.07}
+.kage-vignette{
+ background:
+  radial-gradient(ellipse at 73% 42%,rgba(15,19,31,.08),rgba(9,11,16,.3) 60%),
+  linear-gradient(90deg,rgba(9,11,16,.9),rgba(9,11,16,.48) 58%,rgba(9,11,16,.18)),
+  linear-gradient(0deg,rgba(9,11,16,.92),transparent 43%,rgba(9,11,16,.22));
+}
+.film-copy{position:relative;isolation:isolate}
+.film-copy:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ left:-34px;top:-28px;bottom:-30px;width:min(780px,calc(100vw - 32px));
+ background:linear-gradient(90deg,rgba(9,11,16,.48),rgba(9,11,16,.24) 68%,transparent);
+ filter:blur(17px);
+}
+@media(max-width:760px){
+ .film-copy:before{left:-16px;top:-20px;bottom:-24px;width:calc(100vw - 20px);background:linear-gradient(90deg,rgba(9,11,16,.54),rgba(9,11,16,.28) 76%,transparent)}
+}
 </style>
 </head>
 <body>
