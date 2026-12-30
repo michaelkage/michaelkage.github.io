@@ -6,7 +6,7 @@ on:
     paths:
       - "index.html"
       - "scripts/**"
-      - ".github/workflows/project-previews.yml"
+      - "assets/featured-projects.json"
       - "sw.js"
       - "manifest.webmanifest"
       - "icons/**"
@@ -105,7 +105,7 @@ jobs:
             'https://api.github.com/users/michaelkage/repos?per_page=100&type=public&sort=updated&direction=desc',
             'MAX_FEATURED_PROJECTS = 8', '!repo.fork', '!repo.archived',
             'michaelkage/michaelkage.github.io', 'michaelkage/Daily-Log',
-            'repo.pushed_at', 'repository.description', 'repository.language', 'repository.topics', 'repository.stargazers_count', 'project-cover-image', 'project-tags', 'projectPreviewManifest', 'assets/project-previews/manifest.json', 'capturedPreview.captured_at'
+            'repo.pushed_at', 'repository.description', 'repository.language', 'repository.topics', 'repository.stargazers_count', 'project-art', 'project-art-orbit', 'project-tags'
           ]) {
             if (!html.includes(token) && !script.includes(token)) throw new Error("Portfolio inventory requirement missing: " + token);
           }
@@ -162,14 +162,15 @@ jobs:
           for (const token of [
             'id="project-filters"', 'data-project-filter="all"',
             "const renderProjectFilters =", "activeProjectFilter",
-            "card.dataset.projectFilters", "matchesCategory",
-            "aria-pressed", "Search projects, tools, or technologies"
+            "card.dataset.projectFilters", "categories.includes",
+            "aria-pressed"
           ]) {
             assert.ok(html.includes(token), "missing project filter feature: " + token);
           }
           assert.ok(script.includes("repository.topics"));
           assert.ok(script.includes("filterRepositories"));
-          console.log("Project filters are generated from repository languages/topics, accessible, and combined with text search.");
+          assert.ok(!html.includes('id="repo-search"'), "the obsolete project search field is removed");
+          console.log("Project filters are generated from repository languages/topics and remain accessible without a bulky search field.");
           JS
 
       - name: Validate language support and external project icons
@@ -187,7 +188,7 @@ jobs:
             'const detectLanguage', 'navigator.languages', 'mk.language.preference.v1',
             'heroAccent:"SỌ́FÍTÍWÈ"', 'heroAccent:"SOFTWARE"',
             'heroTail:"WEY DEY DO BETTER THINGS."', 'whatItDoes:"Ohun tí iṣẹ́ yìí ń ṣe"',
-            'sourceLink:"See source code ↗"', 'data-i18n-placeholder="searchPlaceholder"',
+            'sourceLink:"See source code ↗"',
             'value="fr"', 'value="zh"', 'value="pt"', 'value="es"', 'value="de"', 'value="ar"', 'value="hi"',
             'heroAccent:"LOGICIELS"', 'heroAccent:"软件"', 'heroAccent:"SOFTWARE"', 'heroAccent:"برمجيات"',
             'heroAccent:"सॉफ़्टवेयर"', 'code.startsWith("pt")', 'code.startsWith("zh")',
@@ -203,32 +204,36 @@ jobs:
           console.log("Ten language options, automatic locale detection, Arabic RTL layout, and external technology/site icons are present; all inline scripts parse.");
           JS
 
-      - name: Validate automated project screenshot pipeline
+      - name: Validate editable featured project manifest
         shell: bash
         run: |
-          node --check scripts/capture-project-previews.mjs
           node - <<'JS'
           const fs = require("node:fs");
-          const script = fs.readFileSync("scripts/capture-project-previews.mjs", "utf8");
-          const workflow = fs.readFileSync(".github/workflows/project-previews.yml", "utf8");
+          const assert = require("node:assert/strict");
           const html = fs.readFileSync("index.html", "utf8");
-          for (const token of [
-            "api.github.com/users/", "maxProjects = 8", "chromium.launch",
-            "page.screenshot", "quality", "maxImageBytes", "manifest.json",
-            "assertPublicHttps", "isPublicAddress", "repository.homepage",
-            "repository.has_pages", "captured_at"
-          ]) {
-            if (!script.includes(token)) throw new Error("Screenshot pipeline requirement missing: " + token);
+          const manifest = JSON.parse(fs.readFileSync("assets/featured-projects.json", "utf8"));
+          assert.equal(manifest.version, 1);
+          assert.ok(Array.isArray(manifest.featured) && manifest.featured.length > 0);
+          const slugs = new Set();
+          for (const project of manifest.featured) {
+            for (const key of ["slug", "name", "category", "description", "href", "mark", "motif", "accent"]) {
+              assert.ok(typeof project[key] === "string" && project[key].trim(), "missing featured project field: " + key);
+            }
+            assert.ok(!slugs.has(project.slug), "featured project slugs must be unique");
+            slugs.add(project.slug);
+            assert.match(project.accent, /^#[0-9a-f]{6}$/i);
+            assert.ok(project.href.startsWith("./") || project.href.startsWith("https://"));
+            assert.ok(Array.isArray(project.tags));
           }
-          for (const token of ["schedule:", "workflow_dispatch:", "contents: write", "playwright", "git push origin HEAD:main"]) {
-            if (!workflow.includes(token)) throw new Error("Screenshot workflow requirement missing: " + token);
-          }
-          for (const token of ["assets/project-previews/manifest.json", "capturedPreview", "project-cover.is-fallback", "grid-template-areas", "project-cover-image"]) {
-            if (!html.includes(token)) throw new Error("Portfolio preview integration missing: " + token);
-          }
-          if (html.includes("opengraph.githubassets.com")) throw new Error("GitHub-generated repository preview cards must not be used in the portfolio.");
-          if (!html.includes("grid-template-areas:\"cover name\"")) throw new Error("Editorial project rows are missing.");
-          console.log("Scheduled browser capture, safe public URL checks, optimized screenshots, clean editorial rows, and typographic fallback are present.");
+          assert.ok(html.includes('id="film-projects"'));
+          assert.ok(html.includes('assets/featured-projects.json?v=1'));
+          assert.ok(html.includes('const render='));
+          assert.ok(html.includes("project-art-orbit"));
+          assert.ok(!html.includes("projectPreviewManifest"));
+          assert.ok(!html.includes("assets/project-previews/manifest.json"));
+          assert.ok(!html.includes('id="repo-search"'));
+          assert.ok(!html.includes("opengraph.githubassets.com"));
+          console.log("Featured builds are editable from JSON, uniquely keyed, safely linked, and rendered with original artwork rather than GitHub preview screenshots.");
           JS
 
       - name: Validate installable offline shell
