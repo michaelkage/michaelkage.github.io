@@ -1034,6 +1034,153 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 @media(max-width:720px){.film-project{min-height:245px;padding:22px}.film-project-glyph{right:22px;top:34px;width:88px;height:88px;font-size:25px}.film-project strong{max-width:82%}}
 @media(prefers-reduced-motion:reduce){.film-project:before{display:none}}
 
+
+
+
+/* KAGE / EDITORIAL REFINEMENT
+   The story stays immersive; the work becomes typography-first. */
+:root{--page-gutter:clamp(22px,8.2vw,132px);--editorial-line:rgba(235,239,246,.15);--editorial-muted:#aeb8c6}
+.shell{padding-bottom:0}
+.topbar{display:flex;align-items:center;gap:24px;padding:12px var(--page-gutter);min-height:68px}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2vw,25px);min-width:0;flex-wrap:nowrap}
+.top-actions #desktop-open,.top-actions #settings-open{display:none!important}
+.top-actions .top-link{font:9px var(--mono);letter-spacing:.12em;text-decoration:none;white-space:nowrap;opacity:.82}
+.top-actions .top-link:hover{color:#ff9a78!important;opacity:1}
+.command-trigger{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border:1px solid rgba(255,120,79,.34);background:rgba(255,120,79,.055)!important;color:#ffad91!important;font:9px var(--mono);letter-spacing:.1em;white-space:nowrap}
+.command-trigger kbd{padding-left:8px;border-left:1px solid rgba(255,120,79,.25);font:8px var(--mono);opacity:.7}
+.language-control{display:flex;align-items:center;gap:7px;padding:0 8px;min-height:32px}
+.language-select{max-width:86px;font:9px var(--mono)}
+.status{font:8px var(--mono);letter-spacing:.1em}
+#pinned-section{display:none!important}
+.kage-film,.film-chapter,.film-work,.film-about{padding-left:var(--page-gutter);padding-right:var(--page-gutter)}
+.film-work{padding-top:clamp(100px,13vw,170px);padding-bottom:clamp(90px,12vw,150px)}
+.film-work h2{max-width:850px;margin-bottom:clamp(38px,6vw,76px);font-size:clamp(52px,8.8vw,112px)}
+.film-projects{display:block;width:100%;border-top:1px solid var(--editorial-line)}
+.film-project{--project-accent:#ff795e;position:relative;display:grid;grid-template-columns:clamp(34px,5vw,72px) minmax(0,1fr) 34px;align-items:center;gap:18px;width:100%;min-height:0;margin:0;padding:clamp(24px,3.4vw,42px) 4px;border:0;border-bottom:1px solid var(--editorial-line);border-radius:0;background:transparent!important;box-shadow:none!important;overflow:visible;text-decoration:none;transition:padding .35s ease,background .35s ease}
+.film-project:before,.film-project:after{display:none!important}
+.film-project:hover{transform:none;border-color:rgba(255,255,255,.3);padding-left:14px;padding-right:14px;background:linear-gradient(90deg,rgba(255,255,255,.035),transparent 78%)!important}
+.film-project-index{align-self:start;padding-top:9px;color:#7f8a9b;font:10px var(--mono);letter-spacing:.12em}
+.film-project-main{min-width:0;display:grid;gap:10px}
+.film-project-meta{display:flex;align-items:center;gap:12px;color:var(--project-accent);font:8px var(--mono);letter-spacing:.16em}
+.film-project-meta:before{content:"";width:20px;height:1px;background:currentColor}
+.film-project strong{display:block;max-width:none;margin:0;color:#f5f4f0;font-size:clamp(31px,5.2vw,66px);font-weight:500;line-height:.98;letter-spacing:-.065em;transition:color .25s}
+.film-project:hover strong{color:#fff}
+.film-project p{max-width:650px;margin:0;color:#bac3cf;font-size:clamp(12px,1.2vw,14px);line-height:1.7}
+.film-project-tags{display:flex;flex-wrap:wrap;gap:0 15px;margin:2px 0 0}
+.film-project-tags span{color:#8995a6;font:8px var(--mono);letter-spacing:.08em}
+.film-project-tags span+span:before{content:"·";margin-right:15px;color:#ff8b69}
+.film-project-action{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(255,255,255,.16);border-radius:50%;color:#ff9a78;font-size:17px;transition:transform .3s,border-color .3s,background .3s}
+.film-project:hover .film-project-action{transform:translate(3px,-3px);border-color:rgba(255,120,79,.65);background:rgba(255,120,79,.08)}
+.film-project-loading{padding:24px 0;color:var(--editorial-muted);font:10px var(--mono)}
+.editorial-skeleton{display:grid}
+.editorial-skeleton span{height:1px;margin:0;padding:32px 0;border-bottom:1px solid var(--editorial-line);background:linear-gradient(90deg,transparent,rgba(255,255,255,.075),transparent);background-size:220% 100%;animation:editorialShimmer 1.8s linear infinite}
+@keyframes editorialShimmer{to{background-position:-220% 0}}
+.film-more{margin-top:30px;font:9px var(--mono);letter-spacing:.13em}
+.film-more a{margin-left:10px}
+.portfolio-projects{width:100%;max-width:1440px;margin:0 auto;padding:clamp(90px,12vw,150px) var(--page-gutter) 100px}
+.portfolio-projects .section-head{align-items:end;margin-bottom:24px}
+.portfolio-projects .section-label{font-size:clamp(44px,7vw,84px);font-weight:500;letter-spacing:-.07em;line-height:.95}
+.portfolio-projects .eyebrow{font:9px var(--mono);letter-spacing:.15em}
+.portfolio-projects .section-hint{font:9px var(--mono);white-space:nowrap}
+.project-filter-list{display:flex!important;flex-wrap:nowrap!important;gap:8px;width:100%;max-width:100%;margin:0 0 18px;padding:8px 0 14px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+.project-filter-list::-webkit-scrollbar{display:none}
+.project-filter{flex:0 0 auto;min-height:31px;padding:0 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:transparent;color:#b9c2ce;font:8px var(--mono);letter-spacing:.07em;white-space:nowrap}
+.project-filter[aria-pressed=true]{border-color:rgba(255,120,79,.6);background:rgba(255,120,79,.09);color:#ffad91!important}
+.repo-grid{display:block!important;width:100%;min-width:0;border-top:1px solid var(--editorial-line)!important}
+.repo-card.repo-editorial{display:grid!important;grid-template-columns:clamp(28px,4vw,54px) minmax(0,1fr) 28px;align-items:start;gap:12px clamp(14px,2.8vw,36px);width:100%;min-width:0;min-height:0;margin:0;padding:clamp(22px,3.4vw,38px) 0;border:0!important;border-bottom:1px solid var(--editorial-line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-decoration:none;transition:padding .3s ease,background .3s ease}
+.repo-card.repo-editorial:hover{padding-left:12px;padding-right:12px;transform:none;background:linear-gradient(90deg,rgba(255,255,255,.035),transparent 85%)!important}
+.repo-index{grid-column:1;grid-row:1/5;padding-top:8px;color:#778397;font:9px var(--mono);letter-spacing:.12em}
+.repo-row-body{grid-column:2;min-width:0;display:grid;gap:10px}
+.repo-row-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;min-width:0}
+.repo-card .app-name{display:block;min-width:0;margin:0;color:#f5f4f0!important;font-size:clamp(24px,3.8vw,43px);font-weight:500;line-height:1.06;letter-spacing:-.055em;text-decoration:none;overflow-wrap:anywhere}
+.repo-card .app-name:hover{color:#ffad91!important}
+.repo-updated{flex:0 0 auto;color:#788599;font:8px var(--mono);letter-spacing:.08em}
+.repo-card .app-desc{display:block;min-height:0;max-width:700px;margin:0;color:#b5bfcc!important;font-size:12px;line-height:1.75}
+.repo-card .project-tags{display:flex;flex-wrap:wrap;gap:0 14px;margin:0}
+.repo-card .project-tag{padding:0;border:0;border-radius:0;background:transparent;color:#8d9aac;font:8px var(--mono);letter-spacing:.06em}
+.repo-card .project-tag+.project-tag:before{content:"·";margin-right:14px;color:#ff8b69}
+.repo-card .app-meta{margin:0;padding:0;color:#7e8a9b!important;font:8px var(--mono);letter-spacing:.06em}
+.repo-card .project-card-footer{display:flex;flex-wrap:wrap;gap:18px;margin-top:2px}
+.repo-card .project-card-footer a{color:#ff9a78!important;font:8px var(--mono);letter-spacing:.1em;text-decoration:none}
+.repo-card .project-card-footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.repo-row-arrow{grid-column:3;grid-row:1/5;justify-self:end;padding-top:4px;color:#ff9a78;font-size:19px;transition:transform .25s}
+.repo-card:hover .repo-row-arrow{transform:translate(3px,-3px)}
+.repo-skeleton-list{display:grid}
+.repo-skeleton-list span{display:block;height:1px;margin:0;padding:34px 0;border-bottom:1px solid var(--editorial-line);background:linear-gradient(90deg,transparent,rgba(255,255,255,.075),transparent);background-size:220% 100%;animation:editorialShimmer 1.8s linear infinite}
+.repo-grid[aria-busy="true"] .repo-skeleton-list{display:grid}
+.repo-grid:not([aria-busy="true"]) .repo-skeleton-list{display:none}
+.repo-empty{display:block;margin:0;padding:24px 0;border:0!important;border-bottom:1px solid var(--editorial-line);border-radius:0!important;background:transparent!important;color:#aeb8c6!important;font:10px var(--mono);line-height:1.8}
+.repo-empty[hidden]{display:none!important}
+.projects-footer{display:flex;justify-content:space-between;gap:18px;margin-top:18px;color:#8995a6;font:8px var(--mono);letter-spacing:.07em}
+.projects-footer a{color:#ff9a78!important;text-decoration:none}
+.legacy-panel{max-width:1440px;margin:0 auto;padding:42px var(--page-gutter);background:transparent!important;border:0!important;box-shadow:none!important}
+.legacy-panel .section-head{border-bottom:1px solid var(--editorial-line);padding-bottom:13px}
+.legacy-panel .section-label{font-size:clamp(20px,3vw,30px);font-weight:500;letter-spacing:-.04em}
+.legacy-panel .monitor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:0}
+.legacy-panel .monitor-card{min-width:0;min-height:92px;padding:14px 18px 12px 0;border:0;border-bottom:1px solid var(--editorial-line);border-radius:0;background:transparent!important;box-shadow:none!important}
+.legacy-panel .monitor-card+.monitor-card{padding-left:18px;border-left:1px solid var(--editorial-line)}
+.legacy-panel .monitor-name{color:#9aa6b7;font:8px var(--mono);letter-spacing:.08em}
+.legacy-panel .monitor-state{display:flex;align-items:center;gap:8px;margin-top:12px;color:#f0f2f5;font:10px var(--mono)}
+.legacy-panel .monitor-state[data-state="checking"]{color:#9aa6b7}
+.legacy-panel .monitor-state[data-state="checking"]:after{content:"";width:34px;height:3px;border-radius:9px;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,120,79,.7),rgba(255,255,255,.08));background-size:200% 100%;animation:editorialShimmer 1.4s linear infinite}
+.legacy-panel .monitor-detail{display:block;margin-top:7px;color:#7f8b9c!important;font:8px var(--mono)}
+.legacy-panel .nodes,.legacy-panel .activity-panel{padding:0;border:0;border-top:1px solid var(--editorial-line);border-bottom:1px solid var(--editorial-line);border-radius:0;background:transparent;box-shadow:none}
+.legacy-panel .node-list>div{padding:18px 18px 18px 0}
+.legacy-panel .node-list>div+div{padding-left:18px;border-left:1px solid var(--editorial-line)}
+.legacy-panel .node{font-size:clamp(17px,2.5vw,25px)}
+.legacy-panel .activity-panel{padding:18px 0}
+.legacy-panel .activity-item{border-bottom-color:var(--editorial-line)}
+#kage-world{filter:saturate(1.06) contrast(1.03)}
+.kage-vignette{background:linear-gradient(90deg,rgba(9,11,16,.78),rgba(9,11,16,.42) 55%,rgba(9,11,16,.2)),linear-gradient(0deg,rgba(9,11,16,.88),transparent 44%,rgba(9,11,16,.2))}
+@media(max-width:760px){
+ :root{--page-gutter:22px}
+ .topbar{min-height:60px;padding:9px var(--page-gutter);gap:10px}
+ .brand{gap:8px}
+ .brand-mark{width:31px;height:31px;flex:0 0 31px}
+ .brand .eyebrow{display:none}
+ .brand-name{font-size:10px;letter-spacing:.1em}
+ .top-actions{gap:8px;flex:0 0 auto}
+ .top-actions .top-link,.top-actions .status{display:none}
+ .language-control{min-height:30px;padding:0 5px;gap:3px}
+ .language-select{max-width:55px;font-size:8px}
+ .command-trigger{width:34px;height:32px;min-height:32px;justify-content:center;padding:0;font-size:16px}
+ .command-trigger .command-label,.command-trigger kbd{display:none}
+ .kage-film{min-height:100svh;padding-top:120px;padding-bottom:12vh}
+ .film-work{padding-top:92px;padding-bottom:84px}
+ .film-work h2{margin-bottom:36px;font-size:clamp(46px,12vw,68px)}
+ .film-project{grid-template-columns:26px minmax(0,1fr) 28px;gap:12px;padding:24px 0}
+ .film-project:hover{padding-left:5px;padding-right:5px}
+ .film-project strong{font-size:clamp(29px,8vw,42px)}
+ .film-project p{font-size:12px}
+ .film-project-index{font-size:9px}
+ .film-project-tags{gap:7px 10px}
+ .film-project-tags span{font-size:7px}
+ .portfolio-projects{width:100%;max-width:none;margin:0;padding:82px var(--page-gutter) 78px}
+ .portfolio-projects .section-head{align-items:start;gap:12px}
+ .portfolio-projects .section-hint{display:none}
+ .portfolio-projects .section-label{font-size:clamp(42px,11vw,60px)}
+ .project-filter-list{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:8px 0 13px;touch-action:pan-x}
+ .repo-card.repo-editorial{grid-template-columns:24px minmax(0,1fr) 18px;width:100%;max-width:100%;padding:22px 0;gap:10px 12px}
+ .repo-card.repo-editorial:hover{padding-left:5px;padding-right:5px}
+ .repo-card .app-name{font-size:clamp(23px,7vw,34px)}
+ .repo-row-heading{align-items:flex-start;flex-direction:column;gap:6px}
+ .repo-updated{font-size:7px}
+ .repo-card .app-desc{font-size:11px}
+ .repo-card .project-tags{gap:5px 10px}
+ .repo-card .project-tag{font-size:7px}
+ .repo-index{padding-top:6px}
+ .projects-footer{align-items:flex-start;flex-direction:column;gap:10px}
+ .legacy-panel{padding:30px var(--page-gutter)}
+ .legacy-panel .monitor-grid{grid-template-columns:1fr}
+ .legacy-panel .monitor-card,.legacy-panel .monitor-card+.monitor-card{padding:13px 0;border-left:0}
+ .legacy-panel .node-list{display:grid;grid-template-columns:1fr}
+ .legacy-panel .node-list>div,.legacy-panel .node-list>div+div{padding:15px 0;border-left:0;border-bottom:1px solid var(--editorial-line)}
+}
+@media(prefers-reduced-motion:reduce){
+ .editorial-skeleton span,.repo-skeleton-list span,.legacy-panel .monitor-state[data-state="checking"]:after{animation:none}
+ .film-project,.repo-card.repo-editorial,.repo-row-arrow,.film-project-action{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -1060,9 +1207,15 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
           <p class="brand-name">MICHAEL KAGE</p>
         </div>
       </div>
-      <div class="top-actions"><label class="language-control" for="language-select"><span aria-hidden="true">文</span><select class="language-select" id="language-select" aria-label="Choose language"><option value="auto">Auto</option><option value="en">English</option><option value="yo">Yorùbá</option><option value="pcm">Naija Pidgin</option>
-          <option value="fr">Français</option><option value="zh">中文</option><option value="pt">Português</option>
-          <option value="es">Español</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="hi">हिन्दी</option></select></label><a class="top-link" href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="top-link" href="https://michaelkage.github.io/Daily-Log/">DAILY-LOG ↗</a><button class="utility-button" id="desktop-open" type="button">▦ DESKTOP <kbd>Ctrl ⇧ D</kbd></button><button class="utility-button" id="palette-open" type="button">⌕ COMMAND <kbd>Ctrl K</kbd></button><button class="utility-button" id="settings-open" type="button" aria-haspopup="dialog">⚙ SETTINGS <kbd>Ctrl ,</kbd></button><span class="status">Available</span></div>
+      <div class="top-actions">
+        <a class="top-link" href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        <a class="top-link" href="https://michaelkage.github.io/Daily-Log/">DAILY-LOG ↗</a>
+        <label class="language-control" for="language-select"><span aria-hidden="true">文</span><select class="language-select" id="language-select" aria-label="Choose language"><option value="auto">Auto</option><option value="en">English</option><option value="yo">Yorùbá</option><option value="pcm">Naija Pidgin</option><option value="fr">Français</option><option value="zh">中文</option><option value="pt">Português</option><option value="es">Español</option><option value="de">Deutsch</option><option value="ar">العربية</option><option value="hi">हिन्दी</option></select></label>
+        <button class="utility-button command-trigger" id="palette-open" type="button" aria-haspopup="dialog" aria-controls="command-palette"><span aria-hidden="true">⌕</span><span class="command-label">COMMAND</span><kbd>Ctrl K</kbd></button>
+        <button class="utility-button" id="desktop-open" type="button" hidden>DESKTOP</button>
+        <button class="utility-button" id="settings-open" type="button" hidden aria-haspopup="dialog">SETTINGS</button>
+        <span class="status">Available</span>
+      </div>
     </header>
 
     <section class="kage-film" id="home"><div class="film-copy"><p class="film-kicker">INDEPENDENT BUILDER · LAGOS, NIGERIA</p><h1>IDEAS INTO<br><em>REALITY.</em></h1><p>I’m Michael Kage. I build software, explore systems and turn curiosity into things that work.</p><a class="film-scroll" href="#origin"><span></span> SCROLL TO ENTER THE STORY</a></div><div class="film-side-note">A BUILDER’S STORY / 2026</div></section>
@@ -1071,18 +1224,8 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 <section class="film-chapter" data-scene="1"><div class="film-chapter-copy"><span>02 / THE SHIFT</span><h2>From using things to <em>building them.</em></h2><p>Learn by making. Test. Break things. Try again.</p></div><small>PROTOTYPE / TEST / IMPROVE</small></section>
 <section class="film-chapter" data-scene="2"><div class="film-chapter-copy"><span>03 / THE WORKSHOP</span><h2>Different tools. <em>One mindset.</em></h2><p>Web. Android. Automation. Networks. Infrastructure. Follow the problem across the stack.</p></div><small>ONE BUILDER · MANY LAYERS</small></section>
 <section class="film-chapter" data-scene="3"><div class="film-chapter-copy"><span>04 / WHAT’S NEXT</span><h2>Still learning. Still <em>building.</em></h2><p>UNILAG student. Independent projects. Bigger problems ahead.</p></div><small>THE NEXT CHAPTER IS UNWRITTEN</small></section></div>
-<section class="film-work" aria-labelledby="film-work-title"><p class="film-kicker">SELECTED BUILDS / 2026</p><h2 id="film-work-title">Ideas, made <em>tangible.</em></h2><div class="film-projects" id="film-projects" aria-live="polite"><p class="film-project-loading">Opening the featured builds…</p></div><p class="film-more">MORE EXPERIMENTS <a href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">GITHUB / MICHAELKAGE ↗</a></p></section>
-<section class="film-about" id="about"><div><span>05 / THE PERSON BEHIND THE BUILDS</span><h2>Hey, I’m <em>Michael.</em></h2><p>Lagos-based builder, University of Lagos student and curious problem-solver. Outside software: PC hardware, gaming, music and exploring how things work. I use AI to move faster, but I own the decisions, integration and result.</p></div><div class="film-facts"><b>FOCUS <i>Software & systems</i></b><b>APPROACH <i>Build · Test · Refine</i></b><b>TOOLKIT <i>Web · Android · Rust · AI</i></b><b>OPEN TO <i>Interesting problems & teams</i></b></div></section><section class="section legacy-panel" id="pinned-section" aria-labelledby="pinned-title">
-      <div class="section-head">
-        <h2 class="section-label" id="pinned-title">02 / Your shortcuts</h2>
-        <span class="section-hint" id="pinned-count">Saved on this device</span>
-      </div>
-      <div class="pinned-grid" id="pinned-grid">
-        <p class="repo-empty" id="pinned-empty">No pinned systems yet. Open the command palette with Ctrl + K and pin your regular destinations.</p>
-      </div>
-    </section>
-
-    <section class="section portfolio-projects" id="projects" aria-labelledby="repos-title">
+<section class="film-work" aria-labelledby="film-work-title"><p class="film-kicker">SELECTED BUILDS / 2026</p><h2 id="film-work-title">Ideas, made <em>tangible.</em></h2><div class="film-projects" id="film-projects" aria-live="polite" aria-busy="true"><div class="editorial-skeleton" aria-hidden="true"><span></span><span></span><span></span></div></div><p class="film-more">MORE EXPERIMENTS <a href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">GITHUB / MICHAELKAGE ↗</a></p></section>
+<section class="film-about" id="about"><div><span>05 / THE PERSON BEHIND THE BUILDS</span><h2>Hey, I’m <em>Michael.</em></h2><p>Lagos-based builder, University of Lagos student and curious problem-solver. Outside software: PC hardware, gaming, music and exploring how things work. I use AI to move faster, but I own the decisions, integration and result.</p></div><div class="film-facts"><b>FOCUS <i>Software & systems</i></b><b>APPROACH <i>Build · Test · Refine</i></b><b>TOOLKIT <i>Web · Android · Rust · AI</i></b><b>OPEN TO <i>Interesting problems & teams</i></b></div></section><section class="section portfolio-projects" id="projects" aria-labelledby="repos-title">
       <div class="section-head">
         <div>
           <p class="eyebrow" data-i18n="workEyebrow">A selection from the workshop</p>
@@ -1093,8 +1236,9 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
       <div class="project-filter-list" id="project-filters" role="group" aria-label="Filter projects by technology or topic" data-i18n-aria="filterProjects">
         <button class="project-filter" type="button" data-project-filter="all" aria-pressed="true" data-i18n="allProjects">All projects</button>
       </div>
-      <nav class="repo-grid" id="repo-grid" aria-label="Recent public projects" data-i18n-aria="recentProjects">
-        <p class="repo-empty" id="repo-empty" data-i18n="loadingProjects">Loading the latest public projects from GitHub…</p>
+      <nav class="repo-grid" id="repo-grid" aria-label="Recent public projects" data-i18n-aria="recentProjects" aria-busy="true">
+        <div class="repo-skeleton-list" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="repo-empty" id="repo-empty" data-i18n="loadingProjects" hidden>Loading the latest public projects from GitHub…</p>
       </nav>      <div class="projects-footer">
         <span data-i18n="liveRepoNote">Projects are pulled from the live public repository list.</span>
         <a href="https://github.com/michaelkage?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-i18n="browseRepos">Browse every repository</span> ↗</a>
@@ -1126,10 +1270,6 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
           <div>
             <span class="node-label">GitHub ecosystem</span>
             <a class="node" href="https://github.com/michaelkage" target="_blank" rel="noopener noreferrer">github.com/michaelkage ↗</a>
-          </div>
-          <div>
-            <span class="node-label">Email handshake</span>
-            <span class="node" aria-label="Email address not published">Not publicly configured</span>
           </div>
         </div>
       </div>
@@ -1404,6 +1544,10 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
           external: link.target === "_blank",
           element: link
         }));
+        paletteItems.push(
+          { name: "Open desktop mode", detail: "INTERFACE / DESKTOP ENVIRONMENT", action: "desktop" },
+          { name: "System settings", detail: "PREFERENCES / DISPLAY & MOTION", action: "settings" }
+        );
         renderPinned();
       };
       const togglePin = (item) => {
@@ -1436,18 +1580,24 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
           const name = document.createElement("span");
           name.textContent = item.name;
           const detail = document.createElement("small");
-          detail.textContent = item.external ? "EXTERNAL REPOSITORY" : "LOCAL APPLICATION";
+          detail.textContent = item.detail || (item.external ? "EXTERNAL REPOSITORY" : "LOCAL APPLICATION");
           launch.append(name, detail);
-          launch.addEventListener("click", () => { window.location.href = item.href; });
-          const pin = document.createElement("button");
-          pin.type = "button";
-          pin.className = "palette-pin";
-          const isPinned = pinnedHrefs.has(item.href);
-          pin.textContent = isPinned ? "★ Pinned" : "☆ Pin";
-          pin.setAttribute("aria-pressed", String(isPinned));
-          pin.setAttribute("aria-label", (isPinned ? "Unpin " : "Pin ") + item.name);
-          pin.addEventListener("click", () => togglePin(item));
-          row.append(launch, pin);
+          launch.addEventListener("click", () => {
+            if (item.action === "desktop") { closePalette(); openDesktop(); return; }
+            if (item.action === "settings") { closePalette(); openSettings(); return; }
+            window.location.href = item.href;
+          });
+          if (item.href) {
+            const pin = document.createElement("button");
+            pin.type = "button";
+            pin.className = "palette-pin";
+            const isPinned = pinnedHrefs.has(item.href);
+            pin.textContent = isPinned ? "★ Pinned" : "☆ Pin";
+            pin.setAttribute("aria-pressed", String(isPinned));
+            pin.setAttribute("aria-label", (isPinned ? "Unpin " : "Pin ") + item.name);
+            pin.addEventListener("click", () => togglePin(item));
+            row.append(launch, pin);
+          } else row.append(launch);
           paletteResults.append(row);
         });
         paletteResults.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
@@ -1501,7 +1651,7 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
       const motionSetting = document.getElementById("motion-setting");
       const compactSetting = document.getElementById("compact-setting");
       const settingsStatus = document.getElementById("settings-status");
-      let settingsReturnFocus = settingsOpen;
+      let settingsReturnFocus = paletteOpen;
       motionSetting.value = systemSettings.motion;
       compactSetting.checked = systemSettings.compact;
       const persistSettings = () => {
@@ -1523,7 +1673,7 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
       const closeSettings = () => {
         if (typeof settingsDialog.close === "function" && settingsDialog.open) settingsDialog.close();
         else settingsDialog.removeAttribute("open");
-        (settingsReturnFocus && settingsReturnFocus.isConnected ? settingsReturnFocus : settingsOpen).focus();
+        (settingsReturnFocus && settingsReturnFocus.isConnected ? settingsReturnFocus : paletteOpen).focus();
       };
       settingsOpen.addEventListener("click", openSettings);
       settingsClose.addEventListener("click", closeSettings);
@@ -1531,7 +1681,7 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
       settingsDialog.addEventListener("click", (event) => {
         if (event.target === settingsDialog) closeSettings();
       });
-      settingsDialog.addEventListener("close", () => (settingsReturnFocus && settingsReturnFocus.isConnected ? settingsReturnFocus : settingsOpen).focus());
+      settingsDialog.addEventListener("close", () => (settingsReturnFocus && settingsReturnFocus.isConnected ? settingsReturnFocus : paletteOpen).focus());
       motionSetting.addEventListener("change", () => {
         systemSettings.motion = motionSetting.value;
         document.documentElement.classList.toggle("force-reduced-motion", systemSettings.motion === "reduced");
@@ -2189,7 +2339,7 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
       const closeDesktop = () => {
         desktop.hidden = true;
         shell.inert = false;
-        desktopOpen.focus();
+        paletteOpen.focus();
       };
       desktopOpen.addEventListener("click", openDesktop);
       desktopClose.addEventListener("click", closeDesktop);
@@ -2432,79 +2582,65 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
         } catch (_) { return ""; }
       };
       const renderProjectCard = (repository, index) => {
-        const card = document.createElement("article");
-        card.className = "repo-card project-card";
-        const linkedApp = document.querySelector('.app-link[data-repo="' + repository.full_name + '"]');
-        if (linkedApp) linkedApp.dataset.iconUrl = getProjectIconUrl(repository) || "";
-        card.dataset.repo = repository.full_name;
-        card.dataset.pushed = String(Date.parse(repository.pushed_at) || 0);
-        card.dataset.projectFilters = [repository.language, ...(Array.isArray(repository.topics) ? repository.topics : [])].filter((value) => typeof value === "string" && value.trim()).map((value) => value.trim().toLowerCase()).join("|");
+        const row = document.createElement("article");
+        row.className = "repo-card project-card repo-editorial";
+        row.dataset.repo = repository.full_name;
+        row.dataset.pushed = String(Date.parse(repository.pushed_at) || 0);
+        row.dataset.projectFilters = [repository.language, ...(Array.isArray(repository.topics) ? repository.topics : [])]
+          .filter(value => typeof value === "string" && value.trim())
+          .map(value => value.trim().toLowerCase()).join("|");
 
-        const cover = document.createElement("div");
-        cover.className = "project-cover is-fallback project-art";
-        cover.setAttribute("aria-label", repository.name + " abstract project artwork");
-        const coverCopy = document.createElement("div");
-        coverCopy.className = "project-cover-copy";
-        const coverIndex = document.createElement("span");
-        coverIndex.className = "project-cover-index";
-        coverIndex.textContent = "PROJECT / " + String(index + 1).padStart(2, "0");
-        const coverTitle = document.createElement("strong");
-        coverTitle.className = "project-cover-title";
-        coverTitle.textContent = repository.name.replace(/[-_]+/g, " ");
-        coverCopy.append(coverIndex, coverTitle);
-        const coverMark = document.createElement("span");
-        coverMark.className = "project-cover-mark";
-        coverMark.setAttribute("aria-hidden", "true");
-        coverMark.textContent = repository.name.split(/[-_\\s]+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase();
-        const coverOrbit = document.createElement("span");
-        coverOrbit.className = "project-art-orbit";
-        coverOrbit.setAttribute("aria-hidden", "true");
-        const projectIconUrl = getProjectIconUrl(repository);
-        if (projectIconUrl) {
-          const icon = document.createElement("img");
-          icon.className = "project-tech-icon";
-          icon.alt = "";
-          icon.loading = "lazy";
-          icon.decoding = "async";
-          icon.referrerPolicy = "no-referrer";
-          icon.src = projectIconUrl;
-          icon.addEventListener("error", () => icon.remove(), { once:true });
-          coverMark.append(icon);
-        }
-        cover.append(coverCopy, coverMark, coverOrbit);
+        const number = document.createElement("span");
+        number.className = "repo-index";
+        number.textContent = String(index + 1).padStart(2, "0");
 
-        const name = document.createElement("span");
+        const body = document.createElement("div");
+        body.className = "repo-row-body";
+        const heading = document.createElement("div");
+        heading.className = "repo-row-heading";
+
+        const name = document.createElement("a");
         name.className = "app-name";
+        name.href = repository.html_url;
+        name.target = "_blank";
+        name.rel = "noopener noreferrer";
         name.textContent = repository.name;
+
+        const updated = document.createElement("span");
+        updated.className = "repo-updated";
+        updated.textContent = "UPDATED " + formatAge(repository.pushed_at).toUpperCase();
+        heading.append(name, updated);
+
         const description = document.createElement("span");
         description.className = "app-desc";
         description.textContent = repository.description || "Loading project overview…";
         description.setAttribute("aria-live", "polite");
-        const summaryLabel = document.createElement("span");
-        summaryLabel.className = "project-summary-label";
-        summaryLabel.textContent = "What it does";
-        summaryLabel.dataset.i18n = "whatItDoes";
+
         const tags = document.createElement("div");
         tags.className = "project-tags";
-        const tagValues = [repository.language, ...(Array.isArray(repository.topics) ? repository.topics.slice(0, 3) : [])].filter(Boolean);
-        tagValues.forEach(value => {
+        const tagValues = [repository.language, ...(Array.isArray(repository.topics) ? repository.topics.slice(0, 4) : [])]
+          .filter(value => typeof value === "string" && value.trim());
+        [...new Set(tagValues)].forEach(value => {
           const tag = document.createElement("span");
           tag.className = "project-tag";
           tag.textContent = value;
           tags.append(tag);
         });
+
         const meta = document.createElement("span");
         meta.className = "app-meta";
         meta.dataset.repoMeta = "";
-        meta.textContent = [repository.language, repository.stargazers_count ? repository.stargazers_count + " stars" : "", "Updated " + formatAge(repository.pushed_at)].filter(Boolean).join(" · ");
+        meta.textContent = [repository.language, repository.stargazers_count ? repository.stargazers_count + " stars" : ""]
+          .filter(Boolean).join(" · ");
         meta.dataset.state = "ready";
+
         const footer = document.createElement("div");
         footer.className = "project-card-footer";
         const sourceLink = document.createElement("a");
         sourceLink.href = repository.html_url;
         sourceLink.target = "_blank";
         sourceLink.rel = "noopener noreferrer";
-        sourceLink.textContent = "Source ↗";
+        sourceLink.textContent = "SOURCE ↗";
         sourceLink.dataset.i18n = "sourceLink";
         footer.append(sourceLink);
         if (typeof repository.homepage === "string" && repository.homepage.trim()) {
@@ -2515,16 +2651,21 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
               liveLink.href = liveUrl.href;
               liveLink.target = "_blank";
               liveLink.rel = "noopener noreferrer";
-              liveLink.textContent = "Live project ↗";
+              liveLink.textContent = "LIVE PROJECT ↗";
               liveLink.dataset.i18n = "liveProject";
               footer.append(liveLink);
             }
           } catch (_) {}
         }
-        card.append(cover, name, summaryLabel, description);
-        if (tagValues.length) card.append(tags);
-        card.append(meta, footer);
-        return card;
+        body.append(heading, description);
+        if (tags.childElementCount) body.append(tags);
+        body.append(meta, footer);
+        const arrow = document.createElement("span");
+        arrow.className = "repo-row-arrow";
+        arrow.textContent = "↗";
+        arrow.setAttribute("aria-hidden", "true");
+        row.append(number, body, arrow);
+        return row;
       };
       const loadRepositoryTelemetry = async () => {
         telemetryRefresh.disabled = true;
@@ -2868,26 +3009,31 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
   valid.forEach((item,index)=>{
    const href=safeHref(item.href)||safeHref("https://github.com/"+item.repository);
    if(!href)return;
-   const card=make("a","film-project");
-   card.href=href;
-   if(/^https:\/\//.test(href)){card.target="_blank";card.rel="noopener noreferrer"}
-   card.dataset.motif=String(item.motif||"orbit");
-   card.style.setProperty("--project-accent",/^#[0-9a-f]{6}$/i.test(item.accent||"")?item.accent:"#ff795e");
-   const category=make("span","",String(item.category||("BUILD / "+String(index+1).padStart(2,"0"))));
-   const glyph=make("span","film-project-glyph",String(item.mark||item.name.slice(0,2)).slice(0,3));
-   glyph.setAttribute("aria-hidden","true");
+   const row=make("a","film-project");
+   row.href=href;
+   if(/^https:\/\//.test(href)){row.target="_blank";row.rel="noopener noreferrer"}
+   row.dataset.motif=String(item.motif||"orbit");
+   row.style.setProperty("--project-accent",/^#[0-9a-f]{6}$/i.test(item.accent||"")?item.accent:"#ff795e");
+   row.setAttribute("aria-label",item.name+" — "+String(item.description||"Explore this build"));
+   const number=make("span","film-project-index",String(index+1).padStart(2,"0"));
+   const body=make("div","film-project-main");
+   const meta=make("div","film-project-meta");
+   meta.append(make("span","",String(item.category||"INDEPENDENT BUILD")));
    const title=make("strong","",item.name);
-   const description=make("small","",String(item.description||"An independent build."));
+   const description=make("p","",String(item.description||"An independent build."));
    const tags=make("div","film-project-tags");
-   (Array.isArray(item.tags)?item.tags:[]).slice(0,3).forEach(tag=>tags.append(make("i","",String(tag))));
-   const action=make("b","",item.action||"EXPLORE BUILD ↗");
-   card.append(category,glyph,title,description);
-   if(tags.childElementCount)card.append(tags);
-   card.append(action);
-   host.append(card);
+   (Array.isArray(item.tags)?item.tags:[]).slice(0,4).forEach(tag=>tags.append(make("span","",String(tag))));
+   const action=make("span","film-project-action","↗");
+   action.setAttribute("aria-hidden","true");
+   body.append(meta,title,description);
+   if(tags.childElementCount)body.append(tags);
+   row.append(number,body,action);
+   host.append(row);
   });
   if(!host.children.length)host.append(make("p","film-project-loading","No featured projects configured yet."));
+  host.setAttribute("aria-busy","false");
  };
+ host.setAttribute("aria-busy","true");
  fetch("./assets/featured-projects.json?v=1",{cache:"no-cache"})
   .then(response=>{if(!response.ok)throw new Error("Featured project manifest unavailable");return response.json()})
   .then(data=>render(data.featured))
@@ -2966,26 +3112,46 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
   ring.rotation.set(.35+i*.46,.25+i*.31,i*.38);ring.scale.set(1,1.18-i*.045,1);gateway.add(ring);gatewayRings.push(ring);
  }
  const innerPortal=new T.Mesh(new T.CircleGeometry(1.65,72),new T.MeshBasicMaterial({color:0x18233d,transparent:true,opacity:.5,side:T.DoubleSide}));innerPortal.position.z=-.15;gateway.add(innerPortal);
- // The impossible-looking rotating solids: nested Platonic forms and a torus-knot ribbon.
- const relics=[];
- const relicDefs=[
-  {g:new T.IcosahedronGeometry(1.25,1),m:ghost,p:[-6.2,2.1,-8.5],s:1.0},
-  {g:new T.DodecahedronGeometry(1.12,0),m:mat(0x4e547b,.8,.22,0x201050),p:[6.1,2.6,-12],s:1.0},
-  {g:new T.OctahedronGeometry(.95,1),m:new T.MeshPhysicalMaterial({color:0x80a7d9,metalness:.75,roughness:.16,wireframe:true,transparent:true,opacity:.55}),p:[-5,-2.2,-15],s:1.4},
-  {g:new T.TorusKnotGeometry(.82,.025,180,12,2,5),m:glowCopper,p:[5.6,-2.2,-10],s:1.25},
-  {g:new T.TetrahedronGeometry(1.15,1),m:new T.MeshPhysicalMaterial({color:0xb79bff,metalness:.8,roughness:.22,wireframe:true,transparent:true,opacity:.6}),p:[0,4.1,-18],s:1.2}
- ];
- relicDefs.forEach((d,i)=>{const mesh=new T.Mesh(d.g,d.m);mesh.position.set(...d.p);mesh.scale.setScalar(d.s);world.add(mesh);relics.push({mesh,speed:.15+rand()*.35,phase:rand()*6.28})});
- // A cluster of broken monoliths and glass shards, arranged like a drifting constellation.
- const shards=[];
- for(let i=0;i<34;i++){
-  const geo=i%3===0?new T.TetrahedronGeometry(.22+rand()*.42,0):i%3===1?new T.OctahedronGeometry(.18+rand()*.3,0):new T.IcosahedronGeometry(.16+rand()*.28,0);
-  const material=i%4===0?copper:i%4===1?ghost:i%4===2?glowBlue:porcelain;
-  const mesh=new T.Mesh(geo,material);
-  mesh.position.set((rand()-.5)*22,(rand()-.5)*12,-4-rand()*28);
-  mesh.rotation.set(rand()*6,rand()*6,rand()*6);
-  world.add(mesh);shards.push({mesh,phase:rand()*6.28,speed:.08+rand()*.22,drift:.08+rand()*.24});
+ // A continuous architectural surface: a folded, wireframe terrain behind the K.
+ const architecture=new T.Group();architecture.position.set(0,0,-17);world.add(architecture);
+ const terrainGeometry=new T.PlaneGeometry(52,34,innerWidth<700?58:128,innerWidth<700?38:84);
+ const terrainPositions=terrainGeometry.attributes.position;
+ for(let i=0;i<terrainPositions.count;i++){
+  const x=terrainPositions.getX(i),y=terrainPositions.getY(i);
+  const ridge=Math.sin(x*.17)*.42+Math.cos(y*.23)*.3+Math.sin((x+y)*.105)*.48;
+  const fold=Math.exp(-Math.pow((x+3.5)/5.8,2))*Math.sin(y*.31)*.7;
+  terrainPositions.setZ(i,ridge+fold);
  }
+ terrainGeometry.computeVertexNormals();
+ const terrain=new T.Mesh(terrainGeometry,new T.MeshBasicMaterial({color:0x7d8fb4,wireframe:true,transparent:true,opacity:.17,depthWrite:false}));
+ architecture.add(terrain);
+ const architectureLines=[];
+ const archMaterials=[
+  new T.MeshBasicMaterial({color:0xff8a66,transparent:true,opacity:.44}),
+  new T.MeshBasicMaterial({color:0x8caaff,transparent:true,opacity:.28}),
+  new T.MeshBasicMaterial({color:0xb69aff,transparent:true,opacity:.24})
+ ];
+ for(let layer=0;layer<3;layer++){
+  const points=[];
+  for(let i=0;i<=240;i++){
+   const a=i/240*Math.PI*2;
+   const rx=8.8+layer*1.65,ry=5.2+layer*1.15;
+   points.push(new T.Vector3(Math.cos(a)*rx,Math.sin(a)*ry,Math.sin(a*2+layer*.8)*(.48+layer*.16)));
+  }
+  const curve=new T.CatmullRomCurve3(points);
+  const loop=new T.Mesh(new T.TubeGeometry(curve,240,.012+layer*.002,5,false),archMaterials[layer]);
+  architecture.add(loop);architectureLines.push(loop);
+ }
+ // Fine vertical traces turn the terrain into an engineered spatial structure.
+ const tracePositions=[];
+ for(let i=0;i<24;i++){
+  const x=-21+i*1.82;
+  tracePositions.push(x,-15,-.3,x,15,.3);
+ }
+ const traceGeometry=new T.BufferGeometry();
+ traceGeometry.setAttribute("position",new T.Float32BufferAttribute(tracePositions,3));
+ const traces=new T.LineSegments(traceGeometry,new T.LineBasicMaterial({color:0x8191b4,transparent:true,opacity:.12}));
+ architecture.add(traces);
  // A spiral of luminous particles dives through the portal.
  const spiralPositions=[],spiralColors=[];
  for(let i=0;i<1800;i++){
@@ -3036,6 +3202,10 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
   new T.Vector3(0,0,-1)
  ];
  let target=0,current=0,tick=0,raf=0;
+ const clock=new T.Clock();
+ const pointerTarget=new T.Vector2(0,0),pointerCurrent=new T.Vector2(0,0);
+ addEventListener("pointermove",event=>{if(event.pointerType==="touch")return;pointerTarget.set((event.clientX/innerWidth-.5)*2,(event.clientY/innerHeight-.5)*2)},{passive:true});
+ addEventListener("pointerleave",()=>pointerTarget.set(0,0),{passive:true});
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  function onScroll(){
   const max=document.documentElement.scrollHeight-innerHeight;
@@ -3046,21 +3216,27 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
  }
  addEventListener("scroll",onScroll,{passive:true});onScroll();
  function animate(){
-  raf=requestAnimationFrame(animate);tick++;
-  current+=(target-current)*.025;
+  raf=requestAnimationFrame(animate);
+  const dt=Math.min(clock.getDelta(),.05);tick+=dt;
+  const smoothing=1-Math.exp(-2.8*dt);
+  current+=(target-current)*smoothing;
+  pointerCurrent.lerp(pointerTarget,1-Math.exp(-4.2*dt));
   const idx=Math.min(3,Math.floor(current)),mix=current-idx;
   const nextPos=cameraPath[idx].clone().lerp(cameraPath[idx+1],mix);
   const nextAim=lookPath[idx].clone().lerp(lookPath[idx+1],mix);
-  camera.position.lerp(nextPos,.045);camera.lookAt(nextAim);
-  const t=tick*.0032;
+  nextPos.x+=pointerCurrent.x*.52;nextPos.y-=pointerCurrent.y*.28;
+  nextAim.x+=pointerCurrent.x*.3;nextAim.y-=pointerCurrent.y*.18;
+  camera.position.lerp(nextPos,1-Math.exp(-2.4*dt));camera.lookAt(nextAim);
+  const t=tick*.22;
   logo.rotation.y=t*.34;logo.rotation.z=Math.sin(t*.48)*.065;logo.position.y=.25+Math.sin(t*.7)*.15;
   kRingA.rotation.z=t*.12;kRingB.rotation.x=1.22+Math.sin(t*.18)*.12;kRingC.rotation.y=1.15+t*.09;
   origin.rotation.x=Math.sin(t*.5)*.06;origin.rotation.y=t*.08;
   laptop.rotation.y=Math.sin(t*.38)*.14;
   gateway.rotation.y=t*.12;gateway.rotation.z=Math.sin(t*.2)*.08;
   gatewayRings.forEach((ring,i)=>{ring.rotation.x+=.0007*(i%2?1:-1);ring.rotation.y+=.0009*(i+1)});
-  relics.forEach(({mesh,speed,phase})=>{mesh.rotation.x=t*speed+phase;mesh.rotation.y=t*speed*.8+phase;mesh.position.y+=Math.sin(t+phase)*.0008});
-  shards.forEach(({mesh,phase,speed,drift})=>{mesh.rotation.x+=speed*.004;mesh.rotation.y+=speed*.006;mesh.position.y+=Math.sin(t+phase)*drift*.001});
+  architecture.rotation.y=Math.sin(t*.32)*.025;architecture.rotation.x=Math.sin(t*.2)*.014;
+  terrain.position.z=-17+Math.sin(t*.3)*.12;
+  architectureLines.forEach((line,i)=>{line.rotation.z=(i%2?1:-1)*Math.sin(t*.18+i)*.018});
   spiral.rotation.z=-t*.08;spiral.rotation.y=Math.sin(t*.13)*.12;
   stars.rotation.y=t*.003;constellations.rotation.y=-t*.002;
   warm.position.x=4+Math.sin(t*.4)*2;warm.position.y=4+Math.cos(t*.35)*2;
