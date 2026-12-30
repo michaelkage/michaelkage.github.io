@@ -105,12 +105,27 @@ jobs:
             'https://api.github.com/users/michaelkage/repos?per_page=100&type=public&sort=updated&direction=desc',
             'MAX_FEATURED_PROJECTS = 8', '!repo.fork', '!repo.archived',
             'michaelkage/michaelkage.github.io', 'michaelkage/Daily-Log',
-            'repo.pushed_at', 'repository.description', 'repository.language', 'repository.topics', 'repository.stargazers_count', 'project-art', 'project-art-orbit', 'project-tags'
+            'repo.pushed_at', 'repository.description', 'repository.language', 'repository.topics', 'repository.stargazers_count', 'repo-editorial', 'repo-row-body', 'project-tags'
           ]) {
             if (!html.includes(token) && !script.includes(token)) throw new Error("Portfolio inventory requirement missing: " + token);
           }
           if (!script.includes("renderProjectCard") || !script.includes("repoGrid.append(card)")) {
-            throw new Error("Repository cards must be generated from live GitHub data.");
+            throw new Error("Repository rows must be generated from live GitHub data.");
+          }
+          for (const token of ["repo-editorial", "repo-row-body", "repo-row-arrow", "project-tag"]) {
+            if (!html.includes(token)) throw new Error("Editorial project row styling missing: " + token);
+          }
+          if (html.includes("project-cover") || html.includes("project-art-orbit") || html.includes("film-project-glyph")) {
+            throw new Error("Legacy thumbnail and boxed project artwork must not return.");
+          }
+          if (!html.includes('id="desktop-open" type="button" hidden') || !html.includes('id="settings-open" type="button" hidden')) {
+            throw new Error("Desktop mode and settings must stay out of the primary header.");
+          }
+          if (!html.includes('action: "desktop"') || !html.includes('action: "settings"')) {
+            throw new Error("Desktop mode and settings must remain available through the command palette.");
+          }
+          if (html.includes("Not publicly configured") || html.includes("Email handshake")) {
+            throw new Error("The unconfigured email placeholder must not be displayed.");
           }
           if (!html.includes("Daily-Log") || !html.includes("Development journal")) {
             throw new Error("The portfolio must link to Daily-Log without duplicating its activity dashboard.");
@@ -228,12 +243,15 @@ jobs:
           assert.ok(html.includes('id="film-projects"'));
           assert.ok(html.includes('assets/featured-projects.json?v=1'));
           assert.ok(html.includes('const render='));
-          assert.ok(html.includes("project-art-orbit"));
+          assert.ok(html.includes("film-project-main"));
+          assert.ok(html.includes("film-project-action"));
+          assert.ok(!html.includes("project-cover"));
+          assert.ok(!html.includes("film-project-glyph"));
           assert.ok(!html.includes("projectPreviewManifest"));
           assert.ok(!html.includes("assets/project-previews/manifest.json"));
           assert.ok(!html.includes('id="repo-search"'));
           assert.ok(!html.includes("opengraph.githubassets.com"));
-          console.log("Featured builds are editable from JSON, uniquely keyed, safely linked, and rendered with original artwork rather than GitHub preview screenshots.");
+          console.log("Featured builds are editable from JSON, uniquely keyed, safely linked, and rendered as editorial typography rows.");
           JS
 
       - name: Validate installable offline shell
