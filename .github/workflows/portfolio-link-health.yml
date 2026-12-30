@@ -259,7 +259,7 @@ jobs:
           if (/linearGradient|radialGradient/.test(icon)) {
             throw new Error("The editorial application icon must not contain gradients.");
           }
-          for (const token of ["--bg: #eeeae1", "--text: #171715", "--cyan: #d83a25", "--display:"]) {
+          for (const token of ["--bg:#090b10", "--text:#f5f4f0", "--cyan:#ff784f", "--display:"]) {
             if (!html.includes(token)) throw new Error("Editorial design token missing: " + token);
           }
           if (!/CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*"v3"/.test(sw)) {
@@ -268,7 +268,7 @@ jobs:
           for (const file of ["sw.js", "icons/mk-system.svg"]) {
             if (!fs.existsSync(file)) throw new Error("Missing PWA asset: " + file);
           }
-          console.log("Manifest, matching theme colors, editorial tokens, flat icon, and versioned service worker are valid.");
+          console.log("Manifest, matching theme colors, cinematic dark tokens, KAGE icon, and versioned service worker are valid.");
           JS
 
       - name: Wait for the root shell deployment
