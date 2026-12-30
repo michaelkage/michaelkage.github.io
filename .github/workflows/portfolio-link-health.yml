@@ -260,9 +260,9 @@ jobs:
             throw new Error("The editorial application icon must not contain gradients.");
           }
           for (const token of ["--bg:#090b10", "--text:#f5f4f0", "--cyan:#ff784f", "--display:"]) {
-            if (!html.includes(token)) throw new Error("Editorial design token missing: " + token);
+            if (!html.includes(token)) throw new Error("KAGE design token missing: " + token);
           }
-          if (!/CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*"v3"/.test(sw)) {
+          if (!/CACHE_NAME\s*=\s*CACHE_PREFIX\s*\+\s*"v4"/.test(sw)) {
             throw new Error("The shell cache must be versioned for the current icon and manifest.");
           }
           for (const file of ["sw.js", "icons/mk-system.svg"]) {
