@@ -2520,32 +2520,6 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
       };
 
       const telemetryRefresh = document.getElementById("telemetry-refresh");
-      const projectLanguageSet = new Set();
-      const DEVICON_BY_LANGUAGE = {
-        javascript:"javascript/javascript-original.svg",typescript:"typescript/typescript-original.svg",
-        python:"python/python-original.svg",go:"go/go-original.svg",rust:"rust/rust-original.svg",
-        java:"java/java-original.svg",kotlin:"kotlin/kotlin-original.svg",dart:"dart/dart-original.svg",
-        php:"php/php-original.svg",ruby:"ruby/ruby-original.svg",swift:"swift/swift-original.svg",
-        "c++":"cplusplus/cplusplus-original.svg","c#":"csharp/csharp-original.svg",html:"html5/html5-original.svg",
-        css:"css3/css3-original.svg",shell:"bash/bash-original.svg",powershell:"powershell/powershell-original.svg",
-        vue:"vuejs/vuejs-original.svg",svelte:"svelte/svelte-original.svg"
-      };
-      const DEVICON_BY_TOPIC = {
-        react:"react/react-original.svg",nextjs:"nextjs/nextjs-original.svg",nodejs:"nodejs/nodejs-original.svg",
-        supabase:"supabase/supabase-original.svg",firebase:"firebase/firebase-plain.svg",docker:"docker/docker-original.svg",
-        postgresql:"postgresql/postgresql-original.svg",mongodb:"mongodb/mongodb-original.svg",
-        tailwindcss:"tailwindcss/tailwindcss-original.svg",vite:"vitejs/vitejs-original.svg",
-        "github-actions":"githubactions/githubactions-original.svg",electron:"electron/electron-original.svg"
-      };
-      const getProjectIconUrl = (repository) => {
-        const language = String(repository.language || "").toLowerCase();
-        const topics = Array.isArray(repository.topics) ? repository.topics.map(topic => String(topic).toLowerCase()) : [];
-        const iconPath = DEVICON_BY_LANGUAGE[language] || topics.map(topic => DEVICON_BY_TOPIC[topic]).find(Boolean);
-        if (iconPath) return "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/" + iconPath;
-        try {
-          return repository.homepage ? "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(new URL(repository.homepage).hostname) + "&sz=128" : "";
-        } catch (_) { return ""; }
-      };
       const renderProjectCard = (repository, index) => {
         const row = document.createElement("article");
         row.className = "repo-card project-card repo-editorial";
@@ -2653,7 +2627,6 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
 
           directoryCards.splice(0, directoryCards.length);
           repoCards.splice(0, repoCards.length);
-          projectLanguageSet.clear();
           activeProjectFilter = "all";
           repoGrid.replaceChildren();
           renderProjectFilters(featured);
@@ -2670,7 +2643,6 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
               description.textContent = summary;
               card.dataset.summaryState = "ready";
             }).catch(() => { card.dataset.summaryState = "unavailable"; });
-            if (repository.language) projectLanguageSet.add(repository.language);
           });
 
           if (!featured.length) {
