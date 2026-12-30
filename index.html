@@ -3176,7 +3176,7 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
   gateway.rotation.y=t*.12;gateway.rotation.z=Math.sin(t*.2)*.08;
   gatewayRings.forEach((ring,i)=>{ring.rotation.x+=.0007*(i%2?1:-1);ring.rotation.y+=.0009*(i+1)});
   architecture.rotation.y=Math.sin(t*.32)*.025;architecture.rotation.x=Math.sin(t*.2)*.014;
-  terrain.position.z=-17+Math.sin(t*.3)*.12;
+  terrain.position.z=Math.sin(t*.3)*.12;
   architectureLines.forEach((line,i)=>{line.rotation.z=(i%2?1:-1)*Math.sin(t*.18+i)*.018});
   spiral.rotation.z=-t*.08;spiral.rotation.y=Math.sin(t*.13)*.12;
   stars.rotation.y=t*.003;constellations.rotation.y=-t*.002;
