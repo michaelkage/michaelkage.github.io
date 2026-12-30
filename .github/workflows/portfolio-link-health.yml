@@ -188,7 +188,7 @@ jobs:
           console.log("Project filters are generated from repository languages/topics and remain accessible without a bulky search field.");
           JS
 
-      - name: Validate language support and external project icons
+      - name: Validate language support and editorial interaction scripts
         shell: bash
         run: |
           node - <<'JS'
@@ -210,13 +210,16 @@ jobs:
             'document.documentElement.dir = language === "ar" ? "rtl" : "ltr"'
           ]) assert.ok(html.includes(token), "missing language feature: " + token);
           for (const token of [
-            'cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/',
-            'DEVICON_BY_LANGUAGE', 'DEVICON_BY_TOPIC', 'getProjectIconUrl',
-            'www.google.com/s2/favicons', 'project-tech-icon'
-          ]) assert.ok(html.includes(token), "missing project icon feature: " + token);
+            'repo-editorial', 'film-project-main', 'repo-row-arrow',
+            'pointerTarget', 'const architecture=new T.Group()',
+            'new T.PlaneGeometry(52,34'
+          ]) assert.ok(html.includes(token), "missing editorial experience feature: " + token);
+          for (const token of ['DEVICON_BY_LANGUAGE', 'project-tech-icon', 'project-cover']) {
+            assert.ok(!html.includes(token), "obsolete thumbnail feature returned: " + token);
+          }
           assert.ok(html.includes('window.mkProjectCount'));
           assert.ok(html.includes('document.documentElement.lang = language'));
-          console.log("Ten language options, automatic locale detection, Arabic RTL layout, and external technology/site icons are present; all inline scripts parse.");
+          console.log("Ten language options, automatic locale detection, Arabic RTL layout, pointer-aware 3D and editorial interaction scripts are present; all inline scripts parse.");
           JS
 
       - name: Validate editable featured project manifest
