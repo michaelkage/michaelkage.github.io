@@ -1146,6 +1146,74 @@ body:before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opac
  .film-project,.repo-card.repo-editorial,.repo-row-arrow,.film-project-action{transition:none}
 }
 
+
+/* KAGE / ACCESSIBILITY FINISH — contrast, affordance and touch comfort */
+.topbar .top-actions .top-link{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 2px;
+  color:#f0f2f5!important;font-size:10px;letter-spacing:.11em;opacity:1;
+  text-underline-offset:6px;text-decoration-color:transparent;
+  transition:color .2s ease,text-decoration-color .2s ease;
+}
+.topbar .top-actions .top-link:hover{
+  color:#ffb39a!important;text-decoration:underline;text-decoration-color:currentColor;
+}
+.topbar .language-control{
+  position:relative;min-height:44px;min-width:104px;gap:7px;padding:0 11px;
+  border:1px solid rgba(255,154,120,.62)!important;border-radius:6px;
+  color:#ffe0d5!important;background:rgba(255,120,79,.12)!important;
+  cursor:pointer;transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.topbar .language-control:after{
+  content:"⌄";margin-left:auto;color:#ffd0bf;font-size:14px;line-height:1;
+  pointer-events:none;
+}
+.topbar .language-control:hover,.topbar .language-control:focus-within{
+  border-color:#ffad91!important;background:rgba(255,120,79,.2)!important;
+  box-shadow:0 0 0 3px rgba(255,120,79,.1);
+}
+.topbar .language-select{
+  max-width:68px;min-width:0;min-height:40px;padding:0 2px;
+  appearance:none;-webkit-appearance:none;color:#fff!important;
+  font-size:10px;font-weight:600;cursor:pointer;
+}
+.topbar .command-trigger{
+  min-width:44px;min-height:44px;padding:0 13px;
+  border-color:rgba(255,154,120,.62)!important;background:rgba(255,120,79,.12)!important;
+  color:#ffd0bf!important;font-size:10px;
+}
+.topbar .command-trigger:hover,.topbar .command-trigger:focus-visible{
+  border-color:#ffad91!important;background:rgba(255,120,79,.2)!important;
+}
+.topbar a:focus-visible,.topbar button:focus-visible,.topbar select:focus-visible,
+.film-scroll:focus-visible{
+  outline:2px solid #ffd0bf;outline-offset:4px;border-radius:4px;
+}
+.film-copy>p:not(.film-kicker){color:#e1e5eb!important}
+.film-side-note{
+  color:#f0d4c9!important;font-size:10px;letter-spacing:.17em;
+  text-shadow:0 1px 12px rgba(0,0,0,.8);
+}
+.film-scroll{
+  min-height:48px;gap:14px;margin-top:34px;padding:0 15px 0 0;
+  color:#fff!important;font-size:10px;font-weight:600;letter-spacing:.16em;
+  text-shadow:0 1px 10px rgba(0,0,0,.85);
+  transition:color .2s ease,transform .2s ease;
+}
+.film-scroll:hover{color:#ffb39a!important;transform:translateX(3px)}
+.film-scroll span{width:44px;height:2px;box-shadow:0 0 12px rgba(255,120,79,.35)}
+@media(max-width:760px){
+  .topbar{align-items:center;min-height:68px;padding-top:8px;padding-bottom:8px}
+  .top-actions{align-items:center;gap:8px}
+  .topbar .language-control{min-width:92px;min-height:44px;padding:0 8px}
+  .topbar .language-select{max-width:54px;min-height:40px;font-size:10px}
+  .topbar .command-trigger{width:44px;height:44px;min-height:44px}
+  .film-copy>p:not(.film-kicker){max-width:34ch;font-size:15px;line-height:1.8}
+  .film-scroll{min-height:48px;margin-top:28px;font-size:9px;letter-spacing:.12em}
+}
+@media(prefers-reduced-motion:reduce){
+  .topbar .top-link,.topbar .language-control,.film-scroll{transition:none}
+}
+
 </style>
 </head>
 <body>
