@@ -907,12 +907,62 @@
       .portfolio-projects { margin-top:58px; }
     }
 
+
+    /* KAGE identity + narrative experience */
+    :root { --kage-accent:#ff684d; --kage-paper:#f1eee7; }
+    .kage-mark { display:grid; place-items:center; }
+    .kage-mark svg { width:72%; height:72%; display:block; }
+    .brand-mark.kage-mark { border-color:rgba(255,104,77,.65); color:var(--kage-accent); background:rgba(255,104,77,.07); border-radius:2px; box-shadow:none; }
+    .boot-mark.kage-mark { border-color:rgba(255,104,77,.7); color:var(--kage-accent); border-radius:2px; }
+    .desktop-brand-mark.kage-mark { border-color:rgba(255,104,77,.7); color:var(--kage-accent); border-radius:2px; }
+    .kage-story { margin-top:clamp(80px,12vw,150px); padding:28px 0 34px; border-top:1px solid rgba(255,104,77,.28); }
+    .story-topline { display:flex; justify-content:space-between; gap:18px; color:var(--kage-accent); font-size:9px; letter-spacing:.16em; }
+    .story-grid { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(36px,8vw,110px); margin-top:54px; }
+    .story-sticky { position:sticky; top:32px; align-self:start; }
+    .story-monogram { display:flex; align-items:center; gap:12px; margin-bottom:42px; color:var(--kage-accent); }
+    .story-monogram svg { width:72px; height:72px; padding:12px; border:1px solid rgba(255,104,77,.5); }
+    .story-monogram span,.chapter-no { font-size:9px; letter-spacing:.17em; }
+    .story-sticky h2,.about-heading h2 { margin:14px 0 20px; font-family:Newsreader,Georgia,serif; font-size:clamp(34px,5vw,62px); font-weight:400; line-height:1.02; letter-spacing:-.045em; }
+    .story-sticky h2 em,.about-heading h2 em { color:var(--kage-accent); font-weight:400; }
+    .story-lede { max-width:420px; color:#a7b5c8; font-size:13px; line-height:1.9; }
+    .story-link { display:inline-flex; gap:22px; margin-top:18px; padding:12px 0; color:var(--kage-accent); font-size:10px; letter-spacing:.1em; text-decoration:none; border-bottom:1px solid rgba(255,104,77,.4); }
+    .story-chapters { display:grid; gap:26px; }
+    .story-chapter { position:relative; min-height:270px; padding:25px 24px 22px; border:1px solid rgba(125,151,183,.2); background:linear-gradient(145deg,rgba(13,19,32,.94),rgba(8,11,18,.88)); overflow:hidden; }
+    .story-chapter::after { content:""; position:absolute; right:-90px; bottom:-130px; width:230px; height:230px; border:1px solid rgba(255,104,77,.16); border-radius:50%; box-shadow:0 0 0 24px rgba(255,104,77,.025),0 0 0 48px rgba(255,104,77,.02); pointer-events:none; }
+    .chapter-no { color:var(--kage-accent); }
+    .story-chapter h3 { margin:28px 0 12px; font-family:Newsreader,Georgia,serif; font-size:clamp(27px,3vw,38px); font-weight:400; letter-spacing:-.03em; }
+    .story-chapter p { max-width:560px; margin:0; color:#a7b5c8; font-size:12px; line-height:1.85; }
+    .chapter-visual { display:flex; align-items:center; gap:12px; min-height:54px; margin-top:25px; color:#d9e5f3; font-size:8px; letter-spacing:.12em; }
+    .circuit-visual i { width:clamp(14px,4vw,48px); height:1px; background:var(--kage-accent); box-shadow:0 0 10px rgba(255,104,77,.4); }
+    .method-visual { flex-wrap:wrap; color:var(--kage-accent); }
+    .method-visual b { color:#78879b; }
+    .stack-visual { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; }
+    .stack-visual span { padding:12px 5px; border:1px solid rgba(255,104,77,.3); color:#dce8f7; text-align:center; font-size:7px; }
+    .chapter-signoff { display:flex; justify-content:space-between; align-items:center; margin-top:30px; color:var(--kage-accent); font-size:9px; letter-spacing:.2em; }
+    .chapter-signoff span { font-size:25px; }
+    .about-kage { margin-top:clamp(90px,13vw,160px); padding:35px 0 40px; border-top:1px solid rgba(255,104,77,.28); }
+    .about-heading h2 { max-width:700px; }
+    .about-columns { display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(30px,7vw,90px); margin-top:28px; }
+    .about-columns p { color:#a7b5c8; font-size:12px; line-height:1.95; }
+    .about-columns .about-lede { margin-top:0; color:#e8f1fb; font-family:Newsreader,Georgia,serif; font-size:25px; line-height:1.35; }
+    .about-facts { border-top:1px solid rgba(255,255,255,.12); }
+    .about-facts div { display:grid; grid-template-columns:105px 1fr; gap:12px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.09); }
+    .about-facts span { color:var(--kage-accent); font-size:8px; letter-spacing:.13em; }
+    .about-facts strong { color:#dce8f7; font-size:10px; font-weight:500; line-height:1.5; }
+    .about-note { max-width:720px; margin-top:30px; padding-left:16px; border-left:2px solid var(--kage-accent); color:#8f9eb2; font-size:11px; line-height:1.8; }
+    .case-study-link { display:inline-flex!important; margin:10px 14px 0 0!important; color:var(--kage-accent)!important; }
+    [data-reveal] { opacity:0; transform:translateY(28px); transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.2,1); }
+    [data-reveal].is-visible { opacity:1; transform:none; }
+    .story-chapter:nth-child(2) { transition-delay:.08s; } .story-chapter:nth-child(3) { transition-delay:.14s; } .story-chapter:nth-child(4) { transition-delay:.2s; }
+    @media(max-width:760px) { .story-grid,.about-columns { grid-template-columns:1fr; } .story-sticky { position:relative; top:auto; } .story-monogram { margin-bottom:26px; } .story-chapters { gap:14px; } .story-chapter { min-height:0; padding:21px 18px; } .story-topline span:last-child { display:none; } }
+    @media(prefers-reduced-motion:reduce) { [data-reveal] { opacity:1; transform:none; transition:none; } }
+
   </style>
 </head>
 <body>
   <div class="boot-screen" id="boot-screen" aria-label="System boot sequence" aria-live="polite">
     <div class="boot-screen-inner">
-      <div class="boot-brand"><span class="boot-mark">MK</span><span>MK.SYSTEMS</span><span class="boot-version">GATEWAY / 01</span></div>
+      <div class="boot-brand"><span class="boot-mark kage-mark"><svg viewBox="0 0 48 48" role="img" aria-label="KAGE monogram"><path d="M9 7v34M9 24 31 7M9 24l23 17M34 8h6L18 40h-6L34 8Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/><path d="M34 8h6" stroke="#ff684d" stroke-width="3.2"/></svg></span><span>MK.SYSTEMS</span><span class="boot-version">GATEWAY / 01</span></div>
       <div class="boot-progress"><span class="boot-progress-bar" id="boot-progress-bar"></span></div>
       <div class="terminal boot-terminal">
         <div class="terminal-bar" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="terminal-title">BOOT_SEQUENCE.LOG</span></div>
@@ -926,7 +976,7 @@
   <main class="shell">
     <header class="topbar" aria-label="System header">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">⌘</div>
+        <div class="brand-mark kage-mark"><svg viewBox="0 0 48 48" role="img" aria-label="KAGE monogram"><path d="M9 7v34M9 24 31 7M9 24l23 17M34 8h6L18 40h-6L34 8Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/><path d="M34 8h6" stroke="#ff684d" stroke-width="3.2"/></svg></div>
         <div>
           <p class="eyebrow">Software portfolio // Independent developer</p>
           <p class="brand-name">MICHAEL KAGE</p>
@@ -963,6 +1013,35 @@
       <div class="builder-toolbelt"><span>WEB</span><span>MOBILE</span><span>AI & AUTOMATION</span><span>SYSTEMS</span><span>OPEN SOURCE</span></div>
     </section>
 
+
+    <section class="kage-story" aria-labelledby="story-title">
+      <div class="story-topline"><span>THE MAKING OF A BUILDER</span><span>SCROLL TO FOLLOW THE THREAD ↓</span></div>
+      <div class="story-grid">
+        <div class="story-sticky">
+          <div class="story-monogram" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" aria-label="KAGE monogram"><path d="M9 7v34M9 24 31 7M9 24l23 17M34 8h6L18 40h-6L34 8Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/><path d="M34 8h6" stroke="#ff684d" stroke-width="3.2"/></svg><span>KAGE / SIGNATURE</span></div>
+          <p class="builder-overline">A STORY IN PROGRESS</p>
+          <h2 id="story-title">I don't wait for the perfect tool.<br><em>I make the thing that should exist.</em></h2>
+          <p class="story-lede">The through-line isn't one language or framework. It's curiosity: noticing friction, asking how it could work better, then building until the idea becomes something real.</p>
+          <a class="story-link" href="#about-michael">Meet Michael <span>↘</span></a>
+        </div>
+        <div class="story-chapters">
+          <article class="story-chapter" data-reveal><span class="chapter-no">01 / THE SPARK</span><h3>Curiosity came first.</h3><p>I started exploring technology young — experimenting with Arduino, motors and the satisfying moment when a few components finally do what you imagined. That instinct stayed with me: don't just use the thing. Understand it. Change it. Build your own version.</p><div class="chapter-visual circuit-visual" aria-hidden="true"><span>IDEA</span><i></i><span>PROTOTYPE</span><i></i><span>WORKING THING</span></div></article>
+          <article class="story-chapter" data-reveal><span class="chapter-no">02 / THE METHOD</span><h3>Learn by shipping.</h3><p>I move between design, code, testing and iteration. I use AI tools as collaborators in the workflow — to explore approaches, accelerate implementation and challenge decisions — while keeping responsibility for the direction, integration and whether the result actually works.</p><div class="chapter-visual method-visual" aria-label="Problem, prototype, test, refine"><span>PROBLEM</span><b>→</b><span>PROTOTYPE</span><b>→</b><span>TEST</span><b>→</b><span>REFINE</span></div></article>
+          <article class="story-chapter" data-reveal><span class="chapter-no">03 / THE RANGE</span><h3>Different layers. One mindset.</h3><p>Web interfaces, Android apps, automation, network tools and backend infrastructure all interest me because they connect. I enjoy moving across the stack — from the screen someone touches to the systems quietly making it reliable.</p><div class="chapter-visual stack-visual" aria-hidden="true"><span>EXPERIENCE</span><span>APPLICATION</span><span>AUTOMATION</span><span>INFRASTRUCTURE</span></div></article>
+          <article class="story-chapter" data-reveal><span class="chapter-no">04 / WHAT'S NEXT</span><h3>Build useful things. Keep getting better.</h3><p>I'm still learning, still experimenting and still shipping. I care about software that respects people's time, works on real devices and makes complicated things feel clear. The work is the proof — and the next version is always an opportunity to improve it.</p><div class="chapter-signoff">STILL IN THE MAKING <span>✳</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-kage" id="about-michael" aria-labelledby="about-title">
+      <div class="about-heading"><p class="builder-overline">THE HUMAN BEHIND KAGE</p><h2 id="about-title">Michael, <em>outside the commits.</em></h2></div>
+      <div class="about-columns">
+        <div><p class="about-lede">I'm Michael Kage, a University of Lagos student and independent builder based in Lagos, Nigeria.</p><p>Technology is where several interests meet for me: design, engineering, problem-solving and the freedom to turn an idea into something people can use. I enjoy PC hardware, gaming, music and exploring how software and physical systems fit together.</p><p>My path has been hands-on. I learn by taking things apart conceptually, making prototypes, hitting the edge cases and improving what I made. I'm comfortable learning a new tool when the problem calls for it.</p></div>
+        <div class="about-facts"><div><span>BASE</span><strong>Lagos, Nigeria</strong></div><div><span>FOCUS</span><strong>Product-minded engineering</strong></div><div><span>INTERESTS</span><strong>Software · Hardware · Design · Music</strong></div><div><span>WORK STYLE</span><strong>Curious, iterative, hands-on</strong></div><div><span>OPEN TO</span><strong>Building with ambitious teams</strong></div></div>
+      </div>
+      <p class="about-note">I don't claim to know everything. I do take ownership of learning what a problem needs — and seeing the work through.</p>
+    </section>
+
     <section class="featured-builds" aria-labelledby="featured-title">
       <div class="featured-heading">
         <div><p class="builder-overline">SELECTED BUILDS / 2026</p><h2 id="featured-title">A few things I've been building.</h2></div>
@@ -971,19 +1050,19 @@
       <div class="featured-grid">
         <article class="featured-card featured-fetch">
           <div class="featured-art" aria-hidden="true"><span class="art-index">01 / ANDROID</span><span class="art-symbol">↓</span><span class="art-word">FETCH</span></div>
-          <div class="featured-card-copy"><div class="featured-meta"><span>MEDIA TOOLING</span><span>ANDROID</span></div><h3>Fetch</h3><p>An Android media downloader built around yt-dlp, with richer extraction, selectable media and resilient download handling.</p><a href="https://github.com/michaelkage/Fetch" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">↗</span></a></div>
+          <div class="featured-card-copy"><div class="featured-meta"><span>MEDIA TOOLING</span><span>ANDROID</span></div><h3>Fetch</h3><p>An Android media downloader built around yt-dlp, with richer extraction, selectable media and resilient download handling.</p><a class="case-study-link" href="./work/fetch.html">Read the build story <span aria-hidden="true">↗</span></a><a href="https://github.com/michaelkage/Fetch" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="featured-card featured-netwatch">
           <div class="featured-art" aria-hidden="true"><span class="art-index">02 / NETWORK</span><span class="art-symbol">⌁</span><span class="art-word">NETWATCH</span></div>
-          <div class="featured-card-copy"><div class="featured-meta"><span>NETWORK INTELLIGENCE</span><span>CROSS-PLATFORM</span></div><h3>NETWATCH</h3><p>A local-first network monitor turning connection health, device visibility and network history into information people can actually use.</p><a href="https://github.com/michaelkage/NETWATCH" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">↗</span></a></div>
+          <div class="featured-card-copy"><div class="featured-meta"><span>NETWORK INTELLIGENCE</span><span>CROSS-PLATFORM</span></div><h3>NETWATCH</h3><p>A local-first network monitor turning connection health, device visibility and network history into information people can actually use.</p><a class="case-study-link" href="./work/netwatch.html">Read the build story <span aria-hidden="true">↗</span></a><a href="https://github.com/michaelkage/NETWATCH" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="featured-card featured-phone">
           <div class="featured-art" aria-hidden="true"><span class="art-index">03 / AUTOMATION</span><span class="art-symbol">⌘</span><span class="art-word">PHONE INTELLIGENCE</span></div>
-          <div class="featured-card-copy"><div class="featured-meta"><span>DEVICE AUTOMATION</span><span>ANDROID</span></div><h3>Phone Intelligence</h3><p>A device-first automation platform connecting independent phone automations to shared intelligence, sync and remote configuration.</p><a href="https://github.com/michaelkage/Phone-Intelligence" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">↗</span></a></div>
+          <div class="featured-card-copy"><div class="featured-meta"><span>DEVICE AUTOMATION</span><span>ANDROID</span></div><h3>Phone Intelligence</h3><p>A device-first automation platform connecting independent phone automations to shared intelligence, sync and remote configuration.</p><a class="case-study-link" href="./work/phone-intelligence.html">Read the build story <span aria-hidden="true">↗</span></a><a href="https://github.com/michaelkage/Phone-Intelligence" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="featured-card featured-whatsapp">
           <div class="featured-art" aria-hidden="true"><span class="art-index">04 / MESSAGING</span><span class="art-symbol">↗</span><span class="art-word">CONTROL</span></div>
-          <div class="featured-card-copy"><div class="featured-meta"><span>MESSAGING WORKSPACE</span><span>AI + AUTOMATION</span></div><h3>WhatsApp Control Workspace</h3><p>A private control panel for chat history, per-chat automation, scheduled operations and AI-assisted workflows.</p><a href="https://github.com/michaelkage/WhatsApp" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">↗</span></a></div>
+          <div class="featured-card-copy"><div class="featured-meta"><span>MESSAGING WORKSPACE</span><span>AI + AUTOMATION</span></div><h3>WhatsApp Control Workspace</h3><p>A private control panel for chat history, per-chat automation, scheduled operations and AI-assisted workflows.</p><a class="case-study-link" href="./work/whatsapp-workspace.html">Read the build story <span aria-hidden="true">↗</span></a><a href="https://github.com/michaelkage/WhatsApp" target="_blank" rel="noopener noreferrer">Explore the project <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
     </section>
@@ -1199,7 +1278,7 @@
 
   <section class="desktop-overlay" id="desktop-overlay" role="dialog" aria-modal="true" aria-label="MK Systems desktop environment" tabindex="-1" hidden>
     <header class="desktop-topbar">
-      <div class="desktop-brand"><span class="desktop-brand-mark">MK</span><span>MK.SYSTEMS <small>DESKTOP ENVIRONMENT</small></span></div>
+      <div class="desktop-brand"><span class="desktop-brand-mark kage-mark"><svg viewBox="0 0 48 48" role="img" aria-label="KAGE monogram"><path d="M9 7v34M9 24 31 7M9 24l23 17M34 8h6L18 40h-6L34 8Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/><path d="M34 8h6" stroke="#ff684d" stroke-width="3.2"/></svg></span><span>MK.SYSTEMS <small>DESKTOP ENVIRONMENT</small></span></div>
       <div class="desktop-top-actions"><span id="desktop-clock" aria-live="off">LOCAL SESSION</span><button class="desktop-session-action" id="desktop-restore-session" type="button" hidden>Restore session</button><button class="desktop-session-action" id="desktop-history-toggle" type="button" aria-expanded="false">Recent</button><button class="desktop-close" id="desktop-close" type="button" aria-label="Close desktop">×</button></div>
     </header>
     <div class="desktop-stage" id="desktop-stage">
@@ -2894,5 +2973,19 @@
       observer.observe(document.body,{childList:true,subtree:true});
     })();
   </script>
+
+  <script>
+    (() => {
+      const items = document.querySelectorAll('[data-reveal]');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        items.forEach(item => item.classList.add('is-visible')); return;
+      }
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+      }), { threshold: 0.14, rootMargin: '0px 0px -5% 0px' });
+      items.forEach(item => observer.observe(item));
+    })();
+  </script>
+
 </body>
 </html>
