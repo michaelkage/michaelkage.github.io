@@ -102,7 +102,7 @@ const portals=groupAt(0,0,-3);for(let i=0;i<4;i++){const p=new THREE.Mesh(new TH
 const stars=new THREE.BufferGeometry(),positions=[];for(let i=0;i<650;i++)positions.push((Math.random()-.5)*35,(Math.random()-.5)*22,(Math.random()-.5)*24-5);stars.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));const starfield=new THREE.Points(stars,new THREE.PointsMaterial({color:0xb9c7d9,size:.022,transparent:true,opacity:.55}));scene.add(starfield);
 const floor=new THREE.GridHelper(60,60,0x344052,0x202a38);floor.position.y=-3.1;floor.material.transparent=true;floor.material.opacity=.28;scene.add(floor);
 const sections=[...document.querySelectorAll('[data-scene]')];let target=0,current=0,scrollY=0,frame=0;
-function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;scrollY=max>0?scrollY/max:0;progress.style.width=(scrollY*100)+'%';let found=0;sections.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.58)found=i});target=found; }
+function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;scrollY=max>0?window.scrollY/max:0;progress.style.width=(scrollY*100)+'%';let found=0;sections.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*.58)found=i});target=found; }
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const positionsCam=[new THREE.Vector3(0,.1,12),new THREE.Vector3(-1.7,.2,11),new THREE.Vector3(1.5,.1,10.5),new THREE.Vector3(0,.2,12),new THREE.Vector3(0,0,12)];
 const looks=[new THREE.Vector3(0,0,0),new THREE.Vector3(-.8,0,-.5),new THREE.Vector3(1,0,-.8),new THREE.Vector3(0,0,-1),new THREE.Vector3(0,0,0)];
